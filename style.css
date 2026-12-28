@@ -257,3 +257,12 @@ body{background:radial-gradient(ellipse at 90% 8%,#212121 0%,#111111 45%,#090909
 .inline-use button:disabled,.inline-use input:disabled,.inline-use select:disabled{opacity:.45;cursor:not-allowed}
 .inline-use button:hover:not(:disabled){filter:brightness(1.3)}
 .board-actions:empty{display:none}
+
+/* Independent settings for automatic cutscenes. */
+.cutscene-settings{margin-top:18px;padding-top:18px;border-top:1px solid #535353}
+.cutscene-settings>label{display:block;font-weight:600;font-size:14px}
+.cutscene-settings .cutscene-current{font-weight:600;color:#e1e1e1;margin:7px 0}
+.cutscene-settings .controls{gap:6px;flex-wrap:wrap}
+.cutscene-settings input{flex:1;min-width:130px;width:100%;max-width:220px}
+.cutscene-settings .cutscene-presets .btn{margin:3px 0}
+.cutscene-settings .tiny{font-size:12px;margin:5px 0 10px}
