@@ -1,0 +1,2 @@
+const test=require('node:test'),assert=require('node:assert/strict');require('../data.js');
+test('Cyberpunk frames follow 1M / 100M / 1B thresholds',()=>{const counts={};for(const a of HOTLIS_DATA.auras){if(a.world!=='cyberpunk'){assert.ok(!a.frame.startsWith('cyber_'));continue}const n=a.one_in;const f=n>=1e9?'cyber_high':n>=1e8?'cyber_mid':n>=1e6?'cyber_low':'gray';assert.equal(a.frame,f,a.name);counts[f]=(counts[f]||0)+1}assert.deepEqual(counts,{gray:7,cyber_high:6,cyber_low:7,cyber_mid:4});});

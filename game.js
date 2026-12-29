@@ -75,6 +75,7 @@ const backupInterval=5*60*1000;
 let session=null,loadError='',backupError='';
 function decode(text,debug){
  const raw=JSON.parse(text);
+ if(!debug&&raw?._debug===true)throw Error('DEBUG save cannot be imported into the main profile.');
  const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
  const invalid=()=>{throw Error('セーブの形式または所持データに異常があります。')};
  // validate() fills missing optional fields for older saves. Reject damaged core
@@ -104,7 +105,7 @@ function backupKey(id){return session.key+'.'+id}
 function saved(){
  session=null;loadError='';backupError='';
  try{
-  const debug=globalThis.HOTLIS_PUBLIC!==true&&localStorage.getItem(key+'.mode')==='debug';
+  const debug=globalThis.HOTLIS_SANDBOX===true||(globalThis.HOTLIS_PUBLIC!==true&&localStorage.getItem(key+'.mode')==='debug');
   const slot=key+(debug?'.debug':'');
   const raw=localStorage.getItem(slot);
   const missing=raw===null&&Object.keys(backupNames).some(id=>localStorage.getItem(slot+'.'+id)!==null);
@@ -210,6 +211,19 @@ function switchProfile(p){
  if(globalThis.HOTLIS_PUBLIC||!save(p))throw Error('プロファイルを変更できません。');
  localStorage.setItem(key+'.mode',p._debug?'main':'debug');
  return saved();
+}
+function adminAvailable(p){return !!(session?.debug&&session.player===p&&p?._debug===true&&(globalThis.HOTLIS_SANDBOX===true||globalThis.HOTLIS_PUBLIC!==true))}
+function adminAdjust(p,c,k,n,remove=false){
+ if(!adminAvailable(p))throw Error('DEBUG sandbox only.');checkCurrent(p);
+ if(!Number.isSafeInteger(n)||n<1||n>1e9)throw Error('Invalid quantity.');
+ const map=c==='Aura'?p.auras:['Gear','Power'].includes(c)?p.gears:['Potion','Item'].includes(c)?p.items:c==='Currency'?p:null;
+ const valid=c==='Aura'?Object.hasOwn(A,k):['Gear','Power'].includes(c)?Object.hasOwn(G,k):['Potion','Item'].includes(c)?ITEM_NAMES.has(k):c==='Currency'&&['clusters','fragments'].includes(k);
+ if(!map||!valid)throw Error('Unknown reward.');
+ const current=map[k]||0;
+ if(remove){if(current<n)throw Error('Not enough owned.');if(c==='Currency')map[k]=current-n;else add(map,k,-n);
+  if(c==='Aura'&&p.best===k&&!map[k])p.best=bestOwned(p);
+  if(['Gear','Power'].includes(c))for(const k1 of ['equipped','normalPower','cyberPower'])if(p[k1]&&!p.gears[p[k1]])p[k1]=null;
+ }else{if(!Number.isSafeInteger(current+n))throw Error('Quantity limit.');X.grant(p,c,k,n,globalThis.HotlisGame)}
 }
 const recovery={
  backups,replaceSave,reset,
@@ -419,5 +433,5 @@ function stock(p,kind,t=now()){
 }
 function buy(p,kind,item,n=1,t=now()){const r=stock(p,kind,t).find(x=>x.item===item);n=clampInt(n);if(!r||!n||n>r.stock)throw Error('在庫が不足しています。');if(p[r.currency]<r.price*n)throw Error('資金が不足しています。');p[r.currency]-=r.price*n;r.stock-=n;add(p.items,item,n*(r.quantity_per_purchase||1))}
 function autoDoctor(p,t=now()){if(!p.autobuy||!doctorPresent(t))return null;const c=shopCycle('magical_doctor',t);if(p.doctorCycle===c)return null;p.doctorCycle=c;const rows=stock(p,'magical_doctor',t),costs={clusters:0,fragments:0};for(const r of rows)costs[r.currency]+=r.price*r.stock;if(p.clusters<costs.clusters||p.fragments<costs.fragments){p.autobuy=false;return '資金不足 — AutoBuyを停止しました。';}let n=0;for(const r of rows){if(r.stock){n+=r.stock;buy(p,'magical_doctor',r.item,r.stock,t)}}return n?'Magical Doctor AutoBuy: '+n+'個購入':null}
-globalThis.HotlisGame={D,A,G,S,X,SPEED_POTIONS,switchProfile,advanceClock,bulkRoll,binomial,distributionCounts,fresh,saved,save,recovery,validate,now,rarity,MAX_LEVEL,level,levelXP,levelLuckEarned,cyberLevelLuckEarned,effects,biome,tickBiome,roll,pray,use,material,maxCraft,craft,equip,switchWorld,stock,buy,autoDoctor,quests,claim,rerollQuest,qProgress,ITEM_NAMES,TIMED,CHARGED,MIN_ROLLS,paused,key,loadTest,pool,SOULS,soulRemaining,rollSoul,soulEffects,christmas,CHRISTMAS_QUESTS,holidayClaim,giftStatus,giftClaim,claimPray,selectorBiomes,effectAction,achievements,claimAchievement,runAuto,doctorPresent};
+globalThis.HotlisGame={D,A,G,S,X,adminAvailable,adminAdjust,SPEED_POTIONS,switchProfile,advanceClock,bulkRoll,binomial,distributionCounts,fresh,saved,save,recovery,validate,now,rarity,MAX_LEVEL,level,levelXP,levelLuckEarned,cyberLevelLuckEarned,effects,biome,tickBiome,roll,pray,use,material,maxCraft,craft,equip,switchWorld,stock,buy,autoDoctor,quests,claim,rerollQuest,qProgress,ITEM_NAMES,TIMED,CHARGED,MIN_ROLLS,paused,key,loadTest,pool,SOULS,soulRemaining,rollSoul,soulEffects,christmas,CHRISTMAS_QUESTS,holidayClaim,giftStatus,giftClaim,claimPray,selectorBiomes,effectAction,achievements,claimAchievement,runAuto,doctorPresent};
 })();
