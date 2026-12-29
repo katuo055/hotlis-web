@@ -4,7 +4,7 @@ const H=window.HotlisGame,{D,A,G,S}=H, $=s=>document.querySelector(s), content=$
 const PUBLIC=window.HOTLIS_PUBLIC===true;
 const narrowLayout=window.matchMedia('(max-width:1100px)');
 let settling=false,ownsTab=false,catching=false,lastPage='',tabRelease=null,offlineTotal=0;
-let p=H.saved(),page='roll',auto=true,rollCarry=0,lastTick=performance.now(),lastVisible=Date.now(),lastSave=0,lastOther=0,lastRollView=0,toastTimer,role='all',query='',sort='default',selected=null,gridPage=0,recipe=Object.keys(D.recipes).find(k=>k.startsWith('gear:'))||Object.keys(D.recipes)[0],powerTab='powers',shopTab='daily_shop',questTab='daily',result=null,forceRender=false;
+let p=null,page='roll',auto=true,rollCarry=0,lastTick=performance.now(),lastVisible=Date.now(),lastSave=0,lastOther=0,lastRollView=0,toastTimer,role='all',query='',sort='default',selected=null,gridPage=0,recipe=Object.keys(D.recipes).find(k=>k.startsWith('gear:'))||Object.keys(D.recipes)[0],powerTab='powers',shopTab='daily_shop',questTab='daily',result=null,forceRender=false;
 const navTitles={roll:'Roll',inventory:'Aura Inventory',index:'Aura Index',powers:'Power & Items',craft:'Crafting',shop:'Shop',quests:'Quests',history:'Roll History',soul:'Souls',achievements:'Achievements',holiday:'Christmas & Gifts',automation:'Automation',settings:'Settings',profile:'Profile',level:'Level',presets:'Loadouts & Presets',statistics:'Serials & Statistics',tracker:'StatTracker',potionstats:'Potion Statistics',codes:'Codes & Claims',event:'Events & Biomes',owner:'Owner Tools',credits:'Credits'};
 const fmt=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -21,7 +21,65 @@ const icon=type=>type==='gear'?'⚡':'◇';
 const pill=t=>'<span class="small-tag">'+esc(t)+'</span>';
 const btn=(action,label,more='',cls='',dis=false)=>'<button class="btn '+cls+'" data-action="'+attr(action)+'" '+more+disabled(dis)+'>'+esc(label)+'</button>';
 function toast(msg){const n=$('#toast');n.textContent=msg;n.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.classList.remove('show'),2800)}
-function save(){if(!ownsTab)return false;let ok=H.save(p);$('.local-status').classList.toggle('failed',!ok);$('.local-check').textContent=ok?'✓':'!';return ok}
+function save(){
+ if(!ownsTab||!p)return false;
+ const ok=H.save(p);
+ const warning=ok?H.recovery.warning:'保存できません。別タブや空き容量を確認し、Settings の Export save で進行状況を保管してください。';
+ $('.local-status').classList.toggle('failed',!!warning);
+ $('.local-check').textContent=warning?'!':'✓';
+ setText('saveWarning',warning);
+ return ok;
+}
+const fileInput='<input type="file" id="saveInput" accept=".json,application/json" hidden>';
+let displayedBackups=[];
+function backupList(){
+ try{displayedBackups=H.recovery.backups()}catch{return '<p>バックアップを読み取れません。</p>'}
+ if(!displayedBackups.length)return '<p>このブラウザにバックアップはありません。</p>';
+ return displayedBackups.map((b,i)=>{
+  const args='data-index="'+i+'"';
+  const summary=b.valid?(b.savedAt?new Date(b.savedAt).toLocaleString('ja-JP'):'日時不明')+' · '+fmt(b.rolls)+' Rolls':'読み込み不可';
+  return '<section class="setting-box"><strong>'+esc(b.label)+'</strong><p>'+esc(summary)+'</p>'+
+   (b.valid?btn('restoreBackup','復元',args,'primary'):'')+btn('exportBackup','ファイルに保存',args)+'</section>';
+ }).join('');
+}
+function showRecovery(message){
+ $('#nav').style.display='none';
+ $('.stats').style.display='none';
+ $('.world-badge').style.display='none';
+ $('.local-status').textContent='SAVE PAUSED';
+ setText('pageTitle','セーブの復旧');setText('crumb','RECOVERY');
+ const canRead=ownsTab&&H.recovery.available;
+ content.innerHTML='<section class="panel setting-box" role="alert"><h3>自動保存を停止中</h3><p>'+esc(message)+'</p>'+
+  btn('retryLoad','再読み込み')+
+  (canRead&&H.recovery.original!==null?btn('exportOriginal','原本をダウンロード'):'')+
+  (canRead?btn('import','Import save')+fileInput+'<p>復元またはインポートを確定するまで、セーブは書き換わりません。</p>'+backupList():'')+'</section>';
+}
+function replacePlayer(text,backup){
+ if(!ownsTab||settling||catching||playingCutscene!==null)throw Error('現在はセーブを変更できません。');
+ const label=backup?backup.label+'（'+fmt(backup.rolls)+' Rolls）を復元':'ファイル（'+fmt(H.recovery.previewRolls(text))+' Rolls）をインポート';
+ const notice=p?'現在の進行状況は変更前にバックアップします。':H.recovery.original!==null?'読み込めなかった原本は別枠に保存します。':'';
+ if(!confirm(label+'してゲームを再読み込みしますか？\n'+notice))return;
+ H.recovery.replaceSave(p,text,backup?.id);
+ // Do not allow pagehide, a pending cutscene or an old timer to save the old player.
+ ownsTab=false;
+ location.reload();
+}
+function recoveryAction(action,d){
+ if(action==='retryLoad'){location.reload();return true}
+ if(!ownsTab)return false;
+ if(action==='import'){$('#saveInput')?.click();return true}
+ if(action==='exportOriginal'){downloadText('Hotlis_Original.json',H.recovery.original);return true}
+ if(action==='backups'){openDialog('バックアップと復元',backupList());return true}
+ if(action==='exportBackup'||action==='restoreBackup'){
+  const b=displayedBackups[d.index];
+  if(action==='exportBackup')downloadText('Hotlis_'+b.id+'.json',b.raw);
+  else if(b.valid){
+   try{replacePlayer(b.raw,b)}catch(err){alert('復元できませんでした。'+err.message)}
+  }
+  return true;
+ }
+ return false;
+}
 function nav(to){closeMenu();if(!navTitles[to]||(PUBLIC&&to==='owner'))return;page=to;content._currentMarkup=null;query='';role='all';sort='default';selected=null;gridPage=0;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===to));$('#pageTitle').textContent=navTitles[to];$('#crumb').textContent=navTitles[to].toUpperCase();render();}
 function setText(id,value){const el=$('#'+id);if(el&&el.textContent!==String(value))el.textContent=value}
 function stats(){const e=H.effects(p);setText('totalRolls',fmt(p.rolls));setText('clusters',fmt(p.clusters));setText('fragments',fmt(p.fragments));setText('totalLuck',e.luck.toFixed(2)+'×');setText('speed',fmt(e.speed)+'/s');setText('indexCount',Object.keys(p.discovered).length);setText('worldButton',p.world==='cyberpunk'?'Cyberpunk':'Regular World');$('.world-dot').style.background=p.world==='cyberpunk'?'#9acaff':'#7fe1ac'}
@@ -57,7 +115,7 @@ function cutsceneSettingsMarkup(){
  const min=p.cutsceneMinRarity||0;
  return '<div class="cutscene-settings"><label for="cutsceneMinRarity">最低レアリティ (1 in N)</label><p class="cutscene-current">'+(min?'1 in '+fmt(min)+' 以上':'すべての再生可能なAura')+'</p><form id="cutsceneSettingsForm" class="controls"><input class="field" type="number" id="cutsceneMinRarity" name="rarity" min="0" max="9007199254740991" step="1" required inputmode="numeric" value="'+min+'" aria-label="Minimum cutscene rarity">'+ '<button class="btn primary" type="submit">Apply</button></form><div class="controls cutscene-presets">'+[[0,'All'],[100000000,'100M'],[500000000,'500M'],[1000000000,'1B'],[5000000000,'5B'],[10000000000,'10B']].map(([n,label])=>btn('cutscenePreset',label,'data-id="'+n+'"',min===n?'toggle-on':'')).join('')+'</div><p class="tiny">数値は自由に指定できます（0 = すべて）。</p>'+btn('setting',p.cutsceneOnce?'同じAura：初回のみ':'同じAura：毎回','data-id="cutsceneOnce"',p.cutsceneOnce?'toggle-on':'')+'<p class="tiny">再生履歴：'+fmt(Object.keys(p.cutsceneSeen).length)+'種類。設定は自動再生に適用され、Replay Cutsceneはいつでも使用できます。</p></div>';
 }
-function settingsPage(){return '<div class="settings-grid"><section class="panel setting-box"><h3>Game settings</h3><p>カットシーンや音声・レベルLuckの設定。</p><div class="controls">'+btn('setting',p.cutscenes?'Cutscenes: ON':'Cutscenes: OFF','data-id="cutscenes"',p.cutscenes?'toggle-on':'')+btn('setting',p.music?'Sound: ON':'Sound: OFF','data-id="music"',p.music?'toggle-on':'')+btn('setting',p.levelLuck?'Level Luck: ON':'Level Luck: OFF','data-id="levelLuck"',p.levelLuck?'toggle-on':'')+btn('setting',p.inversion?'Inversion: ON':'Inversion: OFF','data-id="inversion"',p.inversion?'toggle-on':'')+'</div>'+cutsceneSettingsMarkup()+'</section><section class="panel setting-box"><h3>Save data</h3><p class="save-state">自動保存：ブラウザのローカルストレージ</p><p>このWeb版はDiscord Botのデータに接続しません。ブラウザのデータを消去するとセーブが失われます。バックアップを推奨します。</p>'+btn('save','Save now','','primary')+btn('export','Export save')+btn('import','Import save')+'<input type="file" id="saveInput" accept=".json,application/json" hidden></section><section class="panel setting-box"><h3>Current world</h3><p>Regular WorldとCyberpunkを切り替えられます。Cyberpunk中はCyber Powerのみ装備可能で、Eternal Potionは消費されません。</p>'+btn('world','Switch World')+'</section><section class="panel setting-box"><h3>Web Edition · 0.5.9</h3><p>V2.5.7のカタログと基本仕様を移植した独立版です。ブラウザを閉じている間の経過時間は再訪時に集計されます。Serial・StatTracker・管理機能はWeb版の独立データです。DiscordのDB・DM・複数人共有は接続しません。</p>'+btn('reset','Reset Web data','','danger')+'</section></div>'}
+function settingsPage(){return '<div class="settings-grid"><section class="panel setting-box"><h3>Game settings</h3><p>カットシーンや音声・レベルLuckの設定。</p><div class="controls">'+btn('setting',p.cutscenes?'Cutscenes: ON':'Cutscenes: OFF','data-id="cutscenes"',p.cutscenes?'toggle-on':'')+btn('setting',p.music?'Sound: ON':'Sound: OFF','data-id="music"',p.music?'toggle-on':'')+btn('setting',p.levelLuck?'Level Luck: ON':'Level Luck: OFF','data-id="levelLuck"',p.levelLuck?'toggle-on':'')+btn('setting',p.inversion?'Inversion: ON':'Inversion: OFF','data-id="inversion"',p.inversion?'toggle-on':'')+'</div>'+cutsceneSettingsMarkup()+'</section><section class="panel setting-box"><h3>Save data</h3><p class="save-state">自動保存：ブラウザのローカルストレージ</p><p>5分ごとに2世代を自動保存。インポート前と復元前のデータは別に保管します。ブラウザのデータを消去するとバックアップも消えるため、Export save で端末にも保存してください。</p>'+btn('save','Save now','','primary')+btn('export','Export save')+btn('import','Import save')+btn('backups','バックアップと復元')+fileInput+'</section><section class="panel setting-box"><h3>Current world</h3><p>Regular WorldとCyberpunkを切り替えられます。Cyberpunk中はCyber Powerのみ装備可能で、Eternal Potionは消費されません。</p>'+btn('world','Switch World')+'</section><section class="panel setting-box"><h3>Web Edition · 0.5.10</h3><p>V2.5.7のカタログと基本仕様を移植した独立版です。ブラウザを閉じている間の経過時間は再訪時に集計されます。Serial・StatTracker・管理機能はWeb版の独立データです。DiscordのDB・DM・複数人共有は接続しません。</p>'+btn('reset','Reset Web data','','danger')+'</section></div>'}
 const rewardText=bundle=>Object.entries(bundle).filter(([,n])=>n>0).map(([k,n])=>esc(k)+' ×'+fmt(n)).join(' · ');
 function soulPage(){const c=p.prayClaims,prays={'Eternal Potion V':c.rareEarned-c.rareClaimed,'Eternal Potion IV':c.marvelousEarned-c.marvelousClaimed},total=Object.values(H.SOULS).reduce((a,[w])=>a+w,0),remaining=H.soulRemaining(p),colors=['#a2e4a5','#ce9df8','#ddd','#a7bdf9','#e2ba85','#b19bf2','#b8f8ed'];return '<section class="web-board soul-shell"><div class="web-board-heading"><h2>SOULS</h2><span>Remaining · '+fmt(remaining)+'</span></div><div class="soul-layout"><div class="soul-visual generated-soul"><span class="soul-eyebrow">EQUIPPED SOUL</span><div class="soul-glass"><h2 style="color:'+colors[Math.max(0,Object.keys(H.SOULS).indexOf(p.soul))]+'">'+esc(p.soul||'No Soul')+'</h2><p>'+ (p.soul?Object.entries(H.SOULS[p.soul]?.[1]||{}).map(([f,v])=>esc(f)+' ×'+v).join(' · '):'Roll to discover your Soul')+'</p></div></div><aside class="soul-menu"><div class="soul-options scroll-vertical">'+Object.entries(H.SOULS).map(([k,[w,fx]],i)=>'<div class="soul-option '+(p.soul===k?'chosen':'')+'"><div><strong style="color:'+colors[i]+'">'+esc(k)+'</strong><small>'+Object.entries(fx).map(([f,v])=>esc(f)+' ×'+v).join(' · ')+'</small></div><span>'+ (100*w/total).toFixed(1)+'%</span></div>').join('')+'</div><div class="soul-roll">'+btn('soulRoll','Roll Soul','','primary',!remaining)+'<small>Daily '+p.soulDaily+' / 2 · Extra '+fmt(p.soulExtra)+'</small></div></aside></div></section><section class="panel reward-panel"><h2>Pray Rewards</h2><p>Rare Pray streak '+c.rareStreak+'/2 · Marvelous Pray</p><p>'+(rewardText(prays)||'No pending rewards')+'</p>'+btn('claimPray','Claim Pray Rewards','','primary',Object.values(prays).every(x=>x<=0))+'</section>'}
 function achievementPage(){const all=H.achievements(p),rows=all.filter(r=>(r.name+' '+(A[r.id]?.name||'')).toLowerCase().includes(achQuery.toLowerCase())),r=rows.find(x=>x.id===achPick)||rows[0];achPick=r?.id||null;return '<section class="web-board achievement-shell generated-achievement"><div class="web-board-heading"><h2>ACHIEVEMENTS</h2><span>'+all.filter(x=>x.earned).length+' / '+all.length+' earned</span></div><div class="achievement-search"><input class="field search" id="achSearch" placeholder="Search achievements" aria-label="Search achievements" value="'+attr(achQuery)+'"></div><div class="web-split quest-split"><div class="quest-list scroll-vertical" tabindex="0" aria-label="Achievements list">'+(rows.map(x=>'<button class="quest-list-row '+(x.id===achPick?'chosen':'')+'" data-action="selectAchievement" data-id="'+attr(x.id)+'"><div class="quest-list-title"><strong>'+esc(x.name)+'</strong><span>'+ (x.claimed?'CLAIMED':x.earned?'READY':'LOCKED')+'</span></div><div class="quest-progress-count">'+(x.earned?'1 / 1':'0 / 1')+'</div><div class="progress"><div style="width:'+(x.earned?'100':'0')+'%"></div></div></button>').join('')||'<p class="muted">No achievements found.</p>')+'</div><aside class="web-detail quest-detail">'+(r?'<div class="detail-title">'+esc(r.name)+'</div>'+(A[r.id]?'<div class="achievement-aura">'+mini(A[r.id])+'</div>':'')+'<p>'+esc(A[r.id]?'Obtain '+A[r.id].name:'Complete the destruction Aura collection')+'</p><div class="mat-header">REWARD</div><p>'+ (r.id==='sod_collection'?'Power of Destruction ×1':'Eternal Potion II ×100')+'</p><div class="detail-status">'+(r.earned?'Completed':'Not completed')+'</div>'+btn('claimAchievement',r.claimed?'Claimed':'Claim Reward','data-id="'+attr(r.id)+'"','primary',!r.earned||r.claimed):'<h3>Select achievement</h3>')+'</aside></div></section>'}
@@ -179,7 +237,8 @@ function ownerPage(){const e=p.extra;return section('Debug Profile','<p>'+localN
 function historyPage(){const rows=historyMode==='latest'?p.extra.latest.map(r=>({...r,fresh:false})):p.history;return '<div class="tabline">'+[['notable','Notable'],['latest','Latest Batch']].map(([k,v])=>'<button class="tab '+(historyMode===k?'active':'')+'" data-action="historyMode" data-id="'+k+'">'+v+'</button>').join('')+'</div>'+section('Roll History',activity(rows,true))}
 const extraPages={profile:profilePage,level:levelPage,presets:presetsPage,statistics:statisticsPage,tracker:trackerPage,potionstats:potionStatsPage,codes:codePage,event:eventPage,owner:ownerPage,credits:creditsPage,history:historyPage};
 const val=id=>$('#'+id)?.value||'', num=id=>Number(val(id));
-function downloadJSON(label,data){const file=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(file),link=document.createElement('a');link.href=url;link.download=label;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function downloadJSON(label,data){downloadText(label,JSON.stringify(data,null,2))}
+function downloadText(label,text){const file=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(file),link=document.createElement('a');link.href=url;link.download=label;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function extraHandle(action,d){const e=p.extra,pr=e.profile;switch(action){
 case 'profileSave':pr.name=val('profileName').slice(0,48);pr.title=val('profileTitle').slice(0,48);pr.bio=val('profileBio').slice(0,200);pr.color=val('profileColor');pr.collection=val('profileCollection');break;
 case 'showcaseAdd':case 'showcaseRemove':{const k=action==='showcaseAdd'?val('showcaseAura'):d.id;pr.showcase=pr.showcase.filter(k=>p.auras[k]);if(pr.showcase.includes(k))pr.showcase=pr.showcase.filter(x=>x!==k);else if(p.auras[k]&&pr.showcase.length<5)pr.showcase.push(k);else throw Error('Showcase is full, or Aura not owned.');break}
@@ -204,7 +263,7 @@ case 'clearAlerts':e.alerts=[];break;
 case 'openCode':{const k=val('codeName').trim().toUpperCase(),c=e.codes[k];if(X.codeStatus(p,k)!=='Available')throw Error(X.codeStatus(p,k));openDialog('Review '+k,c.choices?['A','B'].map(ch=>'<p>Option '+ch+': '+rewardList(c.choices[ch])+'</p>'+btn('redeemCode','Redeem '+ch,'data-id="'+attr(k)+'" data-choice="'+ch+'"')).join(''):'<p>'+rewardList(c.rewards)+'</p>'+btn('redeemCode','Redeem','data-id="'+attr(k)+'"','primary'));return true}
 case 'redeemCode':case 'claimRule':{const rewards=X.redeem(p,d.id,d.choice,H,action==='claimRule');if(modal.open)modal.close();toast('Claimed '+d.id+': '+rewardList(rewards));break}
 case 'redeemAll':{let count=0,pending=[];for(const [k,c]of Object.entries(e.codes))if(c.public&&X.codeStatus(p,k)==='Available'){if(c.choices)pending.push(k);else{X.redeem(p,k,null,H);count++;}}toast('Redeemed '+count+' codes. '+(pending.length?'Choose A/B: '+pending.join(', '):''));break}
-case 'switchDebug':result=null;p=H.switchProfile(p);nav('owner');catchUp();return true;
+case 'switchDebug':result=null;p=H.switchProfile(p);if(!p){showRecovery(H.recovery.error);return true}nav('owner');catchUp();return true;
 case 'debugGrant':if(!p._debug)throw Error('DEBUG only');{let cat=val('grantCat'),k=val('grantKey');if(cat==='Aura')k=Object.keys(A).find(id=>id===k||A[id].name.toLowerCase()===k.toLowerCase())||k;if(cat==='Gear')k=Object.keys(G).find(id=>id===k||G[id].name.toLowerCase()===k.toLowerCase())||k;X.grant(p,cat,k,num('grantN'),H);break}
 case 'debugRolls':if(!p._debug||!Number.isSafeInteger(num('debugRollCount'))||num('debugRollCount')<0)throw Error('Invalid DEBUG rolls');p.rolls=num('debugRollCount');break;
 case 'eventStart':X.eventStart(p,{luck:num('eventLuck'),speed:num('eventSpeed'),potionLuck:num('eventPotion'),seconds:num('eventSeconds'),delay:num('eventDelay'),biome:val('eventBiome')},now());break;
@@ -305,6 +364,7 @@ function toggleAuto(){toast('Discord版と同様に、ロールは常時進行�
 const protectedSouls=new Set(['Truly Soul','Decaying Soul','Brilliance Soul']);
 let pendingSoul=null,lastSoulClick=-Infinity;
 function handle(action,d){
+ if(recoveryAction(action,d)||!p)return;
  if((settling||!ownsTab)&&!['navigate','closeModal'].includes(action)){toast(settling?'経過時間を集計中です。':'他のタブでプレイ中です。');return;}
  if(PUBLIC&&['switchDebug','debugGrant','debugRolls','eventStart','eventEnd','forceBiome','reserveBiome','clearBiome','importCodes','importClaims','codeToggle','codePublic','addEventItem','removeEventItem','repairSerial','saveBug','codeAdd','codeSave','codeNew','codeEdit','codeRemove','codeExport'].includes(action))return;
  if(extraHandle(action,d))return;
@@ -362,32 +422,58 @@ function handle(action,d){
  case 'setting':p[d.id]=!p[d.id];if(['cutscenes','cutsceneOnce'].includes(d.id))pruneCutscenes();break;
  case 'cutscenePreset':setCutsceneRarity(Number(d.id));return;
  case 'save':toast(save()?'Web data saved.':'保存できません。Export saveを使ってください。');return;
- case 'export':{save();const url=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='Hotlis_Web_Save.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Save exported');return}
- case 'import':$('#saveInput')?.click();return;
- case 'reset':openDialog('Reset Web data','<p>このブラウザのHotlis Webデータを完全に初期化します。Discordデータには影響しません。</p>'+btn('confirmReset','Reset Web data','','danger')+btn('closeModal','Cancel'));return;
- case 'confirmReset':pendingCutscenes.clear();auto=true;const debug=p._debug;p=H.fresh();p._debug=debug;result=null;modal.close();save();nav('roll');toast('Web data reset.');return;
+ case 'export':save();downloadJSON('Hotlis_Web_Save.json',p);toast('Save exported');return;
+ case 'reset':openDialog('Reset Web data','<p>現在のセーブを初期化します。バックアップは残ります。Discordデータには影響しません。</p>'+btn('confirmReset','Reset Web data','','danger')+btn('closeModal','Cancel'));return;
+ case 'confirmReset':p=H.recovery.reset(p);pendingCutscenes.clear();auto=true;result=null;modal.close();nav('roll');toast('Web data reset.');return;
  case 'closeModal':if(playingCutscene!==null)return;pendingSoul=null;modal.close();return;
  }
  save();render();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-page],button[data-action]');if(!b||b.disabled)return;try{if(b.dataset.page)nav(b.dataset.page);else handle(b.dataset.action,b.dataset)}catch(err){toast(err.message||'処理できませんでした。')}});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-page],button[data-action]');if(!b||b.disabled)return;try{if(b.dataset.page){if(p)nav(b.dataset.page)}else handle(b.dataset.action,b.dataset)}catch(err){toast(err.message||'処理できませんでした。')}});
 document.addEventListener('submit',e=>{
  if(e.target.id==='cutsceneSettingsForm'){e.preventDefault();try{if(!ownsTab||settling)throw Error('現在設定を変更できません。');setCutsceneRarity(Number(e.target.elements.rarity.value));}catch(err){toast(err.message)}return}
  const form=e.target.closest('.inline-use');if(!form)return;e.preventDefault();const amount=form.elements.amount;
  try{useInline(form.dataset.item,Number(amount.value),form.elements.biome?.value);if(amount.isConnected)amount.value='1'}catch(err){toast(err.message||'処理できませんでした。')}
 });
 document.addEventListener('input',e=>{if(e.target.id==='auraSearch'){query=e.target.value;gridPage=0;updateGrid(true)}if(e.target.id==='achSearch'){achQuery=e.target.value;render()}});
-document.addEventListener('change',async e=>{if(e.target.id==='auraSort'){sort=e.target.value;gridPage=0;updateGrid(true)}if(e.target.id==='saveInput'&&e.target.files[0]){try{const file=e.target.files[0];if(file.size>5_000_000)throw Error('セーブファイルが大きすぎます。');const loaded=H.validate(JSON.parse(await file.text()));auto=true;loaded._debug=PUBLIC?false:p._debug;if(loaded._debug){loaded.extra.serials={};loaded.extra.serialCounter={};loaded.extra.alerts=[]}pendingCutscenes.clear();p=loaded;result=null;save();render();catchUp();toast('Save imported.')}catch(err){toast('Import failed: '+err.message)}}});
+document.addEventListener('change',async e=>{
+ if(e.target.id==='auraSort'){sort=e.target.value;gridPage=0;updateGrid(true)}
+ if(e.target.id!=='saveInput'||!e.target.files[0])return;
+ const file=e.target.files[0],current=p;
+ e.target.value='';
+ try{
+  if(file.size>5_000_000)throw Error('セーブファイルが大きすぎます。');
+  const text=await file.text();
+  if(current!==p)throw Error('プロファイルが変更されました。');
+  replacePlayer(text);
+ }catch(err){toast('Import failed: '+err.message)}
+});
 document.addEventListener('wheel',e=>{const track=e.target.closest('.craft-track');if(!track||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;const limit=track.scrollWidth-track.clientWidth;if(limit>1&&((e.deltaY>0&&track.scrollLeft<limit-1)||(e.deltaY<0&&track.scrollLeft>1))){e.preventDefault();track.scrollLeft+=e.deltaY*(e.deltaMode===1?28:1)}},{passive:false});
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!modal.open&&page==='roll'&&!['INPUT','TEXTAREA','SELECT','BUTTON'].includes(document.activeElement?.tagName)){e.preventDefault();if(ownsTab&&!settling)collectSession()}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!modal.open&&page==='roll'&&!['INPUT','TEXTAREA','SELECT','BUTTON'].includes(document.activeElement?.tagName)){e.preventDefault();if(p&&ownsTab&&!settling)collectSession()}});
 function applyResult(r,offline=false){if(r.rolls){result=r;if(r.levelUp)toast('Level '+H.level(p.rolls)+'!');for(const k of r.newIds||[])if(p.wishlist.includes(k))toast('Wishlist Aura: '+A[k].name+'!');if(!offline){queueCutscenes(r);if(pendingCutscenes.size){save();pumpCutscenes()}}}}
 function livePaint(){stats();if(page==='roll')refreshOriginalRoll();else if(page==='inventory'||page==='index')updateGrid()}
-function catchUp(){if(catching||!ownsTab)return;const end=Date.now(),first=p.clockAt||end,wasAway=end-first>=5000;catching=true;settling=wasAway;offlineTotal=0;livePaint();const chunk=()=>{if(!ownsTab){catching=false;settling=false;return}try{const r=H.advanceClock(p,end,120);offlineTotal+=r.rolls;applyResult(r,wasAway);if(!r.done){save();setTimeout(chunk,0);return}catching=false;settling=false;save();livePaint();pumpCutscenes();if(wasAway&&offlineTotal)toast('Offline rolls: +'+fmt(offlineTotal));}catch(err){catching=false;settling=false;console.error(err);toast('Roll settlement error: '+err.message)}};chunk()}
-function activate(){ownsTab=true;p=H.saved();if(PUBLIC){p._debug=false;const c=window.HOTLIS_CODES||{};p.extra.codes={};p.extra.claims={};X.importCodes(p,c.codes||{});X.importCodes(p,c.claims||{},true)}render();catchUp()}
-if(PUBLIC){document.querySelector('[data-page="owner"]')?.remove();p._debug=false}
-render();
-if(navigator.locks){navigator.locks.request('hotlis-web-player-v1',{ifAvailable:true},lock=>{if(!lock){toast('Hotlis is open in another tab.');return}activate();return new Promise(resolve=>tabRelease=resolve)}).catch(()=>activate())}else activate();
+function catchUp(){if(!p||catching||!ownsTab)return;const end=Date.now(),first=p.clockAt||end,wasAway=end-first>=5000;catching=true;settling=wasAway;offlineTotal=0;livePaint();const chunk=()=>{if(!ownsTab){catching=false;settling=false;return}try{const r=H.advanceClock(p,end,120);offlineTotal+=r.rolls;applyResult(r,wasAway);if(!r.done){save();setTimeout(chunk,0);return}catching=false;settling=false;save();livePaint();pumpCutscenes();if(wasAway&&offlineTotal)toast('Offline rolls: +'+fmt(offlineTotal));}catch(err){catching=false;settling=false;console.error(err);toast('Roll settlement error: '+err.message)}};chunk()}
+function activate(){
+ ownsTab=true;
+ p=H.saved();
+ if(!p){showRecovery(H.recovery.error);return}
+ if(PUBLIC){
+  const c=window.HOTLIS_CODES||{};
+  p.extra.codes={};p.extra.claims={};
+  X.importCodes(p,c.codes||{});X.importCodes(p,c.claims||{},true);
+ }
+ render();catchUp();
+}
+if(PUBLIC)document.querySelector('[data-page="owner"]')?.remove();
+if(navigator.locks){
+ navigator.locks.request('hotlis-web-player-v1',{ifAvailable:true},lock=>{
+  if(!lock){showRecovery('別のタブでHotlisを開いています。そちらを閉じてから再読み込みしてください。');return}
+  activate();
+  return new Promise(resolve=>tabRelease=resolve);
+ }).catch(()=>{ownsTab=false;p=null;showRecovery('ゲームを開始できません。再読み込みしてください。')});
+}else activate();
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save()}else catchUp()});
-window.addEventListener('pagehide',()=>{if(ownsTab){save();tabRelease?.()}});
-setInterval(()=>{if(!ownsTab||settling||catching||document.hidden)return;const t=Date.now();try{const r=H.advanceClock(p,t,120);if(!r.done){catchUp();return}applyResult(r);pumpCutscenes();if(r.rolls)livePaint();else stats();if(t-lastOther>1000){lastOther=t;if(page==='roll')refreshOriginalRoll();else if(!['inventory','index','owner','settings','codes'].includes(page)&&!modal.open&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))render()}if(t-lastSave>2000){lastSave=t;save()}}catch(err){console.error(err)}},50);
+window.addEventListener('pagehide',()=>{save();ownsTab=false;tabRelease?.()});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+setInterval(()=>{if(!p||!ownsTab||settling||catching||document.hidden)return;const t=Date.now();try{const r=H.advanceClock(p,t,120);if(!r.done){catchUp();return}applyResult(r);pumpCutscenes();if(r.rolls)livePaint();else stats();if(t-lastOther>1000){lastOther=t;if(page==='roll')refreshOriginalRoll();else if(!['inventory','index','owner','settings','codes'].includes(page)&&!modal.open&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))render()}if(t-lastSave>2000){lastSave=t;save()}}catch(err){console.error(err)}},50);
 })();

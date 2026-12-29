@@ -23,7 +23,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 const fresh=()=>({version:1,rolls:0,clusters:0,fragments:0,auras:{},items:{},gears:{},equipped:null,normalPower:null,cyberPower:null,world:'normal',biome:'Normal',biomeUntil:0,biomeSince:0,biomeForced:false,biomeChecked:0,buffs:{},playUntil:0,playReady:0,playLuck:0,discovered:{},favorites:[],locks:[],wishlist:[],history:[],levelRewarded:1,quests:{},shops:{},autobuy:false,doctorCycle:-1,music:true,cutscenes:true,cutsceneMinRarity:0,cutsceneOnce:false,cutsceneSeen:{},levelLuck:true,seconds:0,last:null,best:null,soul:null,soulDay:-1,soulDaily:2,soulExtra:0,inversion:true,autocraft:[],autoPotions:[],pausedBuffs:{},giftClaims:[],holiday:{},prayClaims:{rareStreak:0,rareEarned:0,rareClaimed:0,marvelousEarned:0,marvelousClaimed:0},achClaimed:[],obtained:{},savedAt:Date.now(),clockAt:Date.now(),clockCarry:0,clockAutoAt:0,clockBiome:"",biomeRareAt:0,sessionRolls:0,sessionFinds:{},extra:X.shape()});
 function mapCounts(raw,valid){const out={};if(raw&&typeof raw==='object'&&!Array.isArray(raw))for(const [k,v] of Object.entries(raw))if(valid(k)&&clampInt(v)>0)out[k]=clampInt(v);return out;}
 function cycle(kind,t){const day=Math.floor((t+32400)/86400);return kind==='weekly'?day-((day+3)%7):day;}
-function validate(raw){
+function validate(raw,migrateLevels=true){
  if(!raw||raw.version!==1||typeof raw!=='object'||Array.isArray(raw))throw Error('Hotlis Webのセーブファイルではありません。');
  const p=fresh();for(const k of ['rolls','clusters','fragments','seconds','playUntil','playReady','playLuck','biomeUntil','biomeSince','biomeChecked','savedAt'])p[k]=clampInt(raw[k]);
  p.clockAt=clampInt(raw.clockAt)||clampInt(raw.savedAt)||Date.now();p.clockCarry=Number.isFinite(raw.clockCarry)?Math.max(0,Math.min(.999999999,raw.clockCarry)):0;p.clockAutoAt=clampInt(raw.clockAutoAt);p.clockBiome=String(raw.clockBiome||'').slice(0,40);p.biomeRareAt=clampInt(raw.biomeRareAt);p.sessionRolls=clampInt(raw.sessionRolls);p.sessionFinds=mapCounts(raw.sessionFinds,k=>Object.hasOwn(A,k));
@@ -64,11 +64,161 @@ function validate(raw){
   const valid=[...(D.shops[kind].items_examples||D.shops[kind].items||[]),...(D.shops[kind].rotating_items||[])];
   p.shops[kind]={cycle:q.cycle,rows:q.rows.map(r=>{const v=valid.find(x=>x.item===r?.item);return v?{...v,stock:clampInt(r.stock,10000)}:null;}).filter(Boolean)};
  }
- p.extra=X.sanitize(raw.extra);X.repairSerials(p);if(p.levelRewarded>=100)awardLevels(p);return p;
+ p.extra=X.sanitize(raw.extra);X.repairSerials(p);if(migrateLevels&&p.levelRewarded>=100)awardLevels(p);return p;
 }
-function saved(){let debug=false;try{debug=localStorage.getItem(key+'.mode')==='debug';const s=localStorage.getItem(key+(debug?'.debug':''));let p=s?validate(JSON.parse(s)):fresh();p._debug=debug;if(debug){p.extra.serials={};p.extra.serialCounter={};p.extra.alerts=[]}return p}catch{let p=fresh();p._debug=debug;return p}}
-function save(p){p.savedAt=Date.now();try{localStorage.setItem(key+(p._debug?'.debug':''),JSON.stringify(p));return true}catch{return false}}
-function switchProfile(p){save(p);localStorage.setItem(key+'.mode',p._debug?'main':'debug');return saved()}
+// Save files remain plain v1 JSON. Only a successfully opened profile may autosave.
+const backupNames={
+ auto1:'自動バックアップ 1',auto2:'自動バックアップ 2',beforeImport:'インポート前',
+ beforeRestore:'復元前',undo:'復元の取り消し前',unreadable:'読み込めなかった原本'
+};
+const backupInterval=5*60*1000;
+let session=null,loadError='',backupError='';
+function decode(text,debug){
+ const raw=JSON.parse(text);
+ const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ const invalid=()=>{throw Error('セーブの形式または所持データに異常があります。')};
+ // validate() fills missing optional fields for older saves. Reject damaged core
+ // data instead of letting normalization turn it into an empty inventory.
+ if(!record(raw)||!Number.isSafeInteger(raw.rolls)||raw.rolls<0)invalid();
+ for(const k of ['auras','items','gears'])if(!record(raw[k]))invalid();
+ if('extra' in raw&&!record(raw.extra))invalid();
+ const player=validate(raw,false);
+ for(const k of ['auras','items','gears','cutsceneSeen']){
+  if(k in raw&&(!record(raw[k])||Object.entries(raw[k]).some(([id,n])=>player[k][id]!==n)))invalid();
+ }
+ for(const k of ['equipped','normalPower','cyberPower'])if(k in raw&&raw[k]!==player[k])invalid();
+ for(const k of ['serialCounter','serials']){
+  const map=raw.extra?.[k];
+  if(map===undefined)continue;
+  if(!record(map))invalid();
+  for(const [id,value] of Object.entries(map)){
+   if(JSON.stringify(player.extra[k][id])!==JSON.stringify(value))invalid();
+  }
+ }
+ if(player.levelRewarded>=100)awardLevels(player);
+ player._debug=debug;
+ if(debug){player.extra.serials={};player.extra.serialCounter={};player.extra.alerts=[]}
+ return player;
+}
+function backupKey(id){return session.key+'.'+id}
+function saved(){
+ session=null;loadError='';backupError='';
+ try{
+  const debug=globalThis.HOTLIS_PUBLIC!==true&&localStorage.getItem(key+'.mode')==='debug';
+  const slot=key+(debug?'.debug':'');
+  const raw=localStorage.getItem(slot);
+  const missing=raw===null&&Object.keys(backupNames).some(id=>localStorage.getItem(slot+'.'+id)!==null);
+  session={key:slot,debug,raw,player:null,nextBackup:0};
+  if(missing){loadError='メインセーブが見つかりません。バックアップを確認してください。';return null}
+  if(raw===null){session.player=fresh();session.player._debug=debug}
+  else session.player=decode(raw,debug);
+  return session.player;
+ }catch{
+  loadError=session?'セーブを読み込めません。元のデータは変更していません。':'ブラウザの保存領域を読み取れません。アクセス設定を確認してください。';
+  return null;
+ }
+}
+function readBackup(id){
+ if(!session||!Object.hasOwn(backupNames,id))return null;
+ const raw=localStorage.getItem(backupKey(id));
+ if(raw===null)return null;
+ let player=null;
+ try{player=decode(raw,session.debug)}catch{/* Keep the original available for download. */}
+ return {id,label:backupNames[id],raw,valid:!!player,rolls:player?.rolls,savedAt:player?.savedAt};
+}
+function backups(){return Object.keys(backupNames).map(readBackup).filter(Boolean)}
+function checkCurrent(player){
+ if(!session||session.player!==player||localStorage.getItem(session.key)!==session.raw)
+  throw Error('保存データが変更されました。再読み込みしてください。');
+}
+function writeBackup(id,raw){
+ const slot=backupKey(id);
+ localStorage.setItem(slot,raw);
+ if(localStorage.getItem(slot)!==raw)throw Error('バックアップの保存を確認できません。');
+}
+function autoBackup(time){
+ if(time<session.nextBackup)return;
+ try{
+  const slots=['auto1','auto2'].map(readBackup).sort((a,b)=>(a?.savedAt||0)-(b?.savedAt||0));
+  const newest=slots[1];
+  if(!newest?.valid||newest.savedAt>time||time-newest.savedAt>=backupInterval){
+   // The previous payload was validated at load or before the last successful write.
+   const id=slots[0]?.id||(newest?.id==='auto1'?'auto2':'auto1');
+   writeBackup(id,session.raw);
+   session.nextBackup=time+backupInterval;
+  }else session.nextBackup=newest.savedAt+backupInterval;
+  backupError='';
+ }catch{
+  backupError='自動バックアップに失敗しました。空き容量を確認し、Export save で保存してください。';
+  session.nextBackup=time+30000;
+ }
+}
+function snapshot(player,time){
+ const text=JSON.stringify({...player,savedAt:time});
+ decode(text,session.debug);
+ return text;
+}
+function save(player){
+ if(!player||!session||session.debug!==player._debug)return false;
+ try{
+  checkCurrent(player);
+  const time=Date.now(),text=snapshot(player,time),first=session.raw===null;
+  if(!first)autoBackup(time);
+  checkCurrent(player);
+  localStorage.setItem(session.key,text);
+  session.raw=text;player.savedAt=time;
+  if(first)autoBackup(time);
+  return true;
+ }catch{return false}
+}
+// Import/restore is the only way out of recovery besides reloading. Commit
+// the replacement last, so a quota error cannot switch the running player.
+function replaceSave(player,text,source=null){
+ checkCurrent(player);
+ const next=decode(text,session.debug),time=Date.now();
+ if(source!==null&&readBackup(source)?.raw!==text)throw Error('バックアップが変更されました。');
+ const replacement=snapshot(next,time);
+ const id=!player?'unreadable':source===null?'beforeImport':source==='beforeRestore'?'undo':'beforeRestore';
+ const backup=player?snapshot(player,time):session.raw;
+ const slot=backupKey(id),previous=localStorage.getItem(slot);
+ try{
+  if(backup!==null)writeBackup(id,backup);
+  checkCurrent(player);
+  localStorage.setItem(session.key,replacement);
+ }catch(err){
+  // If the final write failed, preserve the previous restore point too.
+  if(previous!==null&&backup!==null&&localStorage.getItem(slot)===backup&&previous!==backup)
+   localStorage.setItem(slot,previous);
+  if(err.name==='QuotaExceededError')throw Error('空き容量が不足しています。セーブの変更を中止しました。');
+  throw err;
+ }
+ next.savedAt=time;
+ session.raw=replacement;session.player=next;session.nextBackup=0;
+ loadError='';backupError='';
+ return next;
+}
+function reset(player){
+ if(!player)throw Error('セーブを読み込めません。');
+ checkCurrent(player);
+ const next=fresh();next._debug=session.debug;
+ const raw=snapshot(next,next.savedAt);
+ localStorage.setItem(session.key,raw);
+ session.player=next;session.raw=raw;
+ return next;
+}
+function switchProfile(p){
+ if(globalThis.HOTLIS_PUBLIC||!save(p))throw Error('プロファイルを変更できません。');
+ localStorage.setItem(key+'.mode',p._debug?'main':'debug');
+ return saved();
+}
+const recovery={
+ backups,replaceSave,reset,
+ previewRolls(text){return decode(text,session.debug).rolls},
+ get available(){return !!session},
+ get original(){return session?.raw??null},
+ get error(){return loadError},
+ get warning(){return backupError}
+};
 function loadTest(){return fresh()}
 function gear(p){return G[p.equipped]||{}}
 function biome(p,t=now()){return p.world==='cyberpunk'?'Cyberpunk':X.activeEvent(p,t)?.biome||p.biome}
@@ -269,5 +419,5 @@ function stock(p,kind,t=now()){
 }
 function buy(p,kind,item,n=1,t=now()){const r=stock(p,kind,t).find(x=>x.item===item);n=clampInt(n);if(!r||!n||n>r.stock)throw Error('在庫が不足しています。');if(p[r.currency]<r.price*n)throw Error('資金が不足しています。');p[r.currency]-=r.price*n;r.stock-=n;add(p.items,item,n*(r.quantity_per_purchase||1))}
 function autoDoctor(p,t=now()){if(!p.autobuy||!doctorPresent(t))return null;const c=shopCycle('magical_doctor',t);if(p.doctorCycle===c)return null;p.doctorCycle=c;const rows=stock(p,'magical_doctor',t),costs={clusters:0,fragments:0};for(const r of rows)costs[r.currency]+=r.price*r.stock;if(p.clusters<costs.clusters||p.fragments<costs.fragments){p.autobuy=false;return '資金不足 — AutoBuyを停止しました。';}let n=0;for(const r of rows){if(r.stock){n+=r.stock;buy(p,'magical_doctor',r.item,r.stock,t)}}return n?'Magical Doctor AutoBuy: '+n+'個購入':null}
-globalThis.HotlisGame={D,A,G,S,X,SPEED_POTIONS,switchProfile,advanceClock,bulkRoll,binomial,distributionCounts,fresh,saved,save,validate,now,rarity,MAX_LEVEL,level,levelXP,levelLuckEarned,cyberLevelLuckEarned,effects,biome,tickBiome,roll,pray,use,material,maxCraft,craft,equip,switchWorld,stock,buy,autoDoctor,quests,claim,rerollQuest,qProgress,ITEM_NAMES,TIMED,CHARGED,MIN_ROLLS,paused,key,loadTest,pool,SOULS,soulRemaining,rollSoul,soulEffects,christmas,CHRISTMAS_QUESTS,holidayClaim,giftStatus,giftClaim,claimPray,selectorBiomes,effectAction,achievements,claimAchievement,runAuto,doctorPresent};
+globalThis.HotlisGame={D,A,G,S,X,SPEED_POTIONS,switchProfile,advanceClock,bulkRoll,binomial,distributionCounts,fresh,saved,save,recovery,validate,now,rarity,MAX_LEVEL,level,levelXP,levelLuckEarned,cyberLevelLuckEarned,effects,biome,tickBiome,roll,pray,use,material,maxCraft,craft,equip,switchWorld,stock,buy,autoDoctor,quests,claim,rerollQuest,qProgress,ITEM_NAMES,TIMED,CHARGED,MIN_ROLLS,paused,key,loadTest,pool,SOULS,soulRemaining,rollSoul,soulEffects,christmas,CHRISTMAS_QUESTS,holidayClaim,giftStatus,giftClaim,claimPray,selectorBiomes,effectAction,achievements,claimAchievement,runAuto,doctorPresent};
 })();
