@@ -220,10 +220,10 @@ const recovery={
  get warning(){return backupError}
 };
 function loadTest(){return fresh()}
-function gear(p){return G[p.equipped]||{}}
+function gear(p){return (p.world==='cyberpunk'&&!CYBER.has(p.equipped))?{}:G[p.equipped]||{}}
 function biome(p,t=now()){return p.world==='cyberpunk'?'Cyberpunk':X.activeEvent(p,t)?.biome||p.biome}
-function paused(p,item){return p.world==='cyberpunk'?(ETERNAL.has(item)||item==='Eclipse Potion'):(item==='Eternal Drink'||item==='Lucky Drink')}
-function active(p,k,t){return p.buffs[k]?.until>t}
+function paused(p,item){const cyberItem=item==='Eternal Drink'||item==='Lucky Drink';return p.world==='cyberpunk'?!cyberItem:cyberItem}
+function active(p,k,t){return !paused(p,k)&&p.buffs[k]?.until>t}
 function christmas(t){return t>=CHRISTMAS_START&&t<CHRISTMAS_END}
 function holidayRecord(p,k,n,t){if(!christmas(t)||n<=0)return;const r=p.holiday[k]||{progress:0,claimed:false};r.progress=Math.min(CHRISTMAS_QUESTS[k][0],r.progress+n);p.holiday[k]=r}
 function rewards(p,bundle){for(const [k,n]of Object.entries(bundle))if(k==='clusters'||k==='fragments')p[k]+=n;else add(p.items,k,n);}
@@ -235,7 +235,7 @@ function soulRemaining(p,t=now()){const d=cycle('daily',t);if(p.soulDay!==d){p.s
 function rollSoul(p,t=now(),rng=Math.random){if(!soulRemaining(p,t))throw Error('Soulのリロール回数がありません。');if(p.soulDaily)p.soulDaily--;else p.soulExtra--;return p.soul=weighted(Object.entries(SOULS).map(([k,[w]])=>[k,w]),rng)}
 function claimPray(p){const c=p.prayClaims;const out={'Eternal Potion V':c.rareEarned-c.rareClaimed,'Eternal Potion IV':c.marvelousEarned-c.marvelousClaimed};if(Object.values(out).every(n=>n<=0))throw Error('現在受け取れるPray報酬はありません。');for(const [k,n]of Object.entries(out))if(n>0)add(p.items,k,n);c.rareClaimed=c.rareEarned;c.marvelousClaimed=c.marvelousEarned;return out}
 function selectorBiomes(){return Object.keys(S.biomes).filter(k=>S.biomes[k][0]<S.biomes.Collapse[0]&&!['Violet','Solubility'].includes(k))}
-function effectAction(p,k,mode,t=now()){const b=p.buffs[k],f=p.pausedBuffs[k];if(mode==='pause'){if(!b||!(b.remaining>0||b.until>t))throw Error('この効果は有効ではありません。');p.pausedBuffs[k]={...b,seconds:b.until?b.until-t:undefined};delete p.pausedBuffs[k].until;delete p.buffs[k]}else if(mode==='resume'){if(!f)throw Error('停止中の効果がありません。');p.buffs[k]={...f,until:f.seconds?t+f.seconds:undefined};delete p.buffs[k].seconds;delete p.pausedBuffs[k]}else if(mode==='remove'){delete p.buffs[k];delete p.pausedBuffs[k]}}
+function effectAction(p,k,mode,t=now()){const b=p.buffs[k],f=p.pausedBuffs[k];if(mode==='pause'){if(!b||!(b.remaining>0||b.until>t))throw Error('この効果は有効ではありません。');p.pausedBuffs[k]={...b,seconds:b.until?b.until-t:undefined};delete p.pausedBuffs[k].until;delete p.buffs[k]}else if(mode==='resume'){if(!f)throw Error('停止中の効果がありません。');if(paused(p,k))throw Error('このWorldでは効果を再開できません。');p.buffs[k]={...f,until:f.seconds?t+f.seconds:undefined};delete p.buffs[k].seconds;delete p.pausedBuffs[k]}else if(mode==='remove'){delete p.buffs[k];delete p.pausedBuffs[k]}}
 function achievements(p){const list=Object.entries(ACHIEVEMENTS).map(([id,name])=>({id,name,earned:!!p.discovered[id],claimed:p.achClaimed.includes(id)}));list.push({id:'sod_collection',name:'Power of Destruction',earned:DESTRUCTION.every(k=>p.discovered[k]),claimed:p.achClaimed.includes('sod_collection')});return list}
 function claimAchievement(p,id){const row=achievements(p).find(x=>x.id===id);if(!row?.earned||row.claimed)throw Error('報酬を受け取れません。');p.achClaimed.push(id);if(id==='sod_collection')add(p.gears,'power_of_destruction',1);else add(p.items,'Eternal Potion II',100)}
 function bestOwned(p){return Object.keys(p.auras).filter(k=>p.auras[k]>0).sort((a,b)=>rarity(b)-rarity(a))[0]||null}
@@ -245,7 +245,7 @@ function seeded(label){let h=2166136261;for(const c of label)h=Math.imul(h^c.cha
 
 function effects(p,t=now(),special=null){
  const g=gear(p),sf=soulEffects(p),negative=p.world==='normal'&&(g.luck_percent||0)<0,inv=biome(p,t)==='Inverted'&&p.inversion;let luck=1+(g.luck_percent||0)/100;
- const pauseLv=negative||inv||active(p,'Unlucky Potion',t)||special?.luck<0;
+ const pauseLv=negative||inv||active(p,'Unlucky Potion',t)||(p.world!=='cyberpunk'&&special?.luck<0);
  if(negative)luck=Math.min(-1,luck);else if(!pauseLv&&p.levelLuck)luck+=levelLuckEarned(p.rolls)+(p.world==='cyberpunk'?cyberLevelLuckEarned(p.rolls):0);
  if(p.world==='cyberpunk')luck+=(g.cyber_luck_percent||0)/100;
  if(!negative&&p.playUntil>t)luck+=p.playLuck/100;
@@ -253,7 +253,7 @@ function effects(p,t=now(),special=null){
  if(inv)luck=p.equipped==='nullity_power'&&luck<0?luck-1:Math.min(-1,luck);
  if(active(p,'Unlucky Potion',t))luck=Math.min(0,luck)-1;
  luck*=(sf.final||1)*(p.world==='cyberpunk'?(sf.cyber||1):1);
- if(special){let extra=(special.luck||0)*(X.activeEvent(p,t)?.potionLuck||1);if(special.eternal)extra*=(g.eternal_multiplier||1)*(sf.ep||1);if(special.type==='shard_of_destruction')extra*=(g.sod_luck_multiplier||1)*(sf.sod_luck||1);if(special.type==='cyber_drink')extra*=sf.drink||1;if(inv)extra=Math.min(0,extra);luck+=extra;}
+ if(special&&(special.type==='cyber_drink')===(p.world==='cyberpunk')){let extra=(special.luck||0)*(X.activeEvent(p,t)?.potionLuck||1);if(special.eternal)extra*=(g.eternal_multiplier||1)*(sf.ep||1);if(special.type==='shard_of_destruction')extra*=(g.sod_luck_multiplier||1)*(sf.sod_luck||1);if(special.type==='cyber_drink')extra*=sf.drink||1;if(inv)extra=Math.min(0,extra);luck+=extra;}
  if(christmas(t)&&p.world==='normal')luck+=(luck<0?-.5:.5)*(sf.final||1);
  if(inv&&p.soul==='Negative Soul')luck*=1.5;if(luck<0)luck*=sf.negative||1;
  if(biome(p,t)==='Solubility')luck*=1.5;if(p.world==='cyberpunk')luck=Math.max(0,luck);
@@ -274,13 +274,13 @@ function rotateBiome(p,t,rng){const w=seasons.map(k=>[k,1/S.biomes[k][0]]);w.pus
 function tickBiome(p,t,rng=Math.random){if(p.world==='cyberpunk')return false;if(t<=p.biomeChecked)return false;const old=p.biome;p.biomeChecked=t;if(p.biome==='Normal'||p.biomeUntil<=t){const next=p.extra.biomeQueue.shift();if(next){setBiome(p,next.biome,t,true);p.biomeUntil=t+next.seconds}else rotateBiome(p,t,rng);}else if(!p.biomeForced&&[...common,...seasons].includes(p.biome)&&rng()<hazard)setBiome(p,weighted(rareWeights,rng),t);return old!==p.biome;}
 const poolCache=new Map();
 function pool(p,t,special,boost=1){
- const {luck}=effects(p,t,special),b=biome(p,t),g=gear(p),sf=soulEffects(p),requires=Object.entries(p.buffs).filter(([_,v])=>v.until>t).map(([k])=>k).sort().join('|'),cacheKey=[p.world,b,p.equipped,p.soul,luck,special?.type,boost,requires].join('~');
+ const {luck}=effects(p,t,special),b=biome(p,t),g=gear(p),sf=soulEffects(p),requires=Object.entries(p.buffs).filter(([k,v])=>v.until>t&&!paused(p,k)).map(([k])=>k).sort().join('|'),cacheKey=[p.world,b,p.equipped,p.soul,luck,special?.type,boost,requires].join('~');
  if(poolCache.has(cacheKey))return poolCache.get(cacheKey);
  const activeBiomes=b==='Solubility'?['Normal',...Object.keys(S.biomes).filter(k=>S.biomes[k][0]<=30000&&!seasons.includes(k))]:[b];
  const rows=[];
  for(const a of D.auras){
   const n=rarity(a.id);if(!n||a.retired||a.enabled===false||a.world!==p.world||a.event&&!S.enabled_events.includes(a.event))continue;
-  if(a.required_equipped_gear&&a.required_equipped_gear!==p.equipped)continue;
+  if(a.required_equipped_gear&&(a.required_equipped_gear!==p.equipped||p.world==='cyberpunk'&&!CYBER.has(p.equipped)))continue;
   if(a.biome&&!activeBiomes.some(x=>x.toLowerCase()===a.biome.toLowerCase())&&!(b==='Cyberpunk'&&['cyberspace','cyberpunk'].includes(a.biome.toLowerCase())))continue;
   if(a.requires_item&&!active(p,a.requires_item,t))continue;
   let q,priority=0;
@@ -337,7 +337,7 @@ function bulkRoll(p,count,t=now(),rng=Math.random){count=Math.floor(count);if(!N
  for(const [item,buff]of Object.entries(p.buffs)){if(!remaining)break;if(item==='Single Multi Potion'||paused(p,item)||buff.remaining<=0||!buff.remaining||p.rolls<(MIN_ROLLS[item]||0))continue;const amount=Math.min(remaining,buff.remaining);batch(amount,buff,item);buff.remaining-=amount;remaining-=amount;if(!buff.remaining)delete p.buffs[item]}
  if(remaining)batch(remaining);
  const interval=g.bonus_roll_interval||0,window=g.bonus_roll_count||0;if(interval&&window){const done=x=>{x=Math.max(0,x-interval);return Math.floor(x/interval)*window+Math.min(x%interval,window)};batch(done(start+n)-done(start),null,null,true)}
- const single=p.buffs['Single Multi Potion'];if(single?.remaining>0){const used=Math.min(n,single.remaining);batch(used*99999,null,'Single Multi Potion',true);single.remaining-=used;if(!single.remaining)delete p.buffs['Single Multi Potion']}
+ const single=p.buffs['Single Multi Potion'];if(single?.remaining>0&&!paused(p,'Single Multi Potion')){const used=Math.min(n,single.remaining);batch(used*99999,null,'Single Multi Potion',true);single.remaining-=used;if(!single.remaining)delete p.buffs['Single Multi Potion']}
  for(const [id,qty]of Object.entries(found)){X.serialAdd(p,id,qty);add(p.obtained,id,qty);if(A[id].one_in>=100000000)holidayRecord(p,'rare_aura',qty,t);if(A[id].one_in>=1000000000)holidayRecord(p,'billion_aura',qty,t);if(!p.discovered[id]){newIds.add(id);p.discovered[id]=t||1;}add(p.auras,id,qty);qProgress(p,'aura',id,qty,t);if(rarity(id))qProgress(p,'rarity',rarity(id),qty,t);if(!p.best||rarity(id)>rarity(p.best))p.best=id;add(p.sessionFinds,id,qty)}
  qProgress(p,'roll',null,n,t);qProgress(p,'world',p.world,n,t);holidayRecord(p,'rolls',n,t);p.sessionRolls+=n;awardLevels(p);
  const results=Object.entries(found).sort((a,b)=>rarity(b[0])-rarity(a[0])||b[1]-a[1]);const rows=results.map(([id,count])=>({id,count,at:t,biome:b,fresh:newIds.has(id)}));p.last=rows[0]?.id||p.last;p.extra.latest=rows;
@@ -377,7 +377,7 @@ function roll(p,count=1,t=now(),rng=Math.random){
   const boost=boostInterval&&(p.rolls+1)%boostInterval===0?1+(g.trng_bonus_percent||0)/100:1;
   const id=draw(pool(p,t,special,boost),rng);add(found,id,1);if(timed.length||source)track(id,source);p.rolls++;p.clusters+=S.clusters_per_roll||1;
   const interval=g.bonus_roll_interval||0,window=g.bonus_roll_count||0;if(interval&&p.rolls>=interval&&(p.rolls-interval-1+interval)%interval<window)nBonus++;
-  const single=p.buffs['Single Multi Potion'];if(single?.remaining>0){single.remaining--;if(!single.remaining)delete p.buffs['Single Multi Potion'];const dist=pool(p,t,null);for(let n=0;n<99999;n++){const id=draw(dist,rng);add(found,id,1);track(id,'Single Multi Potion')}}
+  const single=p.buffs['Single Multi Potion'];if(single?.remaining>0&&!paused(p,'Single Multi Potion')){single.remaining--;if(!single.remaining)delete p.buffs['Single Multi Potion'];const dist=pool(p,t,null);for(let n=0;n<99999;n++){const id=draw(dist,rng);add(found,id,1);track(id,'Single Multi Potion')}}
  }
  if(nBonus){const dist=pool(p,t,null);for(let n=0;n<nBonus;n++){const id=draw(dist,rng);add(found,id,1);if(timed.length)track(id,null)}}
  for(const [id,n] of Object.entries(found)){X.serialAdd(p,id,n);add(p.obtained,id,n);if(A[id].one_in>=100000000)holidayRecord(p,'rare_aura',n,t);if(A[id].one_in>=1000000000)holidayRecord(p,'billion_aura',n,t);if(!p.discovered[id]){newIds.add(id);p.discovered[id]=t||1;}add(p.auras,id,n);qProgress(p,'aura',id,n,t);if(rarity(id))qProgress(p,'rarity',rarity(id),n,t);if(!p.best||rarity(id)>rarity(p.best))p.best=id;}
