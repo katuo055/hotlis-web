@@ -266,3 +266,123 @@ body{background:radial-gradient(ellipse at 90% 8%,#212121 0%,#111111 45%,#090909
 .cutscene-settings input{flex:1;min-width:130px;width:100%;max-width:220px}
 .cutscene-settings .cutscene-presets .btn{margin:3px 0}
 .cutscene-settings .tiny{font-size:12px;margin:5px 0 10px}
+
+/* 0.5.5: supplied item lettering; preserve the original full-resolution assets. */
+.item-title-art{display:inline-block;position:relative;flex:none;vertical-align:middle;width:min(100%,calc(var(--logo-ratio) * var(--logo-maxh,52px)));aspect-ratio:var(--logo-ratio);overflow:hidden;line-height:0}
+.item-title-art>img{position:absolute!important;display:block!important;pointer-events:none;left:var(--logo-img-left);top:var(--logo-img-top);width:var(--logo-img-width)!important;height:auto!important;min-width:0!important;max-width:none!important;max-height:none!important;object-fit:initial!important;filter:none!important}
+.original-board .item-title-art{--logo-maxh:5.5cqw}
+.original-board .shop-slot-name .item-title-art,.original-board .doctor-slot-name .item-title-art{--logo-maxh:2.9cqw}
+.responsive-board .tile-title{width:100%;display:flex;justify-content:center;align-items:center}
+.shop-flow-desc strong{display:block;width:100%}
+.shop-flow-desc .item-title-art{--logo-maxh:34px}
+.menu-toggle{display:none}
+.responsive-board .board-slot{position:relative;inset:auto;min-width:0;max-width:100%;border-radius:2px}
+.responsive-board .aura-flow-layout{grid-template-columns:minmax(145px,25%) minmax(0,1fr)}
+.responsive-board .aura-scroll{overflow:auto;overscroll-behavior:contain}
+.responsive-board .responsive-inventory-scroll{max-height:58vh;overflow:auto;min-width:0;overscroll-behavior:contain}
+.responsive-board .power-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,135px),1fr))}
+.responsive-board .power-tile{width:100%;height:auto;min-height:110px}
+.responsive-board .responsive-track{position:relative;overflow-x:auto;overflow-y:hidden;max-width:100%;touch-action:pan-x;overscroll-behavior-inline:contain}
+.responsive-board .craft-tile{flex:0 0 150px;min-height:140px;width:150px;height:auto}
+.responsive-board .shop-scroll{max-height:58vh;overflow:auto;min-height:180px}
+.responsive-board .shop-flow-item{width:100%;height:auto;max-width:100%;min-width:0}
+.responsive-board .shop-flow-desc{flex:1}
+.responsive-board .inline-use{padding:8px 0;gap:8px}
+.responsive-board .inline-use label{font-size:14px}
+.responsive-board .inline-use label span{font-size:12px}
+.responsive-board .inline-use-row{gap:6px}
+.responsive-board .inline-use input[type=number],.responsive-board .inline-use select,.responsive-board .inline-use button{height:44px;min-height:44px;padding:6px 10px;font-size:16px}
+.responsive-board .inline-use input{width:0}
+.responsive-board .web-detail .detail-title{--logo-maxh:70px}
+.responsive-board .web-detail .controls{flex-wrap:wrap}
+.responsive-board .board-aura{height:auto;border:1px solid #666}
+.responsive-board .empty-grid{min-height:100px}
+@media(max-width:1100px){
+ .main,.content,#content,.panel,.web-detail,.web-split,.aura-flow-layout,.responsive-board{min-width:0}
+ .responsive-board .aura-flow-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,115px),1fr))}
+ .responsive-board .aura-flow-layout{grid-template-columns:minmax(145px,25%) minmax(0,1fr)}
+ .responsive-board .web-split{grid-template-columns:minmax(0,1fr) minmax(220px,35%)}
+ .original-toolbar,.controls,.tabline,.web-board-heading{flex-wrap:wrap}
+ .section-head,.shop-head,.panel-head{flex-wrap:wrap}
+ .stat{min-width:0}
+ .stat strong{overflow-wrap:anywhere}
+}
+@media(max-width:900px){
+ .responsive-board .web-split{grid-template-columns:minmax(0,1fr)}
+ .responsive-board .aura-flow-layout{grid-template-columns:minmax(0,1fr)}
+ .responsive-board .aura-rail .rail-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .responsive-board .rail-metrics dd{overflow-wrap:anywhere}
+ .responsive-board .aura-rail h3{display:none}
+ .responsive-board .rail-biome{flex-direction:row;margin-top:0;padding-top:6px}
+ .responsive-board .rail-biome img{width:33%;max-height:38px}
+ .responsive-board .shop-scroll{max-height:48vh}
+ .responsive-board .aura-scroll{max-height:55vh}
+}
+@media(max-width:760px){
+ .sidebar{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+ .sidebar .brand{flex:1;margin:0}
+ .menu-toggle{display:block;flex:none;border:1px solid #888;padding:9px 14px;min-height:44px;background:linear-gradient(#292a30,#111);color:#eee;font:inherit;border-radius:4px;cursor:pointer}
+ .sidebar #nav{display:none;width:100%;max-height:60dvh;overflow:auto;overscroll-behavior:contain}
+ .sidebar.menu-open #nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .sidebar .nav{min-height:44px;font-size:12px;padding:7px 9px;text-align:left}
+ .sidebar .nav>span:nth-child(2){display:inline;overflow-wrap:anywhere}
+ .sidebar .nav-count{display:none}
+ .main{padding:10px;min-width:0}
+ .top{gap:6px;flex-wrap:wrap}.top h1{font-size:20px}
+ .world-badge{max-width:100%;white-space:normal}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .stats .stat{padding:8px;gap:7px}
+ .stat .metric{font-size:10px}
+ .stat strong{font-size:clamp(13px,4vw,19px);line-height:1.2}
+ .stat .sicon{width:26px;height:26px;font-size:15px;flex:none}
+ .stat>div{min-width:0}
+ .controls{width:100%;min-width:0}
+ .controls>.field,.controls>select,.controls>input{flex:1;min-width:0;max-width:100%}
+ .btn,.tab,.nav{min-height:44px;white-space:normal}
+ .responsive-board .aura-flow-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .responsive-board .power-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .responsive-board .power-tile{min-height:100px}
+ .responsive-board .craft-tile{flex-basis:138px;min-height:132px}
+ .responsive-board .aura-scroll{min-height:150px;max-height:52dvh}
+ .responsive-board .aura-rail{gap:5px;padding:8px}
+ .responsive-board .aura-rail .rail-metrics{gap:5px}
+ .responsive-board .rail-metrics dd{font-size:12px}
+ .responsive-board .rail-metrics dt{font-size:9px}
+ .responsive-board .rail-selected{flex-wrap:wrap}
+ .responsive-board .web-board-heading h2{font-size:17px}
+ .responsive-board .web-board-heading span{font-size:10px;text-align:right}
+ .responsive-board .detail-title{min-height:55px}
+ .responsive-board .mat-header{font-size:11px}
+ .responsive-board .shop-flow-qty{font-size:14px;width:49px;height:49px}
+ .responsive-board .shop-flow-desc strong{font-size:14px}
+ .responsive-board .shop-flow-item{min-height:86px}
+ .roll-console-controls .controls{flex-wrap:wrap}
+ .roll-console-controls .controls .btn{flex:1 1 130px}
+ .activity-row{grid-template-columns:42px minmax(0,1fr) minmax(0,90px);gap:6px}
+ .activity-row .time{display:none}
+ .activity-row .rarity{font-size:10px;white-space:normal;overflow-wrap:anywhere}
+ .activity-row strong{overflow-wrap:anywhere}
+ .quest-top .tab{min-width:0}
+ .quest-top .tabline{min-width:0}
+ .quest-shell .quest-list,.achievement-shell .quest-list{min-height:200px;max-height:52dvh}
+ .extra-row,.pair,.item-stat,.settings-line{flex-wrap:wrap;overflow-wrap:anywhere}
+ dialog:not(.cutscene-mode){max-width:calc(100vw - 18px);max-height:calc(100dvh - 18px);padding:14px}
+}
+@media(max-width:360px){.responsive-board .aura-flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat .sicon{display:none}.main{padding:7px}.sidebar .nav{font-size:11px}.responsive-board .inline-use button{padding:6px}}
+@media(max-width:760px){
+ .sidebar .brand{display:flex!important;align-items:center;min-width:0;flex:1;gap:8px}
+ .sidebar .brand>div{display:block!important}
+ .sidebar .brandmark{width:32px;height:32px;min-width:32px;font-size:20px}
+ .sidebar .brand strong{font-size:14px;letter-spacing:.05em}
+ .sidebar .brand small{font-size:8px}
+ body[data-page="roll"] #content{display:flex;flex-direction:column;gap:10px}
+ body[data-page="roll"] .roll-console{order:-1;margin:0}
+ body[data-page="roll"] .roll-console .roll-result-small{min-height:80px}
+ body[data-page="roll"] .roll-console-controls{gap:6px}
+ body[data-page="roll"] #liveBoard{min-width:0}
+ .stats .stat{padding:6px 8px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stats .stat .sicon{display:none}
+ .stats .stat .metric{font-size:9px;letter-spacing:0}
+ .stats .stat strong{font-size:clamp(11px,3.5vw,17px)}
+}

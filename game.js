@@ -3,18 +3,20 @@
 'use strict';
 const X=globalThis.HotlisExtra,D=globalThis.HOTLIS_DATA,A=Object.fromEntries(D.auras.map(a=>[a.id,a])),G=Object.fromEntries(D.gears.map(g=>[g.id,g])),S=D.settings;
 const CYBER=new Set(['cyber_power','cyber_power_v2','cyber_power_v3']),ETERNAL=new Set(['Eternal Potion I','Eternal Potion II','Eternal Potion III','Eternal Potion IV','Eternal Potion V']);
+const SPEED_POTIONS={'Multi Potion':43200,'Mini Multi Potion':1800,'Mini Multi Potion II':7200};
 const TIMED={'Luck Potion':[1,60],'Magic Potion':[3,120],'Unlucky Potion':[-1,600],'Lucky Drink':[1,60]};
 const CHARGED={'Eternal Potion I':[100000,'normal'],'Eternal Potion II':[1250000,'normal'],'Eternal Potion III':[12500000,'normal'],'Eternal Potion IV':[150000000,'normal'],'Eternal Potion V':[750000000,'normal'],'Shard of Destruction':[3000000,'shard_of_destruction'],'Ephemeral Potion I':[-300000,'negative'],'Ephemeral Potion II':[-5000000,'negative'],'Eclipse Potion':[240000,'eclipse_potion'],'Eternal Drink':[1000000,'cyber_drink'],'Single Multi Potion':[0,'single_multi']};
 const MIN_ROLLS={'Eternal Drink':500000,'Eternal Potion V':15000000,'Eternal Potion IV':10000000,'Shard of Destruction':3500000};
-const ITEM_NAMES=new Set([...Object.keys(TIMED),...Object.keys(CHARGED),'Power','Multi Potion','Mini Multi Potion','Biome Selector',"Soul's Fate",...Object.keys(D.recipes).filter(k=>!k.startsWith('gear:')),...Object.values(D.recipes).flatMap(r=>Object.keys(r).filter(k=>k.startsWith('item:')).map(k=>k.slice(5)))]);
+const ITEM_NAMES=new Set([...Object.keys(TIMED),...Object.keys(CHARGED),'Power','Multi Potion','Mini Multi Potion','Mini Multi Potion II','Biome Selector',"Soul's Fate",...Object.keys(D.recipes).filter(k=>!k.startsWith('gear:')),...Object.values(D.recipes).flatMap(r=>Object.keys(r).filter(k=>k.startsWith('item:')).map(k=>k.slice(5)))]);
 const SOULS={'Lucky Soul':[439,{final:1.07}],'Eternal Soul':[250,{ep:1.25}],'Negative Soul':[150,{negative:1.2}],'Cyber Soul':[100,{cyber:1.75,drink:2}],'Truly Soul':[50,{trng:3}],'Decaying Soul':[10,{sod_luck:1.5,sod_chance:1.5}],'Brilliance Soul':[1,{final:1.2,trng:1.75,ep:1.5}]};
 const CHRISTMAS_START=Date.parse('2026-12-25T00:00:00+09:00')/1000,CHRISTMAS_END=Date.parse('2027-01-04T00:00:00+09:00')/1000;
 const CHRISTMAS_SALE={'Eternal Potion I':35000,'Eternal Potion II':60000,'Eternal Potion III':425000,'Shard of Destruction':100000};
 const CHRISTMAS_QUESTS={rolls:[1000000,'Base rolls (all worlds)',{'Eternal Potion II':25,'Eternal Potion III':1}],craft_potions:[50,'Potions crafted',{'Eternal Potion II':15,'Eclipse Potion':5}],rare_aura:[5,'Roll 5 Auras of 100M+ positive rarity',{'Eternal Potion II':30,'Eternal Potion III':2,'Ephemeral Potion II':1}],billion_aura:[1,'Roll an Aura of 1B+ positive rarity',{'Eternal Potion II':50,'Eternal Potion IV':1}]};
-const POTIONS=new Set(['Luck Potion','Magic Potion','Unlucky Potion','Mini Multi Potion','Multi Potion','Single Multi Potion','Eternal Potion I','Eternal Potion II','Eternal Potion III','Eternal Potion IV','Eternal Potion V','Ephemeral Potion I','Ephemeral Potion II','Eclipse Potion']);
+const POTIONS=new Set(['Luck Potion','Magic Potion','Unlucky Potion','Mini Multi Potion','Mini Multi Potion II','Multi Potion','Single Multi Potion','Eternal Potion I','Eternal Potion II','Eternal Potion III','Eternal Potion IV','Eternal Potion V','Ephemeral Potion I','Ephemeral Potion II','Eclipse Potion']);
 const ACHIEVEMENTS={paradox_collapse:'Time Of Collapse',the_vast_universe:'Vast Universe',the_promised_skies_v2:'The Promise',chronoxus:'Time God',neptune:'God Of The Sea',constellation:'The Stars Shine',catastrophe:'Catastrophic Summer',misconception:'Beyond Misconception'};
 const DESTRUCTION=['duskryn','pixelhero_decayed','vanquished','voidspace','nightbringer'];
-const key='hotlis.web.v1.save'; const now=()=>Math.floor(Date.now()/1000), rarity=k=>Math.abs(A[k]?.one_in||0), level=x=>Math.min(100,Math.floor(Math.cbrt(Math.max(0,x)/200)+1.000000001)), levelXP=l=>200*(l-1)**3;
+const key='hotlis.web.v1.save'; const now=()=>Math.floor(Date.now()/1000), rarity=k=>Math.abs(A[k]?.one_in||0), MAX_LEVEL=300, level=x=>Math.min(MAX_LEVEL,Math.floor(Math.cbrt(Math.max(0,x)/200)+1.000000001)), levelXP=l=>200*(l-1)**3;
+const levelLuckEarned=x=>(Math.floor(Math.min(90,level(x))/10)+Math.floor(Math.max(0,level(x)-100)/10))*.5,cyberLevelLuckEarned=x=>Math.floor(Math.max(0,level(x)-100)/20)*.5;
 const clampInt=(val,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(val)&&val>=0?Math.min(max,val):0;
 const add=(obj,k,n)=>{obj[k]=Math.max(0,(obj[k]||0)+n);if(!obj[k])delete obj[k];};
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -31,7 +33,7 @@ function validate(raw){
  for(const k of ['equipped','normalPower','cyberPower'])p[k]=p.gears[raw[k]]?raw[k]:null;if(p.world==='cyberpunk'&&!CYBER.has(p.equipped))p.equipped=null;
  for(const k of ['music','cutscenes','levelLuck'])p[k]=raw[k]!==false;p.autobuy=raw.autobuy===true;
  p.cutsceneMinRarity=clampInt(raw.cutsceneMinRarity);p.cutsceneOnce=raw.cutsceneOnce===true;p.cutsceneSeen=Object.fromEntries(Object.keys(mapCounts(raw.cutsceneSeen,k=>Object.hasOwn(A,k))).map(k=>[k,1]));
- p.levelRewarded=Math.min(level(p.rolls),Math.max(1,clampInt(raw.levelRewarded,100)));
+ p.levelRewarded=Math.min(level(p.rolls),Math.max(1,clampInt(raw.levelRewarded,MAX_LEVEL)));
  p.doctorCycle=Number.isSafeInteger(raw.doctorCycle)?raw.doctorCycle:-1;
  p.soul=Object.hasOwn(SOULS,raw.soul)?raw.soul:null;p.soulDay=Number.isSafeInteger(raw.soulDay)?raw.soulDay:-1;p.soulDaily=clampInt(raw.soulDaily??2,2);p.soulExtra=clampInt(raw.soulExtra);p.inversion=raw.inversion!==false;
  p.autocraft=Array.isArray(raw.autocraft)?[...new Set(raw.autocraft.filter(k=>Object.hasOwn(D.recipes,k)))]:[];
@@ -62,7 +64,7 @@ function validate(raw){
   const valid=[...(D.shops[kind].items_examples||D.shops[kind].items||[]),...(D.shops[kind].rotating_items||[])];
   p.shops[kind]={cycle:q.cycle,rows:q.rows.map(r=>{const v=valid.find(x=>x.item===r?.item);return v?{...v,stock:clampInt(r.stock,10000)}:null;}).filter(Boolean)};
  }
- p.extra=X.sanitize(raw.extra);X.repairSerials(p);return p;
+ p.extra=X.sanitize(raw.extra);X.repairSerials(p);if(p.levelRewarded>=100)awardLevels(p);return p;
 }
 function saved(){let debug=false;try{debug=localStorage.getItem(key+'.mode')==='debug';const s=localStorage.getItem(key+(debug?'.debug':''));let p=s?validate(JSON.parse(s)):fresh();p._debug=debug;if(debug){p.extra.serials={};p.extra.serialCounter={};p.extra.alerts=[]}return p}catch{let p=fresh();p._debug=debug;return p}}
 function save(p){p.savedAt=Date.now();try{localStorage.setItem(key+(p._debug?'.debug':''),JSON.stringify(p));return true}catch{return false}}
@@ -70,7 +72,7 @@ function switchProfile(p){save(p);localStorage.setItem(key+'.mode',p._debug?'mai
 function loadTest(){return fresh()}
 function gear(p){return G[p.equipped]||{}}
 function biome(p,t=now()){return p.world==='cyberpunk'?'Cyberpunk':X.activeEvent(p,t)?.biome||p.biome}
-function paused(p,item){return p.world==='cyberpunk'?(ETERNAL.has(item)||item==='Eclipse Potion'):item==='Eternal Drink'}
+function paused(p,item){return p.world==='cyberpunk'?(ETERNAL.has(item)||item==='Eclipse Potion'):(item==='Eternal Drink'||item==='Lucky Drink')}
 function active(p,k,t){return p.buffs[k]?.until>t}
 function christmas(t){return t>=CHRISTMAS_START&&t<CHRISTMAS_END}
 function holidayRecord(p,k,n,t){if(!christmas(t)||n<=0)return;const r=p.holiday[k]||{progress:0,claimed:false};r.progress=Math.min(CHRISTMAS_QUESTS[k][0],r.progress+n);p.holiday[k]=r}
@@ -94,7 +96,7 @@ function seeded(label){let h=2166136261;for(const c of label)h=Math.imul(h^c.cha
 function effects(p,t=now(),special=null){
  const g=gear(p),sf=soulEffects(p),negative=p.world==='normal'&&(g.luck_percent||0)<0,inv=biome(p,t)==='Inverted'&&p.inversion;let luck=1+(g.luck_percent||0)/100;
  const pauseLv=negative||inv||active(p,'Unlucky Potion',t)||special?.luck<0;
- if(negative)luck=Math.min(-1,luck);else if(!pauseLv&&p.levelLuck)luck+=Math.floor(Math.min(90,level(p.rolls))/10)*.5;
+ if(negative)luck=Math.min(-1,luck);else if(!pauseLv&&p.levelLuck)luck+=levelLuckEarned(p.rolls)+(p.world==='cyberpunk'?cyberLevelLuckEarned(p.rolls):0);
  if(p.world==='cyberpunk')luck+=(g.cyber_luck_percent||0)/100;
  if(!negative&&p.playUntil>t)luck+=p.playLuck/100;
  for(const [item,b] of Object.entries(p.buffs))if(item!=='Unlucky Potion'&&b.until>t&&!paused(p,item))luck+=negative?Math.min(0,b.luck||0):(b.luck||0);
@@ -110,7 +112,7 @@ function effects(p,t=now(),special=null){
 }
 function awardLevels(p){
  const lv=level(p.rolls);
- for(let l=p.levelRewarded+1;l<=lv;l++){if(l===100)add(p.gears,'etemal_power',1);else if(l%10!==0){const [item,qty]=l<10?['Eternal Potion I',5]:l<50?['Eternal Potion II',5]:l<80?['Eternal Potion III',2]:['Eternal Potion IV',1];add(p.items,item,qty);}}
+ for(let l=p.levelRewarded+1;l<=lv;l++){if(l>100)add(p.items,'Eternal Potion II',5);else if(l===100)add(p.gears,'etemal_power',1);else if(l%10!==0){const [item,qty]=l<10?['Eternal Potion I',5]:l<50?['Eternal Potion II',5]:l<80?['Eternal Potion III',2]:['Eternal Potion IV',1];add(p.items,item,qty);}}
  p.levelRewarded=lv;
 }
 function weighted(options,rng=Math.random){let total=options.reduce((s,x)=>s+x[1],0),r=rng()*total;for(const [k,w] of options){if((r-=w)<0)return k}return options.at(-1)?.[0]}
@@ -238,16 +240,16 @@ function roll(p,count=1,t=now(),rng=Math.random){
 function pray(p,t=now(),rng=Math.random){if(p.playReady>t)throw Error('Prayのクールダウン中です。');const draw=rng();p.playLuck=draw<S.play_marvelous_chance?S.play_marvelous_luck_percent:draw<S.play_marvelous_chance+S.play_rare_chance?S.play_rare_luck_percent:S.play_luck_percent;p.playUntil=t+S.play_seconds;p.playReady=t+S.play_cooldown;const c=p.prayClaims;if(p.playLuck===S.play_rare_luck_percent){c.rareStreak++;if(c.rareStreak===2){c.rareStreak=0;c.rareEarned++}}else{c.rareStreak=0;if(p.playLuck===S.play_marvelous_luck_percent)c.marvelousEarned++}return p.playLuck;}
 function use(p,item,n=1,t=now(),selectedBiome=null){
  n=clampInt(n);if(n<1||n>(p.items[item]||0))throw Error('アイテムが不足しています。');if(paused(p,item))throw Error('このWorldでは使用できません。');if(p.rolls<(MIN_ROLLS[item]||0))throw Error((MIN_ROLLS[item]||0).toLocaleString()+' Rollsが必要です。');
- if(p.pausedBuffs[item==='Mini Multi Potion'?'Multi Potion':item])throw Error('停止中の効果を再開してください。');if(item==="Soul's Fate"){p.soulExtra+=n;}else if(item==='Biome Selector'){if(!selectedBiome||!selectorBiomes().includes(selectedBiome)||p.world==='cyberpunk')throw Error('バイオームを選択してください。');if(n!==1)throw Error('1個ずつ使用してください。');if(X.activeEvent(p,t)?.biome||p.biome===selectedBiome&&p.biomeUntil>t)throw Error('そのBiomeは選択できません。');setBiome(p,selectedBiome,t,true);}
- else if(item==='Multi Potion'||item==='Mini Multi Potion'){const dur=item==='Multi Potion'?43200:1800;const b=p.buffs['Multi Potion'];p.buffs['Multi Potion']={until:Math.max(t,b?.until||0)+dur*n,speed:2};}
+ if(p.pausedBuffs[Object.hasOwn(SPEED_POTIONS,item)?'Multi Potion':item])throw Error('停止中の効果を再開してください。');if(item==="Soul's Fate"){p.soulExtra+=n;}else if(item==='Biome Selector'){if(!selectedBiome||!selectorBiomes().includes(selectedBiome)||p.world==='cyberpunk')throw Error('バイオームを選択してください。');if(n!==1)throw Error('1個ずつ使用してください。');if(X.activeEvent(p,t)?.biome||p.biome===selectedBiome&&p.biomeUntil>t)throw Error('そのBiomeは選択できません。');setBiome(p,selectedBiome,t,true);}
+ else if(Object.hasOwn(SPEED_POTIONS,item)){const dur=SPEED_POTIONS[item];const b=p.buffs['Multi Potion'];p.buffs['Multi Potion']={until:Math.max(t,b?.until||0)+dur*n,speed:2};}
  else if(Object.hasOwn(TIMED,item)){const [luck,dur]=TIMED[item];p.buffs[item]={luck,until:Math.max(t,p.buffs[item]?.until||0)+dur*n};}
  else if(Object.hasOwn(CHARGED,item)){const [luck,type]=CHARGED[item];p.buffs[item]={luck,type,remaining:(p.buffs[item]?.remaining||0)+n,eternal:ETERNAL.has(item)};}
  else throw Error('このアイテムは素材、またはWeb未実装の効果です。');
  add(p.items,item,-n);X.potionUse(p,item,n);return true;
 }
 function material(p,k){if(k.startsWith('item:'))return p.items[k.slice(5)]||0;if(k.startsWith('gear:'))return p.gears[k.slice(5)]||0;return p.locks.includes(k)?0:p.auras[k]||0}
-function maxCraft(p,k){const r=D.recipes[k];return r?Math.min(...Object.entries(r).map(([m,v])=>Math.floor(material(p,m)/v))):0}
-function craft(p,k,n=1,t=now()){n=clampInt(n);if(!n||n>maxCraft(p,k))throw Error('素材が不足しています。');for(const [m,v] of Object.entries(D.recipes[k])){if(m.startsWith('gear:'))add(p.gears,m.slice(5),-v*n);else if(m.startsWith('item:'))add(p.items,m.slice(5),-v*n);else{X.serialRemove(p,m,v*n);add(p.auras,m,-v*n);}}
+function maxCraft(p,k){if(k==='Lucky Drink'&&p.world!=='cyberpunk')return 0;const r=D.recipes[k];return r?Math.min(...Object.entries(r).map(([m,v])=>Math.floor(material(p,m)/v))):0}
+function craft(p,k,n=1,t=now()){if(k==='Lucky Drink'&&p.world!=='cyberpunk')throw Error('Lucky DrinkはCyberpunkでのみ作成できます。');n=clampInt(n);if(!n||n>maxCraft(p,k))throw Error('素材が不足しています。');for(const [m,v] of Object.entries(D.recipes[k])){if(m.startsWith('gear:'))add(p.gears,m.slice(5),-v*n);else if(m.startsWith('item:'))add(p.items,m.slice(5),-v*n);else{X.serialRemove(p,m,v*n);add(p.auras,m,-v*n);}}
  if(k.startsWith('gear:'))add(p.gears,k.slice(5),n);else{add(p.items,k,n);if(k!=='Power')qProgress(p,'craft_any',null,n,t);if(POTIONS.has(k))holidayRecord(p,'craft_potions',n,t);}qProgress(p,'craft',k,n,t);for(const a of ['equipped','normalPower','cyberPower'])if(!p.gears[p[a]])p[a]=null;if(p.best&&!p.auras[p.best])p.best=bestOwned(p);
 }
 function equip(p,k){if(k&&!p.gears[k])throw Error('Powerを所持していません。');if(p.world==='cyberpunk'&&k&&!CYBER.has(k))throw Error('Cyber Powerのみ装備可能です。');p.equipped=k||null;}
@@ -267,5 +269,5 @@ function stock(p,kind,t=now()){
 }
 function buy(p,kind,item,n=1,t=now()){const r=stock(p,kind,t).find(x=>x.item===item);n=clampInt(n);if(!r||!n||n>r.stock)throw Error('在庫が不足しています。');if(p[r.currency]<r.price*n)throw Error('資金が不足しています。');p[r.currency]-=r.price*n;r.stock-=n;add(p.items,item,n*(r.quantity_per_purchase||1))}
 function autoDoctor(p,t=now()){if(!p.autobuy||!doctorPresent(t))return null;const c=shopCycle('magical_doctor',t);if(p.doctorCycle===c)return null;p.doctorCycle=c;const rows=stock(p,'magical_doctor',t),costs={clusters:0,fragments:0};for(const r of rows)costs[r.currency]+=r.price*r.stock;if(p.clusters<costs.clusters||p.fragments<costs.fragments){p.autobuy=false;return '資金不足 — AutoBuyを停止しました。';}let n=0;for(const r of rows){if(r.stock){n+=r.stock;buy(p,'magical_doctor',r.item,r.stock,t)}}return n?'Magical Doctor AutoBuy: '+n+'個購入':null}
-globalThis.HotlisGame={D,A,G,S,X,switchProfile,advanceClock,bulkRoll,binomial,distributionCounts,fresh,saved,save,validate,now,rarity,level,levelXP,effects,biome,tickBiome,roll,pray,use,material,maxCraft,craft,equip,switchWorld,stock,buy,autoDoctor,quests,claim,rerollQuest,qProgress,ITEM_NAMES,TIMED,CHARGED,MIN_ROLLS,paused,key,loadTest,pool,SOULS,soulRemaining,rollSoul,soulEffects,christmas,CHRISTMAS_QUESTS,holidayClaim,giftStatus,giftClaim,claimPray,selectorBiomes,effectAction,achievements,claimAchievement,runAuto,doctorPresent};
+globalThis.HotlisGame={D,A,G,S,X,SPEED_POTIONS,switchProfile,advanceClock,bulkRoll,binomial,distributionCounts,fresh,saved,save,validate,now,rarity,MAX_LEVEL,level,levelXP,levelLuckEarned,cyberLevelLuckEarned,effects,biome,tickBiome,roll,pray,use,material,maxCraft,craft,equip,switchWorld,stock,buy,autoDoctor,quests,claim,rerollQuest,qProgress,ITEM_NAMES,TIMED,CHARGED,MIN_ROLLS,paused,key,loadTest,pool,SOULS,soulRemaining,rollSoul,soulEffects,christmas,CHRISTMAS_QUESTS,holidayClaim,giftStatus,giftClaim,claimPray,selectorBiomes,effectAction,achievements,claimAchievement,runAuto,doctorPresent};
 })();
