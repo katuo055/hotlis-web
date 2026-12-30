@@ -541,3 +541,42 @@ dialog:not(.cutscene-mode){max-height:calc(100dvh - 24px);overflow-y:auto;overfl
  #content .pair>div:first-child{flex-basis:100%}
  #content .extra-form>label{flex:1 1 140px}
 }
+
+/* 0.5.18 — native, grabbable scrollbars and independent board scrolling.
+   Artwork, buttons and the existing 16:9 desktop layout remain unchanged. */
+#nav,#content,.original-scroll,.scroll-vertical,.scroll-horizontal,.craft-track,.extra-list,#recent,#effectTags,.quest-detail,dialog:not(.cutscene-mode){
+ scrollbar-width:auto;
+ scrollbar-color:#969696 #171717;
+ scroll-behavior:auto;
+}
+:where(.original-scroll,.scroll-vertical,.scroll-horizontal,.craft-track,.extra-list,#recent,#effectTags,.quest-detail):focus-visible{
+ outline:2px solid #b7d8cf;
+ outline-offset:-2px;
+}
+.original-aura-scroll,.original-inventory-scroll,.original-shop-scroll,.original-doctor-scroll,.original-material-scroll,.scroll-vertical{
+ scrollbar-gutter:stable;
+ scroll-padding-block:4px;
+ touch-action:pan-y pinch-zoom;
+}
+.original-track.craft-track,.responsive-board .responsive-track,.craft-track{
+ scroll-snap-type:none;
+ scrollbar-width:auto;
+ scrollbar-gutter:auto;
+ scroll-padding-inline:4px;
+ overscroll-behavior-x:contain;
+ overscroll-behavior-y:auto;
+ touch-action:pan-x pan-y pinch-zoom;
+}
+.craft-track .craft-tile{scroll-snap-align:none}
+.sidebar #nav{scrollbar-width:auto;scrollbar-color:#969696 #171717;scrollbar-gutter:stable}
+@media(min-width:761px){
+ #content{scrollbar-width:auto;scrollbar-color:#969696 #171717}
+ #content #recent,#content #effectTags{scrollbar-width:auto;scrollbar-color:#969696 #171717;scrollbar-gutter:stable}
+}
+@media(max-width:1100px),(max-height:620px){
+ .responsive-board .aura-scroll,.responsive-board .responsive-inventory-scroll,.responsive-board .shop-scroll,
+ .scroll-vertical,.quest-detail,.extra-list{overscroll-behavior-y:auto}
+}
+@media(max-width:760px){
+ .sidebar #nav{overscroll-behavior-y:auto}
+}

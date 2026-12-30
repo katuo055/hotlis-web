@@ -83,7 +83,7 @@ function recoveryAction(action,d){
  }
  return false;
 }
-function nav(to){closeMenu();if(!navTitles[to])return;page=to;content._currentMarkup=null;query='';role='all';sort='default';selected=null;gridPage=0;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===to));$('#pageTitle').textContent=navTitles[to];$('#crumb').textContent=navTitles[to].toUpperCase();render();content.scrollTop=0;}
+function nav(to){closeMenu();if(!navTitles[to])return;lastAuraScroll=0;page=to;content._currentMarkup=null;query='';role='all';sort='default';selected=null;gridPage=0;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===to));$('#pageTitle').textContent=navTitles[to];$('#crumb').textContent=navTitles[to].toUpperCase();render();content.scrollTop=0;}
 function setText(id,value){const el=$('#'+id);if(el&&el.textContent!==String(value))el.textContent=value}
 function stats(){const t=now(),e=H.effects(p,t);setText('totalRolls',fmt(p.rolls));setText('clusters',fmt(p.clusters));setText('fragments',fmt(p.fragments));setText('totalLuck',e.luck.toFixed(2)+'×');const luckNode=$('#totalLuck');if(luckNode)luckNode.title=e.luck<0?'Negative Luck: '+H.negativeLuckSources(p,t).join(', '):'';setText('speed',fmt(e.speed)+'/s');setText('indexCount',Object.keys(p.discovered).length);setText('worldButton',p.world==='cyberpunk'?'Cyberpunk':'Regular World');$('.world-dot').style.background=p.world==='cyberpunk'?'#9acaff':'#7fe1ac'}
 function levelPanel(){const lv=H.level(p.rolls),n=H.levelXP(lv+1),l=H.levelXP(lv),fraction=lv===H.MAX_LEVEL?100:Math.min(100,(p.rolls-l)/(n-l)*100);return '<div class="panel profile-card"><div class="eyebrow">PLAYER PROGRESSION</div><div class="level">LEVEL '+lv+'</div><div class="meta"><span>'+fmt(p.rolls)+' XP</span><span>'+ (lv===H.MAX_LEVEL?'MAX':fmt(n)+' XP')+'</span></div><div class="progress"><div style="width:'+fraction+'%"></div></div><div class="meta"><span>Equipped</span><strong>'+esc(G[p.equipped]?.name||'None')+'</strong></div></div>'}
@@ -148,7 +148,7 @@ function originalAuraBoard(rows,focus,category='Regular'){return board('auras.pn
 function auraPanelRail(focus){const t=now(),e=H.effects(p,t),b=H.biome(p,t);return '<div class="aura-rail-content"><h3>PLAYER</h3><dl class="rail-metrics">'+[['Rolls',fmt(p.rolls)],['Luck',e.luck.toFixed(2)+'×'],['Speed',fmt(e.speed)+'/s'],['Clusters',fmt(p.clusters)],['Fragments',fmt(p.fragments)],['Equipped',G[p.equipped]?.name||'None']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'+(focus?'<div class="rail-selected">'+mini(focus)+'<strong>'+esc(focus.name)+'</strong><small>'+esc(odds(focus))+' · ×'+fmt(p.auras[focus.id]||0)+'</small></div>':'')+'<div class="rail-biome"><small>CURRENT BIOME</small>'+logo(b)+'<small>'+esc(b==='Normal'?'Waiting for biome':b==='Cyberpunk'?'Separate Aura pool':spanTime(Math.max(0,p.biomeUntil-now()))+' remaining')+'</small></div></div>'}
 function scrollAuraBoard(rows,focus,category){if(narrowLayout.matches)return responsiveAuraBoard(rows,focus,category);const live=page==='roll',bottom=live?boardArea(280,427,650,85,'board-live-console',rollConsole()):boardArea(280,461,650,51,'board-aura-actions',originalAuraActions(),'auraDetail');return board('auras.png',words(720,50,208,26,category+' · '+fmt(rows.length)+' types',12,'board-right original-aura-heading')+'<div class="original-aura-rail">'+auraRail(focus)+'</div>'+scrollBox(280,92,650,live?329:363,'aura-scroll original-aura-scroll','Scrollable Auras','<div class="aura-flow-grid">'+(rows.length?rows.map((a,i)=>boardAura(a,i,focus?.id===a.id,true)).join(''):'<div class="empty-grid">'+(page==='index'?'No matching Auras':'No Auras owned yet')+'</div>')+'</div>')+bottom,'aura-board restored-board')}
 function originalAuraGrid(){const rows=auraRows();if(selected&&!rows.some(a=>a.id===selected))selected=null;return scrollAuraBoard(rows,A[selected],query?'Search':categories().find(x=>x[0]===role)?.[1]||'All')}
-function paintAuraPanel(parentId,rows,focus,category){const holder=$('#'+parentId),grid=holder?.querySelector('.aura-flow-grid');if(!grid)return;const children=[...grid.querySelectorAll('.board-aura')],ids=rows.map(a=>a.id),locked=new Set(p.locks),favorites=new Set(p.favorites);if(children.length!==rows.length||children.some((el,i)=>el.dataset.id!==ids[i])){updateHtml(parentId,scrollAuraBoard(rows,focus,category));return;}const head=holder.querySelector('.original-aura-heading');const label=category+' · '+fmt(rows.length)+' types';if(head&&head.textContent!==label)head.textContent=label;for(let i=0;i<children.length;i++){const el=children[i],a=rows[i],owned=p.auras[a.id]||0,known=!!p.discovered[a.id],amt=owned?'x'+fmt(owned):known?'✓':'?';const amount=el.querySelector('.original-amount');if(amount.textContent!==amt){amount.textContent=amt;const text=a.name+' · '+odds(a)+' · '+owned+' owned';el.title=text;el.setAttribute('aria-label',text);}el.classList.toggle('undiscovered',page==='index'&&!known);el.classList.toggle('chosen',focus?.id===a.id);const mark=el.querySelector('.card-marker'),markers=(locked.has(a.id)?'▣':'')+(favorites.has(a.id)?'★':'');if(mark.textContent!==markers)mark.textContent=markers;}holder._boardMarkup=null;const rail=holder.querySelector('.original-aura-rail,.responsive-aura-rail'),markup=narrowLayout.matches?auraPanelRail(focus):auraRail(focus);if(rail&&rail._last!==markup){patchHTML(rail,markup);rail._last=markup}}
+function paintAuraPanel(parentId,rows,focus,category){const holder=$('#'+parentId),grid=holder?.querySelector('.aura-flow-grid');if(!grid)return;const children=[...grid.querySelectorAll('.board-aura')],ids=rows.map(a=>a.id),locked=new Set(p.locks),favorites=new Set(p.favorites);if(children.length!==rows.length||children.some((el,i)=>el.dataset.id!==ids[i])){const anchor=auraScrollAnchor(holder);updateHtml(parentId,scrollAuraBoard(rows,focus,category));restoreAuraAnchor(holder,anchor);return;}const head=holder.querySelector('.original-aura-heading');const label=category+' · '+fmt(rows.length)+' types';if(head&&head.textContent!==label)head.textContent=label;for(let i=0;i<children.length;i++){const el=children[i],a=rows[i],owned=p.auras[a.id]||0,known=!!p.discovered[a.id],amt=owned?'x'+fmt(owned):known?'✓':'?';const amount=el.querySelector('.original-amount');if(amount.textContent!==amt){amount.textContent=amt;const text=a.name+' · '+odds(a)+' · '+owned+' owned';el.title=text;el.setAttribute('aria-label',text);}el.classList.toggle('undiscovered',page==='index'&&!known);el.classList.toggle('chosen',focus?.id===a.id);const mark=el.querySelector('.card-marker'),markers=(locked.has(a.id)?'▣':'')+(favorites.has(a.id)?'★':'');if(mark.textContent!==markers)mark.textContent=markers;}holder._boardMarkup=null;const rail=holder.querySelector('.original-aura-rail,.responsive-aura-rail'),markup=narrowLayout.matches?auraPanelRail(focus):auraRail(focus);if(rail&&rail._last!==markup){patchHTML(rail,markup);rail._last=markup}}
 function originalAuraActions(){const a=A[selected];if(!a)return '<span class="muted tiny">Auraを選択すると詳細を表示します。</span>';return '<div class="board-action-info"><strong>'+esc(a.name)+'</strong><span>'+esc(odds(a))+' · '+esc(a.biome||type(a))+' · '+fmt(p.auras[a.id]||0)+' owned</span></div><div class="controls">'+btn('favorite',p.favorites.includes(a.id)?'★ Favorited':'☆ Favorite','data-id="'+a.id+'"')+btn('lock',p.locks.includes(a.id)?'Unlock':'Lock','data-id="'+a.id+'"','',!p.auras[a.id])+btn('wishlist',p.wishlist.includes(a.id)?'Remove wishlist':'Wishlist','data-id="'+a.id+'"')+(D.videos[a.id]||rank(a)>=100000000?btn('replay','Replay Cutscene','data-id="'+a.id+'"','primary',!p.discovered[a.id]):'')+'</div>'}
 function originalAuraPage(){return '<div class="original-toolbar"><div class="tabline">'+categories().map(([k,v])=>'<button class="tab '+(role===k?'active':'')+'" data-action="category" data-id="'+k+'">'+v+'</button>').join('')+'</div><div class="controls"><input class="field search" id="auraSearch" placeholder="Search Aura or Biome" value="'+attr(query)+'" aria-label="Search Auras"><select id="auraSort" aria-label="Sort">'+[['default','Default'],['rare','Rarest first'],['common','Common first'],['owned','Most owned'],['name','Name']].map(([k,v])=>'<option value="'+k+'" '+(sort===k?'selected':'')+'>'+v+'</option>').join('')+'</select></div></div><div id="gridWrap">'+originalAuraGrid()+'</div>'}
 function liveAuraRows(){return D.auras.filter(a=>p.auras[a.id]>0).sort(officialOrder)}
@@ -162,7 +162,7 @@ function patchNode(a,b){if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeVa
 function patchChildren(a,b){let anchor=a.firstChild;for(const fresh of [...b.childNodes]){let old=anchor;const key=nodeKey(fresh);if(key&&!matching(old,fresh))old=[...a.childNodes].find(n=>nodeKey(n)===key&&matching(n,fresh));if(!matching(old,fresh)){const copy=fresh.cloneNode(true);a.insertBefore(copy,anchor);continue}if(old!==anchor)a.insertBefore(old,anchor);patchNode(old,fresh);anchor=old.nextSibling}while(anchor){const next=anchor.nextSibling;anchor.remove();anchor=next}}
 function patchHTML(n,v){const t=document.createElement('template');t.innerHTML=v;patchChildren(n,t.content)}
 function updateHtml(id,v){const n=$('#'+id);if(n&&n._boardMarkup!==v){patchHTML(n,v);n._boardMarkup=v}}
-function refreshOriginalRoll(animate=false){if(page!=='roll'||!$('#result'))return;paintAuraPanel('liveBoard',liveAuraRows(),null,'Inventory');updateHtml('result',resultMarkup());updateHtml('recent',activity(p.history.slice(0,5)));updateHtml('effectTags',effectsTags());const status=$('#rollStatus');status.textContent=settling?'◌ SETTLING':ownsTab?'● LIVE ROLLING':'○ OTHER TAB';status.classList.toggle('active',ownsTab&&!settling);const ab=$('#autoButton');ab.textContent='Live: ON';ab.disabled=true;const pb=$('#prayButton');pb.disabled=p.playReady>now();pb.textContent=pb.disabled?'Pray · '+spanTime(p.playReady-now()):'Pray';setText('sessionRate',settling?'Calculating elapsed time…':fmt(H.effects(p).speed)+' rolls / sec · '+fmt(p.sessionRolls)+' uncollected')}
+function refreshOriginalRoll(animate=false){if(page!=='roll'||!$('#result'))return;if(!auraScrolling())paintAuraPanel('liveBoard',liveAuraRows(),null,'Inventory');updateHtml('result',resultMarkup());updateHtml('recent',activity(p.history.slice(0,5)));updateHtml('effectTags',effectsTags());const status=$('#rollStatus');status.textContent=settling?'◌ SETTLING':ownsTab?'● LIVE ROLLING':'○ OTHER TAB';status.classList.toggle('active',ownsTab&&!settling);const ab=$('#autoButton');ab.textContent='Live: ON';ab.disabled=true;const pb=$('#prayButton');pb.disabled=p.playReady>now();pb.textContent=pb.disabled?'Pray · '+spanTime(p.playReady-now()):'Pray';setText('sessionRate',settling?'Calculating elapsed time…':fmt(H.effects(p).speed)+' rolls / sec · '+fmt(p.sessionRolls)+' uncollected')}
 const invTabs=()=>'<div class="tabline">'+[['powers','Powers'],['items','Items'],['effects','Active Effects']].map(([k,v])=>'<button class="tab '+(powerTab===k?'active':'')+'" data-action="powerTab" data-id="'+k+'">'+v+'</button>').join('')+'</div>';
 const gearRows=g=>[['LUCK',(g.luck_percent>=0?'+':'')+fmt(g.luck_percent)+'%'],['ROLL SPEED',fmt(g.rolls_per_second)+'/s'],...(g.cyber_luck_percent?[['CYBER LUCK','+'+g.cyber_luck_percent+'%']]:[]),...(g.trng_bonus_interval?[['TRNG LUCK','+'+g.trng_bonus_percent+'% / '+g.trng_bonus_interval+' rolls']]:[]),...['eternal_multiplier','sod_luck_multiplier','sod_chance_multiplier'].flatMap((k,i)=>g[k]&&g[k]!==1?[[['ETERNAL LUCK','SOD LUCK','SOD CHANCE'][i],'x'+g[k]]]:[])];
 const ITEM_TITLE_ART={"Lucky Power":["assets/item_titles/lucky_power.png",2560,1440,182,616,2387,913],"Sun Power":["assets/item_titles/sun_power.png",2560,1440,268,428,2468,877],"Glitch Power":["assets/item_titles/glitch_power.png",2560,1440,34,622,2511,846],"Cyber Power":["assets/item_titles/cyber_power.png",2560,1440,222,592,2348,930],"Ephemeral Potion I":["assets/item_titles/ephemeral_potion_i.png",1000,155,46,37,961,130],"Cyber Power V2":["assets/item_titles/cyber_power_v2.png",2560,1440,78,563,2484,947],"Cyber Power V3":["assets/item_titles/cyber_power_v3.png",2560,1440,43,515,2521,993],"Ephemeral Potion II":["assets/item_titles/ephemeral_potion_ii.png",1000,142,29,31,989,124],"Space Power":["assets/item_titles/space_power.png",2560,1440,239,353,2359,1033],"Azure Power":["assets/item_titles/azure_power.png",2560,1440,75,461,2482,997],"Eclipse Potion":["assets/badges/eclipse_potion.webp",688,136,19,22,671,125],"Eternal Potion I":["assets/item_titles/eternal_potion_i.png",642,73,7,4,634,69],"Eternal Potion II":["assets/item_titles/eternal_potion_ii.png",660,70,2,2,655,67],"Eternal Potion III":["assets/item_titles/eternal_potion_iii.png",695,73,8,4,689,69],"Eternal Potion V":["assets/item_titles/eternal_potion_v.png",608,113,10,18,603,98],"Eternal Potion IV":["assets/item_titles/eternal_potion_iv.png",701,75,9,4,698,69],"Magic Potion":["assets/item_titles/magic_potion.png",727,97,9,0,719,97],"Luck Potion":["assets/item_titles/lucky_potion.png",721,112,11,8,717,107],"Soul's Fate":["assets/item_titles/souls_fate.png",620,133,12,24,615,107],"Power":["assets/item_titles/power.png",375,95,11,3,364,81],"Lucky Drink":["assets/item_titles/lucky_drink.png",663,106,10,9,655,106],"Eternal Drink":["assets/item_titles/eternal_drink.png",831,141,13,19,825,111],"Shard of Destruction":["assets/item_titles/shard_of_destruction.png",853,120,12,11,850,118],"Multi Potion":["assets/item_titles/multi_potion.png",502,72,8,2,499,67],"Mini Multi Potion":["assets/item_titles/mini_multi_potion_i.png",757,80,11,7,745,72],"Mini Multi Potion II":["assets/item_titles/mini_multi_potion_ii.png",783,82,14,10,775,75],"Mini Multi Potion I":["assets/item_titles/mini_multi_potion_i.png",757,80,11,7,745,72],"Lucky Potion":["assets/item_titles/lucky_potion.png",721,112,11,8,717,107]};
@@ -401,13 +401,13 @@ function handle(action,d){
  case 'auto':toggleAuto();return;
  case 'pray':{const l=H.pray(p);toast('Pray: Luck +'+l+'%');break}
  case 'world':H.switchWorld(p);toast('World: '+H.biome(p));break;
- case 'category':role=d.id;query=$('#auraSearch')?.value||query;gridPage=0;selected=null;render();return;
+ case 'category':role=d.id;query=$('#auraSearch')?.value||query;gridPage=0;selected=null;render();resetAuraScroll();return;
  case 'selectAura':if(page==='roll')nav('inventory');selected=d.id;updateGrid();return;
  case 'prev':gridPage--;updateGrid();return;
  case 'next':gridPage++;updateGrid();return;
  case 'favorite':case 'lock':case 'wishlist':{const k={favorite:'favorites',lock:'locks',wishlist:'wishlist'}[action],v=p[k],idx=v.indexOf(d.id);if(idx>=0)v.splice(idx,1);else v.push(d.id);save();updateGrid();return}
  case 'replay':reveal(d.id);return;
- case 'powerTab':powerTab=d.id;invPick=null;invPage=0;render();return;
+ case 'powerTab':powerTab=d.id;invPick=null;invPage=0;render();resetPanelScroll('.original-inventory-scroll,.responsive-inventory-scroll');return;
  case 'selectItem':invPick=d.id;render();return;
  case 'inventoryPrev':invPage--;invPick=null;render();return;
  case 'inventoryNext':invPage++;invPick=null;render();return;
@@ -423,7 +423,7 @@ function handle(action,d){
  case 'recipe':recipe=d.id;render();return;
  case 'craftNavigate':recipe=d.id;nav('craft');requestAnimationFrame(()=>{const node=[...document.querySelectorAll('.craft-tile')].find(x=>x.dataset.id===recipe);if(node){const track=node.parentElement;track.scrollLeft=node.offsetLeft-track.firstElementChild.offsetLeft}});return;
  case 'craft':case 'craftMax':{const n=action==='craft'?1:H.maxCraft(p,d.id);H.craft(p,d.id,n);toast('Crafted '+name(d.id)+' ×'+fmt(n));break}
- case 'shopTab':shopTab=d.id;shopPageN=0;shopPick=null;render();return;
+ case 'shopTab':shopTab=d.id;shopPageN=0;shopPick=null;render();resetPanelScroll('.original-shop-scroll,.original-doctor-scroll,.shop-scroll');return;
  case 'buy':case 'buyMax':{const row=H.stock(p,shopTab).find(x=>x.item===d.id);const n=action==='buy'?1:Math.min(row.stock,Math.floor(p[row.currency]/row.price));H.buy(p,shopTab,d.id,n);toast('Purchased '+d.id+' ×'+fmt(n*(row.quantity_per_purchase||1)));break}
  case 'soulRoll':{if(modal.open||performance.now()-lastSoulClick<500)return;const expected=p.soul||'None';if(H.soulRemaining(p)<1)throw Error('No Soul rerolls left.');lastSoulClick=performance.now();if(!protectedSouls.has(expected)){toast('Soul: '+H.rollSoul(p));break}pendingSoul=expected;openDialog('Confirm Soul reroll','<p>Your current Soul: <strong>'+esc(expected)+'</strong></p><p>Rerolling will permanently replace this Soul and consume one roll. This cannot be undone.</p>'+btn('confirmSoulRoll','Replace & Roll Soul','','danger')+btn('closeModal','Keep current Soul'));return}
  case 'confirmSoulRoll':{if(pendingSoul===null||pendingSoul!==(p.soul||'None')){modal.close();throw Error('Soul changed. Open the confirmation again.')}pendingSoul=null;lastSoulClick=performance.now();toast('Soul: '+H.rollSoul(p));modal.close();break;}
@@ -461,9 +461,9 @@ document.addEventListener('submit',e=>{
  const form=e.target.closest('.inline-use');if(!form)return;e.preventDefault();const amount=form.elements.amount;
  try{useInline(form.dataset.item,Number(amount.value),form.elements.biome?.value);if(amount.isConnected)amount.value='1'}catch(err){toast(err.message||'処理できませんでした。')}
 });
-document.addEventListener('input',e=>{if(e.target.id==='auraSearch'){query=e.target.value;gridPage=0;updateGrid(true)}if(e.target.id==='achSearch'){achQuery=e.target.value;render()}});
+document.addEventListener('input',e=>{if(e.target.id==='auraSearch'){query=e.target.value;gridPage=0;updateGrid(true);resetAuraScroll()}if(e.target.id==='achSearch'){achQuery=e.target.value;render()}});
 document.addEventListener('change',async e=>{
- if(e.target.id==='auraSort'){sort=e.target.value;gridPage=0;updateGrid(true)}
+ if(e.target.id==='auraSort'){sort=e.target.value;gridPage=0;updateGrid(true);resetAuraScroll()}
  if(e.target.id!=='saveInput'||!e.target.files[0])return;
  const file=e.target.files[0],current=p;
  e.target.value='';
@@ -474,10 +474,64 @@ document.addEventListener('change',async e=>{
   replacePlayer(text);
  }catch(err){toast('Import failed: '+err.message)}
 });
-document.addEventListener('wheel',e=>{const track=e.target.closest('.craft-track');if(!track||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;const limit=track.scrollWidth-track.clientWidth;if(limit>1&&((e.deltaY>0&&track.scrollLeft<limit-1)||(e.deltaY<0&&track.scrollLeft>1))){e.preventDefault();track.scrollLeft+=e.deltaY*(e.deltaMode===1?28:1)}},{passive:false});
+// Scroll interaction is presentation-only. Keep native movement inside vertical
+// lists, map the ordinary mouse wheel to recipe tracks, and allow the whole
+// original board (including the player rail) to scroll its relevant list.
+let lastAuraScroll=0;
+const auraScrolling=()=>lastAuraScroll!==0&&performance.now()-lastAuraScroll<180;
+function resetPanelScroll(selector){const el=content.querySelector(selector);if(el){el.scrollTop=0;el.scrollLeft=0}}
+function resetAuraScroll(){lastAuraScroll=0;resetPanelScroll('.aura-scroll')}
+function auraScrollAnchor(holder){
+ const el=holder.querySelector('.aura-scroll');if(!el||el.scrollTop<1)return null;
+ const top=el.getBoundingClientRect().top;
+ for(const item of el.querySelectorAll('.board-aura')){
+  const r=item.getBoundingClientRect();
+  if(r.bottom>top+1)return {id:item.dataset.id,offset:r.top-top,scrollTop:el.scrollTop};
+ }
+ return null;
+}
+function restoreAuraAnchor(holder,anchor){
+ if(!anchor)return;
+ const el=holder.querySelector('.aura-scroll');if(!el)return;
+ const item=[...el.querySelectorAll('.board-aura')].find(n=>n.dataset.id===anchor.id);
+ if(item)el.scrollTop+=item.getBoundingClientRect().top-el.getBoundingClientRect().top-anchor.offset;
+ else el.scrollTop=anchor.scrollTop;
+}
+content.addEventListener('scroll',e=>{if(e.target instanceof Element&&e.target.matches('.aura-scroll'))lastAuraScroll=performance.now()},{capture:true,passive:true});
+function moveWheel(el,axis,delta,mode){
+ const horizontal=axis==='x',size=horizontal?'clientWidth':'clientHeight',extent=horizontal?'scrollWidth':'scrollHeight',prop=horizontal?'scrollLeft':'scrollTop';
+ const max=el[extent]-el[size],from=el[prop];if(max<1||!delta)return false;
+ const step=mode===1?parseFloat(getComputedStyle(el).lineHeight)||20:mode===2?el[size]:1;
+ const target=Math.max(0,Math.min(max,from+delta*step));
+ if(Math.abs(target-from)<.5)return false;
+ el[prop]=target;return true;
+}
+content.addEventListener('wheel',e=>{
+ if(e.defaultPrevented||e.ctrlKey||e.metaKey||!e.cancelable||!(e.target instanceof Element))return;
+ if(e.target.closest('input,select,textarea,video'))return;
+ const track=e.target.closest('.craft-track');
+ if(track){
+  // Touchpads already send horizontal movement; preserve it and Shift+wheel.
+  if(!e.shiftKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&moveWheel(track,'x',e.deltaY,e.deltaMode))e.preventDefault();
+  return;
+ }
+ if(narrowLayout.matches||e.shiftKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+ const board=e.target.closest('.original-board');if(!board||e.target.closest('.original-scroll'))return;
+ const rect=board.getBoundingClientRect();let target;
+ if(board.classList.contains('craft-board')){
+  if(e.clientX<rect.left+rect.width*.63){
+   const tracks=[...board.querySelectorAll('.craft-track')];
+   target=tracks.reduce((best,t)=>{const r=t.getBoundingClientRect(),distance=Math.abs(e.clientY-(r.top+r.bottom)/2);return !best||distance<best.distance?{t,distance}:best},null)?.t;
+   if(target&&moveWheel(target,'x',e.deltaY,e.deltaMode))e.preventDefault();
+   return;
+  }
+  target=board.querySelector('.original-material-scroll');
+ }else target=board.querySelector('.original-aura-scroll,.original-inventory-scroll,.original-shop-scroll,.original-doctor-scroll');
+ if(target&&moveWheel(target,'y',e.deltaY,e.deltaMode))e.preventDefault();
+},{passive:false});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!modal.open&&page==='roll'&&!['INPUT','TEXTAREA','SELECT','BUTTON'].includes(document.activeElement?.tagName)){e.preventDefault();if(p&&ownsTab&&!settling)collectSession()}});
 function applyResult(r,offline=false){if(r.rolls){result=r;if(r.levelUp)toast('Level '+H.level(p.rolls)+'!');for(const k of r.newIds||[])if(p.wishlist.includes(k))toast('Wishlist Aura: '+A[k].name+'!');if(!offline){queueCutscenes(r);if(pendingCutscenes.size){save();pumpCutscenes()}}}}
-function livePaint(){stats();if(page==='roll')refreshOriginalRoll();else if(page==='inventory'||page==='index')updateGrid()}
+function livePaint(){stats();if(page==='roll')refreshOriginalRoll();else if((page==='inventory'||page==='index')&&!auraScrolling())updateGrid()}
 function catchUp(){if(!p||catching||!ownsTab)return;const end=Date.now(),first=p.clockAt||end,wasAway=end-first>=5000;catching=true;settling=wasAway;offlineTotal=0;livePaint();const chunk=()=>{if(!ownsTab){catching=false;settling=false;return}try{const r=H.advanceClock(p,end,120);offlineTotal+=r.rolls;applyResult(r,wasAway);if(!r.done){save();setTimeout(chunk,0);return}catching=false;settling=false;save();livePaint();pumpCutscenes();if(wasAway&&offlineTotal)toast('Offline rolls: +'+fmt(offlineTotal));}catch(err){catching=false;settling=false;console.error(err);toast('Roll settlement error: '+err.message)}};chunk()}
 function activate(){
  ownsTab=true;

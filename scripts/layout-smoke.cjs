@@ -22,14 +22,24 @@ async function metrics(page){return page.evaluate(()=>{
 })}
 const pages=['roll','inventory','index','powers','craft','shop','quests','history','soul','achievements','holiday','automation','profile','level','presets','statistics','potionstats','tracker','codes','event','credits','owner','settings'];
 const sizes=[[1920,1080],[1600,900],[1366,768],[1280,720],[1024,768],[390,844]];
-(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,ignoreDefaultArgs:['--hide-scrollbars'],args:['--no-sandbox','--disable-dev-shm-usage']});try{
  for(const [width,height] of sizes){
   const desktop=width>1100&&height>620;
   const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1});
   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.addInitScript(({raw})=>{localStorage.setItem('hotlis.web.v1.save',raw)}, {raw});
   await page.goto(origin,{waitUntil:'domcontentloaded'});await page.locator('#liveBoard').waitFor({timeout:15000});
-  const checks=[];
+  const checks=[],scrollChecks=[];
+  async function wheelAt(selector,axis='y',delta=180,targetSelector=selector){
+   const loc=page.locator(selector).first();await loc.scrollIntoViewIfNeeded();
+   const box=await loc.boundingBox();assert.ok(box,selector+' missing');
+   const target=page.locator(targetSelector).first(),prop=axis==='x'?'scrollLeft':'scrollTop';
+   const before=await target.evaluate((el,prop)=>el[prop],prop);
+   await page.mouse.move(box.x+box.width/2,Math.min(height-15,box.y+box.height/2));
+   await page.mouse.wheel(0,delta);
+   await page.waitForFunction(({selector,prop,before,delta})=>{const el=document.querySelector(selector);return el&&(delta>0?el[prop]>before:el[prop]<before)},{selector:targetSelector,prop,before,delta},{timeout:4000});
+   scrollChecks.push(selector+' '+axis+' wheel');
+  }
   async function check(label){
    const m=await metrics(page);assert.ok(m.visible,label+' empty content');assert.ok(m.docW<=m.vw+2,label+' page width '+JSON.stringify(m));
    assert.ok(m.contentW<=m.clientW+3,label+' content width '+JSON.stringify(m));
@@ -47,11 +57,28 @@ const sizes=[[1920,1080],[1600,900],[1366,768],[1280,720],[1024,768],[390,844]];
    await check(name);
    if(name==='roll'&&desktop)for(const selector of ['#result','[data-action="roll"]','#prayButton','[data-to="inventory"]'])assert.equal(await page.locator('.board-live-console '+selector).count(),1);
    if(name==='inventory'||name==='index'){
+    if(name==='index'){
+     const grid=page.locator('.aura-scroll');
+     await wheelAt('.aura-scroll','y',220);
+     if(desktop)await wheelAt('.original-aura-rail','y',220,'.aura-scroll');
+     const offset=await grid.evaluate(el=>el.scrollTop);
+     await page.waitForTimeout(450);
+     assert.ok(Math.abs(await grid.evaluate(el=>el.scrollTop)-offset)<4,'Live refresh moved the Aura list');
+     await page.locator('#auraSearch').fill('a'); 
+     assert.equal(await grid.evaluate(el=>el.scrollTop),0,'Search must reset scroll');
+     await page.locator('#auraSearch').fill('');
+     scrollChecks.push('live position and filter reset');
+    }
     await page.locator('.board-aura').first().click();await check(name+' selected');
     assert.equal(await page.locator('#auraDetail [data-action="favorite"]').count(),1);
     if(desktop)assert.equal(await page.locator('.original-board #auraDetail').count(),1);
    }
    if(name==='craft'){
+    for(const id of ['#craftPotionTrack','#craftPowerTrack']){
+     await wheelAt(id,'x',200);
+     await wheelAt(id,'x',-120);
+     assert.equal(await page.locator(id).evaluate(el=>getComputedStyle(el).scrollSnapType),'none','Horizontal snap must not fight the wheel');
+    }
     for(const selector of ['#craftPotionTrack .craft-tile','#craftPowerTrack .craft-tile']){
      await page.locator(selector).first().click();await check(name+' '+selector);
     }
@@ -70,7 +97,7 @@ const sizes=[[1920,1080],[1600,900],[1366,768],[1280,720],[1024,768],[390,844]];
    }
   }
   assert.deepEqual(errors,[],width+'x'+height+' JavaScript errors');
-  console.log(width+'x'+height+': '+checks.length+' screens/states passed');
+  console.log(width+'x'+height+': '+checks.length+' screens/states and '+scrollChecks.length+' scroll checks passed');
   await context.close();
  }
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1})
