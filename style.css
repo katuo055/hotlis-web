@@ -389,3 +389,8 @@ body{background:radial-gradient(ellipse at 90% 8%,#212121 0%,#111111 45%,#090909
 
 /* Admin Panel uses the same responsive black/silver theme and controls. */
 .admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.admin-link{display:inline-flex;align-items:center;text-decoration:none}.admin-nav .btn{flex:1 1 160px}body[data-page="owner"] .extra-section .extra-form>label{min-width:0}body[data-page="owner"] .extra-section .extra-form>label select,body[data-page="owner"] .extra-section .extra-form>label input{width:100%;min-width:0}@media(max-width:700px){.admin-nav .btn{flex:1 1 42%;white-space:normal}body[data-page="owner"] .extra-section .extra-form>label{flex:1 1 100%}body[data-page="owner"] .extra-section .extra-form>.btn{flex:1 1 42%}}
+
+/* V2.6: maintain artwork, menu and rail; long values must not widen the device. */
+.responsive-board .rail-metrics>div,.responsive-board .rail-metrics dd,.original-toolbar,.original-toolbar .controls,.roll-console-controls{min-width:0}
+.responsive-board .rail-metrics dd{overflow-wrap:anywhere}
+@media(max-width:600px){.responsive-board .rail-selected strong,.responsive-board .rail-selected small{min-width:0;overflow-wrap:anywhere}.original-toolbar .tabline{max-width:100%;flex-wrap:wrap}.original-toolbar .controls{flex-wrap:wrap}}
