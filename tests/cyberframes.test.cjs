@@ -6,7 +6,7 @@ test('Cyberpunk V2.6 frames follow thresholds with dedicated Suspended',()=>{
   const n=a.one_in,f=a.id==='suspended'?'frame_suspended':n>=1e9?'cyber_high':n>=1e8?'cyber_mid':n>=1e6?'cyber_low':'cyber_common';
   assert.equal(a.frame,f,a.name);counts[f]=(counts[f]||0)+1;
  }
- assert.deepEqual(counts,{cyber_common:6,cyber_high:5,frame_suspended:1,cyber_low:7,cyber_mid:4});
+ assert.deepEqual(counts,{cyber_common:7,cyber_high:5,frame_suspended:1,cyber_low:7,cyber_mid:4});
 });
 test('V2.6 keeps Negative and The End thresholds and dedicated frames',()=>{
  const {auras}=HOTLIS_DATA;
