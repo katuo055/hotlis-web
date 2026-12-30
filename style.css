@@ -404,3 +404,140 @@ body{background:radial-gradient(ellipse at 90% 8%,#212121 0%,#111111 45%,#090909
 .result-title>.paradox-native-title{width:min(90vw,460px);max-width:100%}
 .roll-result-small .result-title>.paradox-native-title{width:min(100%,268px)}
 .detail-title>.paradox-native-title{max-width:365px}
+
+/* 0.5.17 · Desktop viewport layout. Original artwork keeps its aspect ratio;
+   fixed commands live in the artwork, not below the window. */
+.board-area{position:absolute;min-width:0;min-height:0;z-index:2}
+.board-command-row{display:flex;align-items:stretch;gap:.55cqw;isolation:isolate}
+.board-command-row>.btn{flex:1 1 0;min-width:0;min-height:0;height:100%;padding:.25cqw .35cqw;font-family:Michroma,Arial,sans-serif;font-size:clamp(9px,1.02cqw,15px);line-height:1.15;white-space:normal;overflow-wrap:normal;text-align:center}
+.board-command-row>.tiny{font-size:1.1cqw;align-self:center}
+.board-aura-actions{display:flex;align-items:center;justify-content:space-between;gap:.8cqw;padding:.4cqw .55cqw;border-top:1px solid #666;background:linear-gradient(145deg,#161616ea,#080808f5);border-radius:2px}
+.board-aura-actions .board-action-info{min-width:0;flex:1 1 26%;gap:.35cqw;font-size:1.22cqw;line-height:1.3}
+.board-aura-actions .board-action-info strong,.board-aura-actions .board-action-info span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-aura-actions .board-action-info span{font-size:1.04cqw}
+.board-aura-actions>.tiny{font-size:1.16cqw;white-space:normal}
+.board-aura-actions .controls{flex:0 1 auto;min-width:0;gap:.4cqw;flex-wrap:nowrap;justify-content:flex-end}
+.board-aura-actions .btn{min-height:0;height:3.4cqw;max-width:14cqw;padding:.3cqw .6cqw;font-size:clamp(9px,1.03cqw,15px);line-height:1.2;white-space:normal;overflow-wrap:normal}
+.board-live-console .roll-console{height:100%;margin:0;gap:1.1cqw;padding:.55cqw .8cqw;align-items:center;border-radius:3px;border:1px solid #666;display:grid;grid-template-columns:minmax(0,31%) minmax(0,1fr);background:linear-gradient(145deg,#191919,#080808)}
+.board-live-console .roll-result-small{width:100%;max-width:none;min-width:0;text-align:left;display:grid;grid-template-columns:minmax(0,1fr);gap:.15cqw}
+.board-live-console .result-title{height:2.85cqw;min-height:0;margin:0;padding:0;line-height:1.1;max-width:100%;font-size:1.5cqw;overflow:hidden}
+.board-live-console .result-title img{max-height:2.85cqw;width:auto;max-width:100%;object-fit:contain}
+.board-live-console .result-title>.paradox-native-title{width:min(100%,14cqw);max-height:2.85cqw}
+.board-live-console .result-title .paradox-native-title>img{width:100%!important;max-height:none}
+.board-live-console .result-odds{font-size:1.16cqw;line-height:1.18;letter-spacing:0;white-space:nowrap}
+.board-live-console .result-type,.board-live-console .result-new{font-size:.91cqw;margin:0;line-height:1.14;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-live-console .roll-console-controls{min-width:0;gap:.6cqw;display:grid;grid-template-rows:auto auto;align-content:center}
+.board-live-console .roll-console-controls .controls{min-width:0;width:100%;gap:.35cqw;flex-wrap:nowrap}
+.board-live-console .status-pill{padding:.27cqw .48cqw;flex:none;font-size:1cqw;white-space:nowrap;line-height:1.2}
+.board-live-console #sessionRate{font-size:.95cqw;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.board-live-console .roll-console-controls .controls:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4cqw}
+.board-live-console .btn,.board-live-console .rollbtn{min-height:0;min-width:0;max-width:100%;height:2.55cqw;padding:.2cqw .3cqw;font-size:clamp(8px,.95cqw,14px);white-space:nowrap;font-family:Michroma,Arial,sans-serif;line-height:1.1}
+.responsive-board .board-actions{margin:0;border-radius:0;gap:8px}
+.responsive-board .board-actions .controls{flex-wrap:wrap;min-width:0}
+.original-material-scroll{padding-right:.3cqw}
+.original-board .inline-use-at{overflow:hidden}
+.original-board .inline-use{gap:.45cqw;padding-top:.35cqw}
+.original-board .inline-use label{font-size:1.2cqw}
+.original-board .inline-use input[type=number],.original-board .inline-use select,.original-board .inline-use button{min-height:3.45cqw;height:3.45cqw}
+#content,.main,.top>div,.section-head>*,.controls>*,.pair>*,.extra-form>*,.settings-grid>*,.cards-list>*,.quest-split>*{min-width:0}
+#content .pair{flex-wrap:wrap}
+#content .pair>div:first-child{flex:1 1 170px;min-width:0;overflow-wrap:anywhere}
+#content .pair>.controls{flex:0 1 auto;min-width:0;max-width:100%;justify-content:flex-end}
+#content .extra-form>label{min-width:min(150px,100%);max-width:100%}
+#content .extra-form input,#content .extra-form select,#content .extra-form textarea{width:100%;min-width:0;max-width:100%}
+#content .extra-section,#content .setting-box{overflow-wrap:anywhere}
+#content .extra-list{max-width:100%}
+#content .extra-list .pair{gap:8px}
+#content .controls .btn{max-width:100%;white-space:normal}
+#content .original-board .roll-console-controls .btn{white-space:nowrap}
+#content .web-detail .btn{white-space:normal}
+#content .quest-list-title strong{min-width:0}
+#content img{max-inline-size:100%}
+#content .item-title-art>img,#content .paradox-native-title>img{max-inline-size:none}
+dialog:not(.cutscene-mode){max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden}
+#modalBody{min-width:0}
+
+@media(min-width:761px){
+ html,body{height:100%;min-height:0}
+ body{overflow:hidden}
+ .app{height:100vh;height:100dvh;min-height:0;grid-template-columns:clamp(180px,17.8vw,246px) minmax(0,1fr);overflow:hidden}
+ .sidebar{height:100%;min-height:0;position:relative;top:auto;overflow:hidden;padding:clamp(10px,1.8vh,20px) 11px 10px;gap:0}
+ .brand{flex-shrink:0;margin:0 5px clamp(12px,2.4vh,25px)}
+ .brand>div:last-child{display:block!important}
+ .sidebar #nav{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;gap:4px;padding:0 3px 3px 0;overscroll-behavior:contain}
+ .sidebar .nav{flex-shrink:0;min-height:clamp(33px,4.5dvh,43px);padding:6px 10px;justify-content:flex-start}
+ .sidebar .nav span:nth-child(2){display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .sidebar .navicon{flex:0 0 19px}
+ .sidebar .side-bottom{display:block;flex:none;padding:8px 4px 0;line-height:1.6;margin:0}
+ .main{display:flex;flex-direction:column;min-height:0;height:100%;max-width:none;min-width:0;padding:clamp(10px,1.7dvh,20px) clamp(12px,1.8vw,30px) clamp(10px,1.7dvh,20px);overflow:hidden}
+ .top{flex:none;gap:12px;margin:0 0 clamp(8px,1.2dvh,14px);padding-bottom:clamp(6px,1dvh,10px)}
+ .top h1{font-size:clamp(20px,2vw,26px);margin:3px 0 0;line-height:1.2}
+ .crumb{font-size:9px}
+ .stats{flex:none;gap:8px;margin-bottom:clamp(8px,1.2dvh,14px)}
+ .stats .stat{gap:8px;padding:clamp(7px,1.1dvh,12px) 10px;min-height:0}
+ .stats .stat strong{font-size:clamp(16px,1.7vw,22px);margin-top:3px;line-height:1.12}
+ .stats .stat .metric{font-size:clamp(8px,.72vw,10px);letter-spacing:.4px;line-height:1.15}
+ .stats .sicon{width:30px;height:30px;flex:0 0 30px}
+ #saveWarning,#debugNotice{flex:none;max-height:96px;overflow:auto}
+ #content{flex:1 1 0;min-height:0;max-width:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#747474 #141414;scrollbar-gutter:stable}
+ #content>.extra-section{margin-bottom:12px;padding:clamp(12px,1.3vw,18px)}
+ #content .extra-section h2{margin-bottom:10px}
+ #content .extra-section .pair{padding:8px 0}
+ #content .settings-grid{gap:10px}
+ #content .setting-box{padding:16px}
+ #content .extra-form{gap:8px}
+ #content .tabline{margin-bottom:8px}
+ #content>.original-toolbar{margin:0}
+ #content .extra-list{max-height:clamp(200px,50dvh,640px)}
+}
+
+/* Full-size desktop: each main artwork gets an actual available-height slot.
+   Long collections and recipe tracks scroll inside that slot, never the page. */
+@media(min-width:1101px) and (min-height:621px){
+ #content:has(>.board-scroll),#content:has(>#gridWrap>.board-scroll),#content:has(>#liveBoard>.board-scroll){display:flex;flex-direction:column;gap:8px;overflow:hidden;scrollbar-gutter:auto}
+ #content:has(>.board-scroll)>.tabline,#content:has(>#gridWrap>.board-scroll)>.original-toolbar{flex:0 0 auto;gap:6px;margin:0}
+ #content:has(>.board-scroll)>.tabline .tab,#content .original-toolbar .tab,#content .original-toolbar .field,#content .original-toolbar select{min-height:34px;padding:6px 11px}
+ #content>.board-scroll,#content>#gridWrap,#content>#liveBoard{min-width:0;min-height:0}
+ #content:has(>#gridWrap>.board-scroll)>#gridWrap,#content:has(>#liveBoard>.board-scroll)>#liveBoard{display:flex;flex:1 1 0;min-height:0}
+ #content>.board-scroll,#gridWrap>.board-scroll,#liveBoard>.board-scroll{flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;container-type:size;overflow:hidden;border-radius:0}
+ #content .board-scroll>.original-board{width:min(100%,calc(100cqh * 16 / 9));max-width:100%;min-width:0;max-height:100%;flex:none;aspect-ratio:16/9;overflow:hidden}
+ #content:has(>#liveBoard>.board-scroll)>#effectTags{flex:none;max-height:38px;overflow-y:auto}
+ #content:has(>#liveBoard>.board-scroll)>#effectTags:empty{display:none}
+ #content:has(>#liveBoard>.board-scroll) .roll-effects{margin:0;gap:4px}
+ #content:has(>#liveBoard>.board-scroll)>.activity{flex:0 0 clamp(110px,15dvh,154px);min-height:0;display:flex;flex-direction:column;margin:0}
+ #content:has(>#liveBoard>.board-scroll)>.activity .panel-head{flex:none;padding:5px 12px;min-height:33px}
+ #content:has(>#liveBoard>.board-scroll)>.activity .panel-head h2{font-size:13px}
+ #content:has(>#liveBoard>.board-scroll)>.activity .btn{min-height:28px;padding:4px 10px;font-size:11px}
+ #content:has(>#liveBoard>.board-scroll) #recent{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden}
+ #content:has(>#liveBoard>.board-scroll) .activity-row{min-height:30px;gap:8px;font-size:12px}
+ #content:has(>#liveBoard>.board-scroll) .activity-row .mini-card{width:29px;height:29px}
+ #content:has(>#liveBoard>.board-scroll) .activity-row img{max-height:23px}
+ #content:has(>#liveBoard>.board-scroll) .activity-list{padding:0 10px}
+}
+@media(min-width:961px) and (min-height:621px){
+ #content>.quest-shell,#content>.achievement-shell,#content>.soul-shell{display:flex;flex-direction:column;min-height:0;height:100%;max-height:100%}
+ #content>.quest-shell .web-board-heading,#content>.achievement-shell .web-board-heading,#content>.soul-shell .web-board-heading{min-height:44px;padding:8px 14px;flex:none}
+ #content>.quest-shell .quest-top,#content>.achievement-shell .achievement-search{flex:none;padding:8px 12px 0}
+ #content>.quest-shell .quest-split,#content>.achievement-shell .quest-split,#content>.soul-shell .soul-layout{flex:1 1 0;min-height:0;padding:10px;gap:10px;overflow:hidden}
+ #content>.quest-shell .quest-list,#content>.achievement-shell .quest-list{max-height:none;min-height:0;overflow:auto}
+ #content>.quest-shell .quest-detail,#content>.achievement-shell .quest-detail{min-height:0;overflow:auto;gap:8px;padding:10px}
+ #content>.quest-shell .quest-list-row,#content>.achievement-shell .quest-list-row{min-height:86px;padding:10px}
+ #content>.soul-shell .soul-visual{min-height:0}
+ #content>.soul-shell .soul-menu{min-height:0;gap:8px}
+ #content>.soul-shell .soul-options{flex:1 1 0;min-height:0;max-height:none;overflow-y:auto}
+ #content>.soul-shell .soul-roll{flex:none}
+ #content>.soul-shell .soul-roll .btn{min-height:40px;font-size:17px}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .app{grid-template-columns:178px minmax(0,1fr)}
+ .sidebar .brand strong{font-size:15px}.sidebar .brand small{font-size:8px}.sidebar .brandmark{width:34px;height:34px;flex:none;font-size:20px}
+ .sidebar .nav{padding:5px 6px;gap:5px;font-size:10px}
+ .sidebar .navicon{font-size:16px!important}
+ .stats .sicon{display:none}
+}
+@media(max-width:760px){
+ #content .responsive-board .board-actions .controls>.btn{flex:1 1 104px}
+ #content .pair>.controls{flex:1 1 auto;justify-content:flex-start}
+ #content .pair>div:first-child{flex-basis:100%}
+ #content .extra-form>label{flex:1 1 140px}
+}
