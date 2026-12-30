@@ -17,4 +17,5 @@ jobs:
           cp index.html style.css app.js game.js data.js extensions.js codes.js public/
           for archive in assets-*.zip; do unzip -q "$archive" -d public; done
           python3 scripts/prepare_aura_text_masks.py --root public
+          python3 scripts/verify_native_assets.py --root public
           test "$(find public/assets/aura_text_masks -name '*.png' | wc -l)" -eq 59

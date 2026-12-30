@@ -235,9 +235,12 @@ const recovery={
 };
 function loadTest(){return fresh()}
 function gear(p){return (p.world==='cyberpunk'&&!CYBER.has(p.equipped))?{}:G[p.equipped]||{}}
-function biome(p,t=now()){return p.world==='cyberpunk'?'Cyberpunk':X.activeEvent(p,t)?.biome||p.biome}
+function biome(p,t=now()){if(p.world==='cyberpunk')return 'Cyberpunk';const forced=X.activeEvent(p,t)?.biome;if(forced)return forced;return p.biome==='Inverted'&&p.biomeUntil<=t?'Normal':p.biome}
 function paused(p,item){const cyberItem=item==='Eternal Drink'||item==='Lucky Drink';return p.world==='cyberpunk'?!cyberItem:cyberItem}
 function active(p,k,t){return !paused(p,k)&&p.buffs[k]?.until>t}
+function unluckyActive(p,t){return active(p,'Unlucky Potion',t)&&!(p.pausedBuffs?.['Unlucky Potion']?.seconds>0)}
+function negativeLuckSources(p,t=now(),special=null){if(p.world==='cyberpunk')return [];const out=[];if((gear(p).luck_percent||0)<0)out.push('Negative Power');if(biome(p,t)==='Inverted'&&p.inversion)out.push('Inverted');if(unluckyActive(p,t))out.push('Unlucky Potion');if(special?.type==='negative'&&special.luck<0)out.push('Ephemeral Potion');return out}
+
 function christmas(t){return t>=CHRISTMAS_START&&t<CHRISTMAS_END}
 function holidayRecord(p,k,n,t){if(!christmas(t)||n<=0)return;const r=p.holiday[k]||{progress:0,claimed:false};r.progress=Math.min(CHRISTMAS_QUESTS[k][0],r.progress+n);p.holiday[k]=r}
 function rewards(p,bundle){for(const [k,n]of Object.entries(bundle))if(k==='clusters'||k==='fragments')p[k]+=n;else add(p.items,k,n);}
@@ -259,15 +262,15 @@ function seeded(label){let h=2166136261;for(const c of label)h=Math.imul(h^c.cha
 
 function effects(p,t=now(),special=null){
  const g=gear(p),sf=soulEffects(p),negative=p.world==='normal'&&(g.luck_percent||0)<0,inv=biome(p,t)==='Inverted'&&p.inversion;let luck=1+(g.luck_percent||0)/100;
- const pauseLv=negative||inv||active(p,'Unlucky Potion',t)||(p.world!=='cyberpunk'&&special?.luck<0);
+ const pauseLv=negative||inv||unluckyActive(p,t)||(p.world!=='cyberpunk'&&special?.type==='negative'&&special.luck<0);
  if(negative)luck=Math.min(-1,luck);else if(!pauseLv&&p.levelLuck)luck+=levelLuckEarned(p.rolls)+(p.world==='cyberpunk'?cyberLevelLuckEarned(p.rolls):0);
  if(p.world==='cyberpunk')luck+=(g.cyber_luck_percent||0)/100;
- if(!negative&&p.playUntil>t)luck+=p.playLuck/100;
- for(const [item,b] of Object.entries(p.buffs))if(item!=='Unlucky Potion'&&b.until>t&&!paused(p,item))luck+=negative?Math.min(0,b.luck||0):(b.luck||0);
+ if(!negative&&p.playUntil>t)luck+=Math.max(0,p.playLuck)/100;
+ for(const [item,b] of Object.entries(p.buffs))if(item!=='Unlucky Potion'&&b.until>t&&!paused(p,item)&&!negative)luck+=Math.max(0,b.luck||0);
  if(inv)luck=p.equipped==='nullity_power'&&luck<0?luck-1:Math.min(-1,luck);
- if(active(p,'Unlucky Potion',t))luck=Math.min(0,luck)-1;
+ if(unluckyActive(p,t))luck=Math.min(0,luck)-1;
  luck*=(sf.final||1)*(p.world==='cyberpunk'?(sf.cyber||1):1);
- if(special&&(special.type==='cyber_drink')===(p.world==='cyberpunk')){let extra=(special.luck||0)*(X.activeEvent(p,t)?.potionLuck||1);if(special.eternal)extra*=(g.eternal_multiplier||1)*(sf.ep||1);if(special.type==='shard_of_destruction')extra*=(g.sod_luck_multiplier||1)*(sf.sod_luck||1);if(special.type==='cyber_drink')extra*=sf.drink||1;if(inv)extra=Math.min(0,extra);luck+=extra;}
+ if(special&&(special.type==='cyber_drink')===(p.world==='cyberpunk')){let extra=(special.luck||0)*(X.activeEvent(p,t)?.potionLuck||1);if(special.type!=='negative')extra=Math.max(0,extra);if(special.eternal)extra*=(g.eternal_multiplier||1)*(sf.ep||1);if(special.type==='shard_of_destruction')extra*=(g.sod_luck_multiplier||1)*(sf.sod_luck||1);if(special.type==='cyber_drink')extra*=sf.drink||1;if(inv)extra=Math.min(0,extra);luck+=extra;}
  if(christmas(t)&&p.world==='normal')luck+=(luck<0?-.5:.5)*(sf.final||1);
  if(inv&&p.soul==='Negative Soul')luck*=1.5;if(luck<0)luck*=sf.negative||1;
  if(biome(p,t)==='Solubility')luck*=1.5;if(p.world==='cyberpunk')luck=Math.max(0,luck);
@@ -433,5 +436,5 @@ function stock(p,kind,t=now()){
 }
 function buy(p,kind,item,n=1,t=now()){const r=stock(p,kind,t).find(x=>x.item===item);n=clampInt(n);if(!r||!n||n>r.stock)throw Error('在庫が不足しています。');if(p[r.currency]<r.price*n)throw Error('資金が不足しています。');p[r.currency]-=r.price*n;r.stock-=n;add(p.items,item,n*(r.quantity_per_purchase||1))}
 function autoDoctor(p,t=now()){if(!p.autobuy||!doctorPresent(t))return null;const c=shopCycle('magical_doctor',t);if(p.doctorCycle===c)return null;p.doctorCycle=c;const rows=stock(p,'magical_doctor',t),costs={clusters:0,fragments:0};for(const r of rows)costs[r.currency]+=r.price*r.stock;if(p.clusters<costs.clusters||p.fragments<costs.fragments){p.autobuy=false;return '資金不足 — AutoBuyを停止しました。';}let n=0;for(const r of rows){if(r.stock){n+=r.stock;buy(p,'magical_doctor',r.item,r.stock,t)}}return n?'Magical Doctor AutoBuy: '+n+'個購入':null}
-globalThis.HotlisGame={D,A,G,S,X,adminAvailable,adminAdjust,SPEED_POTIONS,switchProfile,advanceClock,bulkRoll,binomial,distributionCounts,fresh,saved,save,recovery,validate,now,rarity,MAX_LEVEL,level,levelXP,levelLuckEarned,cyberLevelLuckEarned,effects,biome,tickBiome,roll,pray,use,material,maxCraft,craft,equip,switchWorld,stock,buy,autoDoctor,quests,claim,rerollQuest,qProgress,ITEM_NAMES,TIMED,CHARGED,MIN_ROLLS,paused,key,loadTest,pool,SOULS,soulRemaining,rollSoul,soulEffects,christmas,CHRISTMAS_QUESTS,holidayClaim,giftStatus,giftClaim,claimPray,selectorBiomes,effectAction,achievements,claimAchievement,runAuto,doctorPresent};
+globalThis.HotlisGame={D,A,G,S,X,adminAvailable,adminAdjust,SPEED_POTIONS,switchProfile,advanceClock,bulkRoll,binomial,distributionCounts,fresh,saved,save,recovery,validate,now,rarity,MAX_LEVEL,level,levelXP,levelLuckEarned,cyberLevelLuckEarned,effects,negativeLuckSources,biome,tickBiome,roll,pray,use,material,maxCraft,craft,equip,switchWorld,stock,buy,autoDoctor,quests,claim,rerollQuest,qProgress,ITEM_NAMES,TIMED,CHARGED,MIN_ROLLS,paused,key,loadTest,pool,SOULS,soulRemaining,rollSoul,soulEffects,christmas,CHRISTMAS_QUESTS,holidayClaim,giftStatus,giftClaim,claimPray,selectorBiomes,effectAction,achievements,claimAchievement,runAuto,doctorPresent};
 })();

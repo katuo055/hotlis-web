@@ -1,0 +1,1686 @@
+{
+ "assets/badges/eclipse_potion.webp": {
+  "sha256": "b7d2c2a59a87caffdfcbf9817682843f9e380095ca53a730149084c4d4dc216c",
+  "bytes": 15434
+ },
+ "assets/badges/sod.webp": {
+  "sha256": "f6d37b09b8a1a8fdaf9861d04a21e1ec7ca92fd3ab7ec86cf4eb647a4aa2bd6e",
+  "bytes": 7182
+ },
+ "assets/badges/trng.webp": {
+  "sha256": "d133fa3ebd50833d2ef96c020f314e10875737c015234a0110e4248848915671",
+  "bytes": 7064
+ },
+ "assets/biomes/Abyss.webp": {
+  "sha256": "5e04f9325f6d75b11e5c58923a31ee92813f0146a114ebf89ccc2b53fe98e5ff",
+  "bytes": 263836
+ },
+ "assets/biomes/Autumn.webp": {
+  "sha256": "2436b292296cb72670658cae65ef46210a179ea0cc0993967cb0ed22b25e23c8",
+  "bytes": 188690
+ },
+ "assets/biomes/Celestic.webp": {
+  "sha256": "d748bc8986f9a0d54d06b67c713b3e230847472990a74b07fd3e6e289c490f35",
+  "bytes": 327538
+ },
+ "assets/biomes/Collapse.webp": {
+  "sha256": "7266a2bcd011995c41b6c85720c3105769239d4e4c2beeeefc8a50f80b27b639",
+  "bytes": 408392
+ },
+ "assets/biomes/Cosmical.webp": {
+  "sha256": "bcf284003a361d0062bc891c01fcf9c370a48e265151d98400cbc866f4647a3b",
+  "bytes": 245624
+ },
+ "assets/biomes/Cyberpunk.webp": {
+  "sha256": "fb82159a552c0c51c0bb90e08e9ff77d25c4b5549a1b563075b922096cf4b015",
+  "bytes": 459274
+ },
+ "assets/biomes/Destiny.webp": {
+  "sha256": "64cc84e25a4b12baabbb6e7d2b96d73a98f61ae1368060edec5704638991d15e",
+  "bytes": 492430
+ },
+ "assets/biomes/Devastated.webp": {
+  "sha256": "06431a7f544dae64eee5460d52431b2e5243a5c7a1c78d40f35704146a42c434",
+  "bytes": 211874
+ },
+ "assets/biomes/Fantasy.webp": {
+  "sha256": "fd0afb066db3cac6a2d18ab7e337e89f3cdf45c205e632afd42f59d12288cebb",
+  "bytes": 283122
+ },
+ "assets/biomes/Normal.webp": {
+  "sha256": "a49c0167722c6c613bcd5bc174388635864e5eb6fd7027d90a0630577049a1f3",
+  "bytes": 255860
+ },
+ "assets/biomes/Nugget.webp": {
+  "sha256": "342445d1fe17ebfd5eee58c5b2952b62df9bb1dd4287ef9f96777f5909c51ebc",
+  "bytes": 117522
+ },
+ "assets/biomes/Ocean.webp": {
+  "sha256": "8612c463ff91f2d7a8f5390dfb1cc94e1ea3d073e49c2f67347cf213b06c91bf",
+  "bytes": 462340
+ },
+ "assets/biomes/Solubility.webp": {
+  "sha256": "c2a56b0d00c641bf4f53dcc7bd6ea800bcbc7fcf20738ddf59daada23ed21ed0",
+  "bytes": 335728
+ },
+ "assets/biomes/Spring.webp": {
+  "sha256": "12dc35f0d34d8e10bf3c8b43da975910902962addc40e91a10c243555fa09919",
+  "bytes": 250654
+ },
+ "assets/biomes/Summer.webp": {
+  "sha256": "187251633b534233680d965612c9bce55aac8214756508e7b2dcfbf55aaa9d5e",
+  "bytes": 308120
+ },
+ "assets/biomes/The End.webp": {
+  "sha256": "728a0ccde58e9ec0ce926311f3a042e287ca4f76c6c487d2bebafa81f82e8c0b",
+  "bytes": 217296
+ },
+ "assets/biomes/Violet.webp": {
+  "sha256": "5eccbc1e4db363c4b0ba82aa4320ec032aa1966d988abf6052257d7ba5df0b21",
+  "bytes": 241106
+ },
+ "assets/biomes/Winter.webp": {
+  "sha256": "bce0048289bc2c6901f2bbbc3236db02372e9a6a7d2a9003dbda43236db83455",
+  "bytes": 296508
+ },
+ "assets/boards/Inventory_Items_Blank.webp": {
+  "sha256": "681c0078e2ba9c08bcbd63739fb883606e0b779a3f218ef8e918b971f3c49dbf",
+  "bytes": 23254
+ },
+ "assets/boards/Inventory_Powers.webp": {
+  "sha256": "720f328bb633f61477a26197134c9f21b1ecd6c2008adb452f568557d65ee4bb",
+  "bytes": 24068
+ },
+ "assets/boards/auras.png": {
+  "sha256": "d5e49a156b481844c5e69d587be6137aba2e498cae8d822e96e8640353e4d882",
+  "bytes": 170617
+ },
+ "assets/boards/craft.png": {
+  "sha256": "d59f679cc1f68f14326453d0e2f5b39a9525b9e9ea3ceffc1a01cec88d855d4d",
+  "bytes": 249143
+ },
+ "assets/boards/daily_shop.png": {
+  "sha256": "3aa6a5697de1d90686835e967b16df6c509c672d7c50ab99936139d8b2aaaa9e",
+  "bytes": 386489
+ },
+ "assets/cutscenes/anchor.mp4": {
+  "sha256": "5fa22ddf6db07a8804483c999bb5e55515dd392e9511a6118774b4b039e00861",
+  "bytes": 7257345
+ },
+ "assets/cutscenes/as_the_worlds_caves_in.mp4": {
+  "sha256": "bc8685a2927a5dd6e1eb12528717690ce73b03f20942084f7959dd40190cfdc4",
+  "bytes": 8343113
+ },
+ "assets/cutscenes/constellation.mp4": {
+  "sha256": "545947baa73df2823ddcb78601a5d2193a6820df1f4b025bc9b41eceaf7212bb",
+  "bytes": 9258081
+ },
+ "assets/cutscenes/normal_100m.mp4": {
+  "sha256": "c03f6cc8ec1e107441cfeeb3994c321351dbea41e37a1bc6c37928c8a480f009",
+  "bytes": 5475827
+ },
+ "assets/cutscenes/separate.mp4": {
+  "sha256": "8c7595bbf96af51e679022064baf748e78582b3ed244c2418201ca5646ebbd73",
+  "bytes": 7982886
+ },
+ "assets/cutscenes/the_promised_skies.mp4": {
+  "sha256": "bac0aece28c579301d76c23f2a82cd5274987138bb7ead9d383bf0c0cbd2059c",
+  "bytes": 7693018
+ },
+ "assets/fonts/Michroma-Regular.ttf": {
+  "sha256": "b62301163788bc5b7f8fcac0b74b184e34e1827e577b499ecb724da065098f87",
+  "bytes": 64344
+ },
+ "assets/fonts/OFL.txt": {
+  "sha256": "33c39ce59a45bfb0dae3280e98bdb46be59d6d68efc62d4dc5fae90a26d2f393",
+  "bytes": 4395
+ },
+ "assets/frames/anchor.png": {
+  "sha256": "6b25bf458d1139f3001dfaa46fbef6bbc8af5204f926237dc888c678fe4c3f8f",
+  "bytes": 148425
+ },
+ "assets/frames/cyber_high.png": {
+  "sha256": "e7799a562ecb108a3d166b73555212fdc8a843d21d5ab232e83c54e2115e46ee",
+  "bytes": 127407
+ },
+ "assets/frames/cyber_low.png": {
+  "sha256": "10df8981f35320e9ae8edec8fea0c484cfa3b17948a7c1058b9c43404d140edb",
+  "bytes": 58816
+ },
+ "assets/frames/cyber_mid.png": {
+  "sha256": "8251f1b5adb01a1a45174f33650cfd1ce4b9ec2bc8e61b33e3e62f8ae78c7944",
+  "bytes": 59334
+ },
+ "assets/frames/end_existence.png": {
+  "sha256": "cbfbeb2b870f9d0d1711304a0bde8e1a58399150d94e5ee527ea95a18a01694a",
+  "bytes": 59421
+ },
+ "assets/frames/end_high.png": {
+  "sha256": "fab83e89348bc7b63d3d46104b6720cbd0bb886b9f1a6447f3a8678ecac32ef4",
+  "bytes": 33440
+ },
+ "assets/frames/end_low.png": {
+  "sha256": "5539bd036eb1588ee0b082364fca74dd65d503820d54307da1f18fb0d712fc5a",
+  "bytes": 42134
+ },
+ "assets/frames/frame_abandoned.webp": {
+  "sha256": "f0bd5ddca45ef3826241d1aeaff0f5ea80fbe1a046a68df909bedbc32e66fe92",
+  "bytes": 9906
+ },
+ "assets/frames/frame_bugs.webp": {
+  "sha256": "f2f70681f69e7bed6a582f721b012c8d93fc06f2dd13ddd9879efab3e7816d80",
+  "bytes": 17906
+ },
+ "assets/frames/frame_chronoxus.webp": {
+  "sha256": "806ece11332ca4e2c5e5798566847afb4f2a452eab7e08832ea9a4ebcda3130f",
+  "bytes": 40772
+ },
+ "assets/frames/frame_constellation.webp": {
+  "sha256": "10dc6cde0a6d4a503467962d751c303bd827cda3bab253df1f731b063faabbe2",
+  "bytes": 41784
+ },
+ "assets/frames/frame_darkheart_illumina.webp": {
+  "sha256": "1d92e557c2179b515bcd9a925477a07f7c26afa82ed89f4aaf756798b2d9fab4",
+  "bytes": 14652
+ },
+ "assets/frames/frame_moesode.webp": {
+  "sha256": "b773579a5bba0e99ec674b0eb688686f008c3ff11284c8fc258552acbe22330a",
+  "bytes": 43148
+ },
+ "assets/frames/frame_negative_100m.webp": {
+  "sha256": "0229a0ac45b24bb8f781ddc35118e153dc51b16488385220f0488ba2cec6f4e3",
+  "bytes": 2764
+ },
+ "assets/frames/frame_negative_1b.webp": {
+  "sha256": "f465289a9dce599648959ffd658885eefb47ba3ce0ea93b83519fd5085cc5769",
+  "bytes": 2876
+ },
+ "assets/frames/frame_negative_1m.webp": {
+  "sha256": "5ff94d4e9a46c67587c6e639f5b17ae69d837349e0638622b8c75775837c4101",
+  "bytes": 2072
+ },
+ "assets/frames/frame_paradox_collapse.webp": {
+  "sha256": "89982db815f121eb7d37d85a57879d73c292b213e9a0d960351ae2c1d17e25fc",
+  "bytes": 42406
+ },
+ "assets/frames/frame_retired.webp": {
+  "sha256": "730424adac15974dc8b39cd138ed9d4fec7c5750125f4323c19a31755131b673",
+  "bytes": 14448
+ },
+ "assets/frames/frame_skies.webp": {
+  "sha256": "41491f0fe8c8af8298816cc087d13b2951b23aa240fa581a8952ddd0596ecdb7",
+  "bytes": 13678
+ },
+ "assets/frames/frame_sod.webp": {
+  "sha256": "fe8dc91331e585106bbfe63ee12925d490820d9f1820b762cb675e8b6f776121",
+  "bytes": 15774
+ },
+ "assets/frames/frame_vast_universe.webp": {
+  "sha256": "b208deb8f562d9432e5a36464956006b3827a309fccbaf19bf4ad2ac0c95817b",
+  "bytes": 30528
+ },
+ "assets/frames/gray.png": {
+  "sha256": "6e7f82b47815608651bae6e16db53b87fc641805405894762db059759c97797e",
+  "bytes": 16192
+ },
+ "assets/frames/lightblue.png": {
+  "sha256": "fad5662ddbc68474623bed59fbef70e90f5fc48dded99d8030261c07fafe4b8e",
+  "bytes": 78406
+ },
+ "assets/frames/misconception.png": {
+  "sha256": "2bd9201d5b99523952798a8fbc7bb4d97646e1a66c6e7856fade87453c754584",
+  "bytes": 694697
+ },
+ "assets/frames/pastel.png": {
+  "sha256": "6fab2df739bfdfc559c879d039514d4506b6a36a15a7095f6042e7231ee99bdf",
+  "bytes": 16536
+ },
+ "assets/frames/purple.png": {
+  "sha256": "cff5f6113fd738f1e5dfcd3e31f6285ec913bc5338bfa60efd9c727e65d38a71",
+  "bytes": 95387
+ },
+ "assets/frames/star.png": {
+  "sha256": "6be5a4677ef1438aedd3334559b13023b65ef72012283926f603570393240f4a",
+  "bytes": 259919
+ },
+ "assets/interface/hotlis-button.png": {
+  "sha256": "d7faaee50559aac1f3ebe8f90a3e2e4dfb831382c60840e12cc35eeb0038b9f3",
+  "bytes": 939786
+ },
+ "assets/interface/quest-achievement-soul.png": {
+  "sha256": "efe351cdc3e89e572f22a2169ff730df5a9051d6ffe5076f797295ee22aa4aba",
+  "bytes": 1962023
+ },
+ "assets/item_titles/azure_power.png": {
+  "sha256": "a589de3ea6ec5cec8278612cc3b9dcd16e2b2d1494d845d001fce2cc83213e89",
+  "bytes": 586744
+ },
+ "assets/item_titles/cyber_power.png": {
+  "sha256": "b24d384f8d22eb6cc749efeda287887fd3c33e9e9013d018045beeb05ad202af",
+  "bytes": 146635
+ },
+ "assets/item_titles/cyber_power_v2.png": {
+  "sha256": "f013dcb20f29dc16c39922c6cf94e0eff5a0075ea4c458a0f8d987b24d8a167f",
+  "bytes": 367151
+ },
+ "assets/item_titles/cyber_power_v3.png": {
+  "sha256": "3f021ce7cc0489cac6593ab2013ec385cb0199893d2803ec33e1720b416d79d1",
+  "bytes": 434604
+ },
+ "assets/item_titles/ephemeral_potion_i.png": {
+  "sha256": "90707c6fbd3a98773ab862b73b1f8be51f2cd439aee6af8616129968f4dc41f2",
+  "bytes": 64976
+ },
+ "assets/item_titles/ephemeral_potion_ii.png": {
+  "sha256": "397a956e03b304d8ba1ee366f086555abb3704a87f953013d915f889b30d4f58",
+  "bytes": 68370
+ },
+ "assets/item_titles/eternal_drink.png": {
+  "sha256": "ed82d3e9f275455c1be65cdd4f7a189211d7fd360edff164b3803f8f9807052c",
+  "bytes": 21624
+ },
+ "assets/item_titles/eternal_potion_i.png": {
+  "sha256": "c3eea9f2146848dc1057d6a46605780f7c51bb7694bf8985e2d6541c3916e7c9",
+  "bytes": 11896
+ },
+ "assets/item_titles/eternal_potion_ii.png": {
+  "sha256": "03a2e83e8175235c4621613adf684f69a95ac97b106ad0a8b96f6710ac0af39e",
+  "bytes": 11553
+ },
+ "assets/item_titles/eternal_potion_iii.png": {
+  "sha256": "9cb06113e1da5408d9151d76ac71f21fb7e0c14e404c4ab1417357eaf4207300",
+  "bytes": 23463
+ },
+ "assets/item_titles/eternal_potion_iv.png": {
+  "sha256": "cc4dedbf196a399e1b1f0a9d9b56e450750a1a5f4d7f2fda8905cdee5afa94fd",
+  "bytes": 29655
+ },
+ "assets/item_titles/eternal_potion_v.png": {
+  "sha256": "145f7b78fee5b7876868c6d3da8df9a8df690d21609e804de5b5b7f36ad402b5",
+  "bytes": 43275
+ },
+ "assets/item_titles/glitch_power.png": {
+  "sha256": "c5ec1c975ef7f6a157566e6b6485681daee22f26c738eee55e492b60f11b1159",
+  "bytes": 94177
+ },
+ "assets/item_titles/lucky_drink.png": {
+  "sha256": "8fdbcfee55ced40ddba66dabbdae783b1e413dbda95ebdfde8613661eb9173fd",
+  "bytes": 16184
+ },
+ "assets/item_titles/lucky_potion.png": {
+  "sha256": "e4f46d25f0b63a8eef79bc760a2c70806bfd886460868f592081f515f3b4e63f",
+  "bytes": 15748
+ },
+ "assets/item_titles/lucky_power.png": {
+  "sha256": "a5e87178c7fde5113c6275ce503ed94336d2f53ba6c872f667277b55bb1b071b",
+  "bytes": 265796
+ },
+ "assets/item_titles/magic_potion.png": {
+  "sha256": "4120babdd5589739b85f914556d5c4b18f31aba4d48b5492bcbdaff0f42e498d",
+  "bytes": 14624
+ },
+ "assets/item_titles/mini_multi_potion_i.png": {
+  "sha256": "c6679aabae44e832a0d2227f0dd30bad9b9b9ae658b79ed4a980726f6ac4fce3",
+  "bytes": 15010
+ },
+ "assets/item_titles/mini_multi_potion_ii.png": {
+  "sha256": "f7d7e01e60edda2a11085bf188d417c52ee374f5a4759fd08c5789bcb3a41ec4",
+  "bytes": 22389
+ },
+ "assets/item_titles/multi_potion.png": {
+  "sha256": "1eca986f31893d1a160234aec383b293fa1584ee862102a75e1c46eb22dc19ef",
+  "bytes": 12503
+ },
+ "assets/item_titles/power.png": {
+  "sha256": "8f32fdd26c74bea55780514b1cf4a98f8408d4f57cf6a6d07f73c518803be449",
+  "bytes": 8899
+ },
+ "assets/item_titles/shard_of_destruction.png": {
+  "sha256": "656bf1922eb7f525f38b898bf0926f035e2881d6b0e4b7b6d4bc95b58abdad63",
+  "bytes": 65900
+ },
+ "assets/item_titles/souls_fate.png": {
+  "sha256": "c1206fd2993419042b23937f06fa64cf5eed0e710a6df1c754ff1528cdf6efc6",
+  "bytes": 12123
+ },
+ "assets/item_titles/space_power.png": {
+  "sha256": "800d39fd5f7a61373f2d2ecebd116c3eb120e08398a46ccad1277956dc427154",
+  "bytes": 776656
+ },
+ "assets/item_titles/sun_power.png": {
+  "sha256": "612acaaf77ec57bee04a9d1639a3db10be121236ae1828c3b5d3ad68a46227dc",
+  "bytes": 429682
+ },
+ "assets/titles/abandoned.png": {
+  "sha256": "87cd5eefaa02e3199d4ffadb5e0a53841b20f5b5e8ff9abdc715ce021bec0027",
+  "bytes": 7362
+ },
+ "assets/titles/abyss.png": {
+  "sha256": "f52d080c68adeddbe0dfac12e459e9d97376db61dfe02b4163278f5cd4fb3040",
+  "bytes": 9910
+ },
+ "assets/titles/aero.png": {
+  "sha256": "d090d734a7b55708ccf0c82b947c616caf48fe083783f4fb73b4d05174868fa9",
+  "bytes": 7266
+ },
+ "assets/titles/aesthetic.png": {
+  "sha256": "a7394b4bff886590ed6bc9c9f5c825ae0b8a4b8be58cfcc74a37052a49563627",
+  "bytes": 6160
+ },
+ "assets/titles/aeternum.webp": {
+  "sha256": "6c8026ba6426d07abf57bb1692dd045b674b4b9bbd6c06e568b7665d8039129c",
+  "bytes": 86946
+ },
+ "assets/titles/aetherion.png": {
+  "sha256": "121beb2896b7cfa74c28e057fff6d81bbc3106dcf2db39930fbd5e85a37c783b",
+  "bytes": 16427
+ },
+ "assets/titles/aetherion_awake.png": {
+  "sha256": "2a662d9e563f70ce8f664df3d5bb435221ddd0f08f101eb9863bb28923508cb7",
+  "bytes": 15383
+ },
+ "assets/titles/air.png": {
+  "sha256": "20ea533a14dfbbdbba4b76575b1133c19e0c0723957a06fe5a1ddc66d3eae416",
+  "bytes": 4548
+ },
+ "assets/titles/air_nebula.png": {
+  "sha256": "5306e112f4b310afe8b9b03f3652f7ac8758fb4b20cc5f82b66d40f7e4a4495d",
+  "bytes": 30144
+ },
+ "assets/titles/alieninvasion.png": {
+  "sha256": "65c191528aa52f3d380d34b4c656bed5befcd7366e1cfdd0aa212858b39224e6",
+  "bytes": 11520
+ },
+ "assets/titles/alleyway.png": {
+  "sha256": "8d25416ccbb8181c4de4e72ec40a4eee83e73aaf40405d0af7b7eadf07de495c",
+  "bytes": 12420
+ },
+ "assets/titles/amethyst.png": {
+  "sha256": "d672c9e232d2a4e4c79641dd0965a472cb5c85cad001a1b3218a1bf1295f5078",
+  "bytes": 361206
+ },
+ "assets/titles/anchor.png": {
+  "sha256": "d5e4d1ce3c16ecb40b8cf715a93d8833e61fba0e597e0eaeb16085c6dae30677",
+  "bytes": 3489
+ },
+ "assets/titles/anemoia.png": {
+  "sha256": "09bc3a1b2c07827bff53cd887eeed8a28757b2716fd131708e94f8ee4e67f35d",
+  "bytes": 8292
+ },
+ "assets/titles/angel.png": {
+  "sha256": "e8c3d2569f1c8557443c6596f3985bbf9250ef03901cb7ea9b2e3188fb70aa61",
+  "bytes": 9024
+ },
+ "assets/titles/angel_ascension.png": {
+  "sha256": "501d4a7ad5122fa965c07a811e36aff167a81f534946471e98504f9e4db62391",
+  "bytes": 21488
+ },
+ "assets/titles/angel_astraea.webp": {
+  "sha256": "2ce4de65d77b31e84b688398dfda71d8d6227afbea827cbf326f79bfde07c457",
+  "bytes": 139774
+ },
+ "assets/titles/angel_ignoside.png": {
+  "sha256": "a309a50e5fa950ad0ffc0d82ecbe0809bccc6056e4d62570a5ff18cefba2bd78",
+  "bytes": 15528
+ },
+ "assets/titles/anomalia.png": {
+  "sha256": "c9b9d72cc519f0201b62417055e22bd31de3dd66af4c4e4d9cf446ce8e33ec34",
+  "bytes": 13894
+ },
+ "assets/titles/apocalypse.png": {
+  "sha256": "07efb95265c3161a3512f8eb1b4af1a3cc0ff731e3c5dce6b05d094791e60eb9",
+  "bytes": 15878
+ },
+ "assets/titles/apollo.png": {
+  "sha256": "e0e5ea284afb2c2c1a87404bcabf0647573885b59becd91b38ff35c1f21ed6cc",
+  "bytes": 7171
+ },
+ "assets/titles/aqua.png": {
+  "sha256": "e5ff307adbf332ca7397a2ac1ac3b664373e1e800a9b2a825c9622d9ab899358",
+  "bytes": 6562
+ },
+ "assets/titles/aquamarine.png": {
+  "sha256": "1184fe5d580f2a8eded5d83f98827f98105dbde4e66bdc5d8809792c3338322f",
+  "bytes": 12255
+ },
+ "assets/titles/aquamarine_sancutuary.png": {
+  "sha256": "9ba574bce547d14c357f1ebae8987985a95585b53f7d699ddce74c2f64b9dce5",
+  "bytes": 9324
+ },
+ "assets/titles/arctic.png": {
+  "sha256": "21d970d1fc561c85f8037ca7ccb153c8f068274002e0a052e36c9a9bca158c28",
+  "bytes": 7974
+ },
+ "assets/titles/as_the_worlds_caves_in.webp": {
+  "sha256": "1831d02a24f6bc05365f2addb12d39d68fce697e25aab338395d3f226fd0b0b5",
+  "bytes": 20632
+ },
+ "assets/titles/astraeus.png": {
+  "sha256": "104295b656ceac99a7aa7ac538f05bb6c2aa39798a419d24d351e9696d434808",
+  "bytes": 25801
+ },
+ "assets/titles/astral.png": {
+  "sha256": "739c026a5bde9941073f6a98ecf1ea7b7e2a75432c572625f3ee5b054f6931c2",
+  "bytes": 6624
+ },
+ "assets/titles/astronaut.png": {
+  "sha256": "f3fdc5afa8a8ef28b6987f67828f582da00ec5788c5cd1c382938dd841520bd0",
+  "bytes": 11199
+ },
+ "assets/titles/astronomy.png": {
+  "sha256": "44e3a58be5ae802c4f9985f9e0b7241d29b9e710ddb5f41c86e715eabecb94f6",
+  "bytes": 15942
+ },
+ "assets/titles/atlantic.png": {
+  "sha256": "223dd0598ce62300b74dc0c42040ac661049957e667d2b359408914c77d80bef",
+  "bytes": 1295
+ },
+ "assets/titles/aura_58.png": {
+  "sha256": "4127a908f8a153647cdb71cbae24c5edac589f6d025ccef2b79bd3e514fc35ca",
+  "bytes": 4226
+ },
+ "assets/titles/aura_94.png": {
+  "sha256": "1332175ab376d835395999302fb3a004a77b697be4e393c37705163f09551c94",
+  "bytes": 14114
+ },
+ "assets/titles/azure.png": {
+  "sha256": "bc58ad0eeaf27623e604b16eb7a5ce201e19ed4ba9d211598eddae737f87766f",
+  "bytes": 7034
+ },
+ "assets/titles/azure_guardian.png": {
+  "sha256": "5fd780d562494a223b6e8061e857737f18be9edac14722d2d843654ffb154f0b",
+  "bytes": 17450
+ },
+ "assets/titles/bread.png": {
+  "sha256": "d1dcda0211f5f79d4d2e97592c9490eae1f5e414ee1d50c809d5843fb8a24c22",
+  "bytes": 6684
+ },
+ "assets/titles/breakdown.png": {
+  "sha256": "0f3ea43935eb3d4d7499e9072fbfdac3a31c908fef525be235aeafaba3c77f33",
+  "bytes": 22669
+ },
+ "assets/titles/calamity.png": {
+  "sha256": "7819b004896ef2b5f36a91c460b510c734e51ed981609cffa723fe351463ba3f",
+  "bytes": 9701
+ },
+ "assets/titles/caliginosity.png": {
+  "sha256": "800ddd9b1d5fb203899a52938c68fe84fe7ec4034a8526df85abb1317d86cd08",
+  "bytes": 10533
+ },
+ "assets/titles/capsule.png": {
+  "sha256": "c93f28998710971ed7c16b47e2aa942b8af8e5a7988d42386324477072ee4630",
+  "bytes": 11386
+ },
+ "assets/titles/celes.png": {
+  "sha256": "4c16cb2a539d5136585a515fd8e8aeb4f849dbac2330952cb7403a11eeeccd30",
+  "bytes": 7453
+ },
+ "assets/titles/chronoxus.webp": {
+  "sha256": "b14f43a17c9bf382d7f18d9a05a455cae9fc093d508fd379e366980e86e2859a",
+  "bytes": 20672
+ },
+ "assets/titles/cinematic.png": {
+  "sha256": "0008f2f26468c2967fd25a4880429a97a29f114dc79c545c8b5859871671d5b7",
+  "bytes": 19425
+ },
+ "assets/titles/classic.png": {
+  "sha256": "622d81f0d1f068021dc6ffefdf4f2e275c658405ad7c17a235375952aaff4940",
+  "bytes": 5738
+ },
+ "assets/titles/common.png": {
+  "sha256": "e83e5383b32f60cbca497f56fcce2dd8c7495123d9265e5b45d13679a55333b2",
+  "bytes": 3769
+ },
+ "assets/titles/common_cybernetic.png": {
+  "sha256": "9eba90fee95a9838d4c2d9450f187fd0e35ae72fc68df33065b03bd47f278c6b",
+  "bytes": 11926
+ },
+ "assets/titles/common_inverted.png": {
+  "sha256": "9641fb9ee5e3ba2bb8dd60f88825396096010b42b7af2e81f231b23eb54aaf11",
+  "bytes": 17336
+ },
+ "assets/titles/compass.png": {
+  "sha256": "4b3baebf54905f32949f2edd60376bb59bd430c4a445120fb155178f397bee80",
+  "bytes": 16221
+ },
+ "assets/titles/compatibility.png": {
+  "sha256": "662e44a22c456497ee9248b0ba9b5253035ca44bd0a4a94e169611ed749ecc50",
+  "bytes": 13936
+ },
+ "assets/titles/confusion.png": {
+  "sha256": "662ff3020d0f65038d292831ebb3cd22b1646f6b148ce1b5747dc8c84fcae4b4",
+  "bytes": 8589
+ },
+ "assets/titles/constellation.webp": {
+  "sha256": "30a46e2e6a6f80746f3da23bf3b957d549bf3e9c5b00df6cd242e0cf42f05230",
+  "bytes": 54974
+ },
+ "assets/titles/contained.webp": {
+  "sha256": "b60c200447c32b834a05e635abf8719225a6c961391aad6688cf53b147a002da",
+  "bytes": 6304
+ },
+ "assets/titles/continuty.png": {
+  "sha256": "868f81b54e0e89db32b4ceda5d2316f586eb54c9bae40edebd0ea0fe2119ff0c",
+  "bytes": 16093
+ },
+ "assets/titles/cosmic_lotus.png": {
+  "sha256": "ba0192bf8b8e8ce0c4ee1d44ec24162c000cf7fc79206e05b6e35a3998e6bcda",
+  "bytes": 34494
+ },
+ "assets/titles/cosmonium.png": {
+  "sha256": "d39ac3bb74bd954626e5dee8a657f8eef4a252e6c4de1a7ccd6447b90f391b3d",
+  "bytes": 17893
+ },
+ "assets/titles/cosmos.png": {
+  "sha256": "59bed33c5d515986f5fc9cbe6ad6e73765dc033fc510ca7ae8ec1085bb8ebc97",
+  "bytes": 10724
+ },
+ "assets/titles/crimson.png": {
+  "sha256": "eac9a7670809ea67af92a390728ed5e787ba7e36f5a04233f92531dee9a77fa7",
+  "bytes": 10972
+ },
+ "assets/titles/cruelty.png": {
+  "sha256": "b246a862f3e6cd4582653590c8d6dc855d479d3123eb1ea5826488168b0b99a7",
+  "bytes": 86064
+ },
+ "assets/titles/cryogenic_surge.png": {
+  "sha256": "68c53dfc9e8d727302df83e27e48baada5444b52b834f859db85c17ffb331c29",
+  "bytes": 13674
+ },
+ "assets/titles/cyber.png": {
+  "sha256": "29b1e0cfc061c6cf58d7e90bccf0e411ad9a2f370ec2cee336f124bd535b2c9d",
+  "bytes": 9481
+ },
+ "assets/titles/cyber_data_core.png": {
+  "sha256": "d75ddd7fe7f3205d99b896e45aebcc4f3b8cfdb2ec1e2f816d10a62157f196a4",
+  "bytes": 42156
+ },
+ "assets/titles/cyber_virtualspace.png": {
+  "sha256": "ce3e1d8d90aa8263b70a2d3e6ac59c9668aad440fe6779b35a3a3170b0ad4d4b",
+  "bytes": 13645
+ },
+ "assets/titles/cybercore.png": {
+  "sha256": "9948bcff751cbf3403e49e15e3cda82d38eb1bd7b218a3a2481c9c5f1f21f046",
+  "bytes": 12211
+ },
+ "assets/titles/cyberspace.png": {
+  "sha256": "cd7be1f66752c786d41b28a79565007941a1ca74ac980191036daa9adcf7aa18",
+  "bytes": 14758
+ },
+ "assets/titles/darkheart_illumina.webp": {
+  "sha256": "b60a9ae57b79d0cf62c63ea607ba05b1737d9cfaf83e76125eea3aa969c0d12c",
+  "bytes": 98758
+ },
+ "assets/titles/daydream.png": {
+  "sha256": "efea603ae5a6d0ec7684ab961582e67e7657eea2ade13d875fe18b761d76ee2b",
+  "bytes": 15439
+ },
+ "assets/titles/delight.png": {
+  "sha256": "acf6cb1a10a031c51e14d82eaac6aabc6b4c57cb64d620c021e3ec9ec3c1663a",
+  "bytes": 7583
+ },
+ "assets/titles/delta.png": {
+  "sha256": "f24f2c374392dacb545b714e2871432464ff694a629c7f45fc0fbe088c04b008",
+  "bytes": 9205
+ },
+ "assets/titles/demon_king.png": {
+  "sha256": "6531230affc33bd017f6bf5d014cdddfd23714884c6d2f6c4c48997df80a1c0f",
+  "bytes": 20504
+ },
+ "assets/titles/depraved.png": {
+  "sha256": "6c2f26f7d2bcccadde02bc389bad4c77df3921e95d55872725b81809f2f8bda8",
+  "bytes": 10854
+ },
+ "assets/titles/despair.png": {
+  "sha256": "539a9cece112adb1d1d6c7f2a59ee0da4dd11039ecb1ae5efd67d0bf14a409bb",
+  "bytes": 8517
+ },
+ "assets/titles/despair_demon.png": {
+  "sha256": "44aa48ed775e262528f43c9e0eadfe36e9d9c1610868f7fab406cdab3e6d449c",
+  "bytes": 11581
+ },
+ "assets/titles/desync.png": {
+  "sha256": "5e1cc4681a98694aae4d1cbe6a94fd161fe68c4965b51a1f3a2912fed02bdb23",
+  "bytes": 9655
+ },
+ "assets/titles/devastation.png": {
+  "sha256": "c73cb5ab06950b446aa0436c87ea295750092d1d6fbfb22d9e26186790fd7d96",
+  "bytes": 14353
+ },
+ "assets/titles/disruption.png": {
+  "sha256": "af283ad87e07b5cfa8bd202cac69202eb7d23591d02dde6663b1edf7c4960c72",
+  "bytes": 13166
+ },
+ "assets/titles/dolphin.png": {
+  "sha256": "dcf61bd1bae70ae56567263e8e7483cffc7ebcc95089f03ec96e118eaa2ced4f",
+  "bytes": 7412
+ },
+ "assets/titles/doomsday.png": {
+  "sha256": "96c19e138c929ced860b5bfce4e81767442b7e167f7813e74bf2b1c50c0e4e60",
+  "bytes": 22999
+ },
+ "assets/titles/dreamworld.png": {
+  "sha256": "2338b5bfd92f0472c14f60cd7f08b7518d586aa653bf29b7b4cb8d2be0110162",
+  "bytes": 331582
+ },
+ "assets/titles/dreamy.png": {
+  "sha256": "83e7ada7dcb86a86400a1e402300459845654590a2c1112599e3a530170980c3",
+  "bytes": 6564
+ },
+ "assets/titles/dreamy_wonderland.webp": {
+  "sha256": "c10c831cd6267b9118a49a426ad8baecff108ab84ad67e074533a0a452f71954",
+  "bytes": 11256
+ },
+ "assets/titles/duskreaver.png": {
+  "sha256": "a3063e1a21137c76aab410ade12c9cab571a59921a4ea58420833f0e27a02685",
+  "bytes": 20398
+ },
+ "assets/titles/duskryn.png": {
+  "sha256": "3f9f43a52e9df66824646312d36ce94e8048da858f8bd27f69692e55bb5aa9e8",
+  "bytes": 70559
+ },
+ "assets/titles/duskwane.png": {
+  "sha256": "40b2ec89e11146a2d146080135586bb2131c7c91bcd09d707b184caebd3fd35f",
+  "bytes": 13545
+ },
+ "assets/titles/e_blast.png": {
+  "sha256": "acd5ba16098755b4dda50dec729c9150cc04b6ef5cce39b104fcca36633b6cf8",
+  "bytes": 10915
+ },
+ "assets/titles/eclipse_departure.webp": {
+  "sha256": "bbc6d23be2f9fd92daf7486c3ba74b74f99d08cc4c6d498ea31b2f6836c90d8b",
+  "bytes": 128318
+ },
+ "assets/titles/eclipse_yuugata.webp": {
+  "sha256": "dbf03845ed1114c07d9ff7b8d8b1553b86fba877429b04ef61db4b6d66a06832",
+  "bytes": 118916
+ },
+ "assets/titles/eclipsity.png": {
+  "sha256": "4560d79c6b1b4f6e0b9ea42ac5270e0f88148c55eb884842ad5412227da51535",
+  "bytes": 97705
+ },
+ "assets/titles/eldritch.png": {
+  "sha256": "96a04bcd0ea0c067f89bd6398ef0fd9ca377aa6fea7aa2eead7e9edd9e93054d",
+  "bytes": 16528
+ },
+ "assets/titles/energycore.png": {
+  "sha256": "95c5a2b5005ff255b886e5728c2125cc39e182d060f44af9ff70f054600757fb",
+  "bytes": 15069
+ },
+ "assets/titles/energycore_destiny.png": {
+  "sha256": "e907426c95d6c53c7dd15471676a82827d235bfba5db30e924408fe469b1fc1d",
+  "bytes": 12550
+ },
+ "assets/titles/enlightement.png": {
+  "sha256": "2741fefb6eb01efb232c03277719f2b33db955f93266c38137d53492df8355af",
+  "bytes": 12675
+ },
+ "assets/titles/ephemeral.webp": {
+  "sha256": "427f40c9992a739eefab72b8eeb90471bd0a2ff71d81120d759b005528839b48",
+  "bytes": 165850
+ },
+ "assets/titles/epic.png": {
+  "sha256": "4586a904d7bd077224a4c7c4c94504b20f91bd2bd8cebaa59310793113feace9",
+  "bytes": 1892
+ },
+ "assets/titles/epic_cybernetic.png": {
+  "sha256": "e5db897fd5ccbfa52ad1b2e0ad8dc2253a31b4710a1ea66065e94c732a95a466",
+  "bytes": 21822
+ },
+ "assets/titles/escape.png": {
+  "sha256": "f51dafb7b689f6b0aad12c9af5c7bcf2b53310113bf74e9df1bbb8d3fc97bfe6",
+  "bytes": 9216
+ },
+ "assets/titles/exe.png": {
+  "sha256": "7bfef37c80f18f9953f1a8704eba0f681974cd6d38c873d945ebf5e22d13e763",
+  "bytes": 3595
+ },
+ "assets/titles/exist.png": {
+  "sha256": "a0a8376af6a53b531831fbdaa94e0ae9bb162bf5083cfdb755bbcb96ca7b1f47",
+  "bytes": 83967
+ },
+ "assets/titles/fantasia.png": {
+  "sha256": "5bc6b91b3cae7aac4084ac3f92021bb7ed65f3887b0b512cf4370047583c1b4d",
+  "bytes": 12432
+ },
+ "assets/titles/fatal_error.png": {
+  "sha256": "4ef8bbbfb8a16d056cf9df25f3e11383cf92deea33d2a442727ccb8a8cadd6f9",
+  "bytes": 11722
+ },
+ "assets/titles/fatalerror_syndrome.png": {
+  "sha256": "feb6203e1fa6778179793b14c9672699b9f305c6afe533996c1f6dbfec18fa4f",
+  "bytes": 14555
+ },
+ "assets/titles/fire.png": {
+  "sha256": "b1b4b2fe3c9ca839c48c342802ba8289b027cd7884821e0200ed0ad6e58ded52",
+  "bytes": 4583
+ },
+ "assets/titles/firefly.png": {
+  "sha256": "66a3a1cfa6f2ec439c841b81fee9ae375c8564e7f84949953f98479b777b6ce0",
+  "bytes": 56946
+ },
+ "assets/titles/firefly_cosmos.png": {
+  "sha256": "4f78c4000f6d640e124045cadff9a182ef7425871fba349818a7bbea29bcbbf9",
+  "bytes": 90439
+ },
+ "assets/titles/flame.png": {
+  "sha256": "9ad35238c95d22d8fcef6c86baf1e2dcc412b0dcb70186aecb7b35ef6d834f4a",
+  "bytes": 5375
+ },
+ "assets/titles/flame_burning.png": {
+  "sha256": "98aee52e44ec4bcef7b9447fd934be946894a119dc54738f8c3408e5510f02f6",
+  "bytes": 14823
+ },
+ "assets/titles/flamereal.png": {
+  "sha256": "57dadf7a05d9d479e3a4d18b888bae7a0fb8f2570e7a1a9eb72b35cd886c21ae",
+  "bytes": 15900
+ },
+ "assets/titles/flaneur.png": {
+  "sha256": "c74db7e90256f48c6d68047edda71626388aea605d21e59d1f9f83a02b819003",
+  "bytes": 2396
+ },
+ "assets/titles/flaw.webp": {
+  "sha256": "f0a4fb24849a10b365df7fd3e8f606b40dba1fd4ba25488a2cbd6c5f5d202252",
+  "bytes": 77376
+ },
+ "assets/titles/flaw_encrypted.webp": {
+  "sha256": "3579dac9a1cdcdfc3e7c1780d98dd9d6170bde2427139d9870c2a63605debd19",
+  "bytes": 28792
+ },
+ "assets/titles/fleet.png": {
+  "sha256": "e351cba43fa21e2fc9f32e9fd1e6afc58960ec8253d86ed822f9ebfb614fc582",
+  "bytes": 322235
+ },
+ "assets/titles/forces.webp": {
+  "sha256": "de0511501448e2c67982f5a3e38c2c96a125549f5cb65871668f5b994ba91e0a",
+  "bytes": 99370
+ },
+ "assets/titles/forces_fallen.webp": {
+  "sha256": "d5202e65b9df4459bd7d45b05115c15844b0d999b7ff83084fd62bc491004cf1",
+  "bytes": 249056
+ },
+ "assets/titles/forest_road.png": {
+  "sha256": "9b66fefd843ef73d994fd8b264001e21849646dfc070f6ab631b322cd64cc42f",
+  "bytes": 17300
+ },
+ "assets/titles/forgotten.png": {
+  "sha256": "f79d3487fd2f8fd20a4fbef4d68f118c2d44dbb58c42680a9ae424da87aed468",
+  "bytes": 10264
+ },
+ "assets/titles/forgotten_fallen.png": {
+  "sha256": "f73c134b5cf4944574748e02447abb2ff758a3fc3c83122a4b14a5f98555f3c4",
+  "bytes": 135845
+ },
+ "assets/titles/forgotten_paradise.png": {
+  "sha256": "448bc2bce541e73c531548011eee871eff1cc10a91596b707967e1b809d101a5",
+  "bytes": 14389
+ },
+ "assets/titles/forlorn.webp": {
+  "sha256": "14d244eb54bbcefcbe64ad41cbb2106388734c6c2606271edf97c576baaa12b4",
+  "bytes": 4742
+ },
+ "assets/titles/freedom.png": {
+  "sha256": "9576d151444edfb2134c4a36c5ea94b4981ed4b65c9cf7b328bb9859123c6a0c",
+  "bytes": 9467
+ },
+ "assets/titles/freedom_cyberfantasia.png": {
+  "sha256": "76bb4bd32cdbfd5ec28cb829d0aaefa6b16be2c3e016d2d3e781153659c72c3d",
+  "bytes": 16295
+ },
+ "assets/titles/freedom_liberation.png": {
+  "sha256": "d1c093efc32f4f126b3588229274d2cbf02f2f454c25c5e7a6bdb78cd76f4535",
+  "bytes": 18714
+ },
+ "assets/titles/freedom_pixel.png": {
+  "sha256": "0f511c48bc395f8ceaa7000060cc5038702a63f650ef6f51a8ac738dc0231e13",
+  "bytes": 27882
+ },
+ "assets/titles/frenzy.png": {
+  "sha256": "377cf06186bde2dbb941dc58707399f610b72fc39573505aba2186974123ed70",
+  "bytes": 7245
+ },
+ "assets/titles/frenzy_violet.png": {
+  "sha256": "4b0051f4dd496b6cd2bcda88a81e30370f22e623d3b1ed97318614bc2816fee4",
+  "bytes": 15973
+ },
+ "assets/titles/frostbane.png": {
+  "sha256": "d65cfcb4eafaef8ad71134bc23a90d8d80d8ef20226ece07ae1260a5a0e61e52",
+  "bytes": 16079
+ },
+ "assets/titles/frostbane_legacy.png": {
+  "sha256": "3657a135ebb243fca23d4acb1808b32455067d92d8e830a912c6cf806874cd42",
+  "bytes": 14180
+ },
+ "assets/titles/genocide.png": {
+  "sha256": "cfefcbfdffb299d839b97a887a4d0addd7f2994e639e78b3a7bff81bdb0e4b5f",
+  "bytes": 51256
+ },
+ "assets/titles/genocide_overwrite.png": {
+  "sha256": "809c34d8d5edf4f8e81cde58d6d6322b74bcb624a19f437d7bcd7c39329e358a",
+  "bytes": 42603
+ },
+ "assets/titles/glacial_crest.png": {
+  "sha256": "5783e6bcf910fe5ee1c1c259ad77b305a776c52c62c971444b025f019c98c44c",
+  "bytes": 17387
+ },
+ "assets/titles/glacier.png": {
+  "sha256": "893926d3a3b4919c8e7bd8f761aa07ef25f35368f1b16901ba11f46e5b128dab",
+  "bytes": 12758
+ },
+ "assets/titles/glenfall.png": {
+  "sha256": "e3db0e051364a7306f20712a6cd0d1fe68cb6dfcd1656940a6f8781e577046b6",
+  "bytes": 13063
+ },
+ "assets/titles/glenfall_maple.png": {
+  "sha256": "9e9c7a0871f93b0a4e6e89f78ecc1383168810d3bae5dcc97b41fe2d8716c80b",
+  "bytes": 20949
+ },
+ "assets/titles/glimmer.png": {
+  "sha256": "a899483fc84e8ec2f138ae61ceaa5e86180196e2e1e2c84f7e5102bdb3fa3606",
+  "bytes": 11094
+ },
+ "assets/titles/gold_river.webp": {
+  "sha256": "606c73b9a87551b75b0757f454f7d8169389e37f95421eb3fd8ea9e75020042a",
+  "bytes": 109136
+ },
+ "assets/titles/guardian.png": {
+  "sha256": "1a572684359d3f374c948f6cdcaff1ca0dcc8be95345281ddf5865e3f871ac12",
+  "bytes": 15787
+ },
+ "assets/titles/halo.png": {
+  "sha256": "3a29adbf7a7531675afa057b14253facaee2046a03a68d7aa15a029acf1bf4ff",
+  "bytes": 7347
+ },
+ "assets/titles/hanami.png": {
+  "sha256": "f42a487dc25ed895ab4136af09c80a5e6666bed69f2f7cbbab86a8a1aebcc8b1",
+  "bytes": 13929
+ },
+ "assets/titles/happppy.png": {
+  "sha256": "7241e4c7c34bf1a3c6e810292bde9abcdf1788c848c48356e53af64ca378398a",
+  "bytes": 5866
+ },
+ "assets/titles/heart.png": {
+  "sha256": "7f3072f8edf09a8f274b319123a675a6f1b614674851cbc7d5c316e075a2cfc6",
+  "bytes": 4915
+ },
+ "assets/titles/heart_cybernetic.png": {
+  "sha256": "eab5a0f1aa64bfa542eb3c9400c54c761693168b3e6e0c10cff18298ef2d2ffb",
+  "bytes": 13823
+ },
+ "assets/titles/heart_hate.png": {
+  "sha256": "551a06e6fb8bbb055c83a7205af342e53dd8950f800808dfb7fe9aec7ee7af97",
+  "bytes": 12619
+ },
+ "assets/titles/heart_promise.png": {
+  "sha256": "dc516af80bf091e27e19890fdfd5da48aa32a62ba477f949f744324891e63ddb",
+  "bytes": 17285
+ },
+ "assets/titles/hollow.png": {
+  "sha256": "c341a1cc604e65316b982c40c31709df25c7d749431c0c96f72399748c26916e",
+  "bytes": 8810
+ },
+ "assets/titles/hologram.png": {
+  "sha256": "33bc3cd97609fd029b9287a9660d4c6df1a951ae222860df49d711ffbea96517",
+  "bytes": 4530
+ },
+ "assets/titles/hologram_projection.png": {
+  "sha256": "aeb866ba8fa3f148db3b46b59c2ebe10c4fcd53e64907e079d7444312f5562d5",
+  "bytes": 10063
+ },
+ "assets/titles/horizon.png": {
+  "sha256": "32998027f39b34d1ecf5edf950b535c9bc36971c2b21fb4cefa9cc978f075500",
+  "bytes": 13618
+ },
+ "assets/titles/identity.png": {
+  "sha256": "dafa01e52f6702fa881bdd97b56a6a6ca5c2b8dffe630d484034962f53d80608",
+  "bytes": 3874
+ },
+ "assets/titles/identity_memories.png": {
+  "sha256": "77a369d339d3e6aebc27e3e15403a1c4db2c44fcdf271c4eaf62c48b44970c6e",
+  "bytes": 9490
+ },
+ "assets/titles/illusion.png": {
+  "sha256": "d49d18134f749830ca4a4d575d76085b2ab0ad82e2bcaa134a73de9e3a36a892",
+  "bytes": 4885
+ },
+ "assets/titles/infernal.png": {
+  "sha256": "b81fd305e5da497c894670dc1ed105bfeff98199834655d227fb9c99ee77ed3d",
+  "bytes": 13427
+ },
+ "assets/titles/intersteller.png": {
+  "sha256": "8b85a82c479a90d92eb3fd261821f9eddac63d3d73eb97a169863e3b247111cb",
+  "bytes": 15142
+ },
+ "assets/titles/invisible_battleship.png": {
+  "sha256": "b3d2a37407994ff9404a2d4a645fc02a1771dd6d900e282cc7aba0c29b62edb5",
+  "bytes": 22789
+ },
+ "assets/titles/isolated.png": {
+  "sha256": "6c2410ce7e22c0cb1a55d362c4f69b96debdd1d4303eb786124a87d7b8e3c188",
+  "bytes": 6380
+ },
+ "assets/titles/kaleidoscope.png": {
+  "sha256": "da43ae4a2550202f08a183d066a435c3f66e93cd4a4e7e3457290bdc03d71ab5",
+  "bytes": 15774
+ },
+ "assets/titles/light.png": {
+  "sha256": "6bc9aad989a2ce3a0a6fff27c15c564fbb8306db5518d870ba0efcc94215e858",
+  "bytes": 2065
+ },
+ "assets/titles/lightning.png": {
+  "sha256": "de9fa74950e0df89fb1a42fe22a275f9e93ff80bfbaccd5129f8f24fca46b537",
+  "bytes": 2116
+ },
+ "assets/titles/lightning_maximum.png": {
+  "sha256": "8a04d1ed5f8dd209e840b755beb62c28ea3a278f7c1607f3ec164a1fc3cf3527",
+  "bytes": 24368
+ },
+ "assets/titles/limited_moesode.png": {
+  "sha256": "599c2040368ffebc1f7d1e1b751203ab1efcc376f9d0bbe04740dc5a05667ce1",
+  "bytes": 92614
+ },
+ "assets/titles/lofi.png": {
+  "sha256": "4693a327de5bd1b683ef54ef39154aa5fc4ec7fc4898bf42337e9d00b9278b18",
+  "bytes": 3645
+ },
+ "assets/titles/lucky.png": {
+  "sha256": "4cc8538ebe7d6bf7a533ac2363aa51a04ea30ab4eb03d9781aadc0ebb95cf01a",
+  "bytes": 4333
+ },
+ "assets/titles/lumina.png": {
+  "sha256": "788f89c9c9ea3173d440029e7242d32b7c98dfd528bdd349f4a8e9e09daf9fc6",
+  "bytes": 7594
+ },
+ "assets/titles/luxuriant.png": {
+  "sha256": "71b044e0dfa860a68f2ee02c2585df8d2f4a204613db340ff2d73a9271efe6fd",
+  "bytes": 12386
+ },
+ "assets/titles/lycoris.png": {
+  "sha256": "a5871e9a598e543ff6bd2de2ae2574aa3cb51e2154792129a2d6513e56ced726",
+  "bytes": 8986
+ },
+ "assets/titles/macaron.png": {
+  "sha256": "c08ffa014e4cc53b0d6f65d2cda5ad489ad53a67ff13877f27c939f2be01b8cd",
+  "bytes": 7066
+ },
+ "assets/titles/magic.png": {
+  "sha256": "33f851e5e4bcbb11bb9de8183ee7a484eab9e8897e899c4dec0606ccd837f845",
+  "bytes": 10593
+ },
+ "assets/titles/magical_doctor.png": {
+  "sha256": "578674b3c3c324fd12844d74c0031bc19b3eb060d3c8ece15cc2644836e830d7",
+  "bytes": 18272
+ },
+ "assets/titles/magical_doctor_delirium.png": {
+  "sha256": "5a3a635790605b85584f8031af66e3177cfa5d3e5da50d7f25de4b6bccc8d04a",
+  "bytes": 9262
+ },
+ "assets/titles/magical_doctor_melancholy.png": {
+  "sha256": "511135f38d613b3be9ad85740bc6a3ec5823383d20a4187cf22f3f0e54fb98f4",
+  "bytes": 14992
+ },
+ "assets/titles/magnetronix.png": {
+  "sha256": "fdff0a1d256cfbbe5bc86ebe299888513e629f01994cd10895b928b506bcc279",
+  "bytes": 10290
+ },
+ "assets/titles/manipulity.png": {
+  "sha256": "508d1ee5df60e499e59ad66e084f76b23d13f96f41da962e4186752dee481462",
+  "bytes": 110632
+ },
+ "assets/titles/marenol.webp": {
+  "sha256": "710078bc8092176b24bee26bee5b8ff8015bc4de5b87fce5206d9137bbb9d80c",
+  "bytes": 5268
+ },
+ "assets/titles/massacre.png": {
+  "sha256": "597a2df1279ae98ae537c08062c0e4e52837a589a0da3fb085ea384bcfb11191",
+  "bytes": 17162
+ },
+ "assets/titles/math.png": {
+  "sha256": "117b6aaf1da4b59bb8814aec3637aa658332ae7c84e0fc23cf00d9ff4725eef7",
+  "bytes": 5712
+ },
+ "assets/titles/mechhanism.png": {
+  "sha256": "6dd8a7fb3bdae6a20971a338d9c0f19095298f2283a1e03e8fb7561322024c67",
+  "bytes": 73134
+ },
+ "assets/titles/metropolis.png": {
+  "sha256": "5be82d8c68c9a25561e1569ca15e0bb025ceac4b066649c1a7ab2ffd4fb9e824",
+  "bytes": 13633
+ },
+ "assets/titles/misconception.png": {
+  "sha256": "e9c8794c84aa7ff866975d3fac86eacac97526c4bed07f6537b7492d9620500d",
+  "bytes": 5870
+ },
+ "assets/titles/molten.png": {
+  "sha256": "ed418ffa534a2b295d1d1124a39f56bd72fdd4915f1ec475453e3f1649220feb",
+  "bytes": 14078
+ },
+ "assets/titles/moonlight.png": {
+  "sha256": "70bb18d9bcc7a2b8fe2478348db5527c1e5d6f55edeebf97d5407954ea4779ba",
+  "bytes": 294585
+ },
+ "assets/titles/multitude_of_empyrean.png": {
+  "sha256": "13bb283434efad5b7677a49c4099ebf333d5b61c5cddea7789a35fbdae51a1da",
+  "bytes": 232923
+ },
+ "assets/titles/mycelial.png": {
+  "sha256": "c65b4a5a373117661c84bd312f53343a6e8cfcf1f095964aa4f262c0ffae1cfb",
+  "bytes": 10822
+ },
+ "assets/titles/mystbloom.png": {
+  "sha256": "0c464b3ce412dbcda2d8658f6872875aafa3a2d3c16180dc386d1d9472501f78",
+  "bytes": 17864
+ },
+ "assets/titles/mysterious.png": {
+  "sha256": "0427730ece249fd6ff6d67f82956a4967def7f39977d38f07728b4ec14d14331",
+  "bytes": 9647
+ },
+ "assets/titles/mythicstar.png": {
+  "sha256": "569cff9351663d1368839afa577f8988cb368c4f6188088c81384de87426b5a0",
+  "bytes": 15859
+ },
+ "assets/titles/nah.png": {
+  "sha256": "20dfe661d67e15d539e5408cb1f929326928b8856d281ccc3e7defb19a10f7e5",
+  "bytes": 900
+ },
+ "assets/titles/natura.png": {
+  "sha256": "29075d28fc7b54dfdf50bda2c2f7a7e26611dc5a711ba7c30f94fc6003e4f9ad",
+  "bytes": 9480
+ },
+ "assets/titles/nebulosity.png": {
+  "sha256": "3d7f193df3339403f28c0e08fae60fa7883e0e340db5c92cfb7e0ee47559cfbf",
+  "bytes": 456038
+ },
+ "assets/titles/nemesis.webp": {
+  "sha256": "ff97ff0c51b54b70117267a3a265b731df982d30faeef05a230de25621c20f63",
+  "bytes": 12022
+ },
+ "assets/titles/neonbit.png": {
+  "sha256": "eb6d3bd80404c3b8b8e241de963e2c418655736d9e3b9864b728fb1fe4707086",
+  "bytes": 10122
+ },
+ "assets/titles/neonfantasy.png": {
+  "sha256": "cf343536667e358a36a2dc393aaf13e7d3093f195d8f7e38c16c48c85a5c4dde",
+  "bytes": 8502
+ },
+ "assets/titles/neptune.png": {
+  "sha256": "7fa615faca4ae1bec5470dbd87c7ed21dcddc2cdd846cfdc3e3a03fa8ca9ba99",
+  "bytes": 9374
+ },
+ "assets/titles/neuromecha.png": {
+  "sha256": "010ba6e0bd0f166e2584c59fdfffecf3e66d50a813b0517c0084283c90099930",
+  "bytes": 12630
+ },
+ "assets/titles/nice.png": {
+  "sha256": "634d2e46d9501274084ab328295bc47a4208f71000367d4eaab1417dca83a934",
+  "bytes": 4457
+ },
+ "assets/titles/nightbringer.png": {
+  "sha256": "35a59dfb5d7afe51c6cd796658af1c907574b1e20d75fb30cc40e3c5ca98a8e6",
+  "bytes": 82964
+ },
+ "assets/titles/nocturne.png": {
+  "sha256": "c25a6356ef45fa17e5fd889d0dfbea52e7bd27df2b4aa49433cdc61c5eb84b5e",
+  "bytes": 10455
+ },
+ "assets/titles/nocturne_solaris.png": {
+  "sha256": "ae3d949e82c095dbe54f37f275565b5570d335233b1968ced7d8ea158fa9d461",
+  "bytes": 19563
+ },
+ "assets/titles/non_existence.png": {
+  "sha256": "eba9b593e8128a74e15febc2f9771e4df82c193d25f12467bcabeccbc9a4db32",
+  "bytes": 14681
+ },
+ "assets/titles/nova_genesis.png": {
+  "sha256": "1366110b62329318ddca798f2242c008b615f61cbf8c3b1528b5c69995e77ef1",
+  "bytes": 9280
+ },
+ "assets/titles/nullified.png": {
+  "sha256": "f33b13ae5ecf524842c1ad0e747da4d1f2f9db4d98cdacf0c429ab871a229353",
+  "bytes": 15065
+ },
+ "assets/titles/oblivion.webp": {
+  "sha256": "9fe334a3eba6183f7c6546a679c754da9a66794e580c45b4aa3a8468ab4e8d5c",
+  "bytes": 103066
+ },
+ "assets/titles/observer.png": {
+  "sha256": "31b195f913d9aa414cb46fc21c82aa50a0937cb28371e2a6f87d2fc15c0de238",
+  "bytes": 11442
+ },
+ "assets/titles/oceanic.png": {
+  "sha256": "4d82de78d121ccbd5cbf2ecd140a753254329775fd96e82e7d0c47d8c95264ca",
+  "bytes": 9127
+ },
+ "assets/titles/omega.png": {
+  "sha256": "16754bfb200e972185ef34edd3651d9269b884f5057ab91b0471c02b53df3c6e",
+  "bytes": 11083
+ },
+ "assets/titles/oracle.png": {
+  "sha256": "1b4c834d3b7838df38e7461039e40ed248608cd34d0400fbc2e67977a2e5bd16",
+  "bytes": 14481
+ },
+ "assets/titles/overclocked.png": {
+  "sha256": "8569b6212a116078394470445f67723b0293daa529082605bf9307685112cc27",
+  "bytes": 11546
+ },
+ "assets/titles/overload.png": {
+  "sha256": "ac030535594433356ab13851cd1e0bcb834e813d09b4e6683cef2e023557d604",
+  "bytes": 19793
+ },
+ "assets/titles/pandora.png": {
+  "sha256": "da7809d75b6b230e371e431cf73e7857af947af6b7cd93a62736ce397e335b43",
+  "bytes": 19040
+ },
+ "assets/titles/paradise.png": {
+  "sha256": "7e6f23e13ab4888bb3c188658d377d796e1e56a4edc92d1186ee6def8348ca57",
+  "bytes": 9368
+ },
+ "assets/titles/paradox.png": {
+  "sha256": "3937639392653e24e83f6a362532be929a4b1cb708107058e833a870b711ee8d",
+  "bytes": 8603
+ },
+ "assets/titles/paradox_collapse.webp": {
+  "sha256": "4b1ea886467604a0779ce6be16c58e5d84fa5787213d911214b07647547678aa",
+  "bytes": 21566
+ },
+ "assets/titles/paradox_steampunk.png": {
+  "sha256": "6ffacb880300ef9f4cf0c9f46da8ea4c9097cd650b0b388428dfb1eacf475e7a",
+  "bytes": 14560
+ },
+ "assets/titles/paradox_structure.png": {
+  "sha256": "f0f89ed420a35f8f4b01918c620b656c6c1038a00f58ec8a67d1313cc7371631",
+  "bytes": 9407
+ },
+ "assets/titles/parallax.png": {
+  "sha256": "68b61b1b741f0ee250dd2e92daed4a46154ea1e078815efc0286d8f8d7f56ad2",
+  "bytes": 13422
+ },
+ "assets/titles/pixel.png": {
+  "sha256": "1f05afd1c9059fa0fedaa1a37944fe58a599907b666a4552a63e3a9a14bf8cec",
+  "bytes": 2596
+ },
+ "assets/titles/pixel_hero.png": {
+  "sha256": "990a054c560710c2bd2d6ac0ac947839dbdbaac54a0af149075a2bb65ac975e3",
+  "bytes": 8325
+ },
+ "assets/titles/pixel_synthesized.png": {
+  "sha256": "40d80b47a647501ee26972a26bef7dd4f2391288c30229b0576c1069ae1481dd",
+  "bytes": 14049
+ },
+ "assets/titles/pixelated.png": {
+  "sha256": "6a4240735ff05a378eb1fc45e491b52809595a737ddb958f01e8b101fbe9e5e5",
+  "bytes": 6858
+ },
+ "assets/titles/pixelhero_decayed.png": {
+  "sha256": "3fee923216e74ed7e91a3bca077525cd8592cee38c74e77b1b9ad489552d769f",
+  "bytes": 36664
+ },
+ "assets/titles/pixelhero_sky_world.png": {
+  "sha256": "967c92e9cae4c2121397533a814a66396f413262f131ffdc479ce33f3704024b",
+  "bytes": 26613
+ },
+ "assets/titles/planetarium.png": {
+  "sha256": "2e0503a2151f0b95ba54f148abd3f0eda84cdd0aa9c798020a675625f9751720",
+  "bytes": 9108
+ },
+ "assets/titles/poison.png": {
+  "sha256": "3c1f375a30f1f6c571781d7448b0134b4b5d596dd84f1155c31a2b9fec16ae36",
+  "bytes": 7583
+ },
+ "assets/titles/poison_crab.png": {
+  "sha256": "2a2d02c0e9dadd62bcac05241eea837fa86f0ed4ed4f8ac09820ebc223e4ab54",
+  "bytes": 18809
+ },
+ "assets/titles/polaris.png": {
+  "sha256": "d335dac5f89831db06bd0ecd9ccecaf46ddbee94c68637106521f9fa18dbeffc",
+  "bytes": 9177
+ },
+ "assets/titles/prism.png": {
+  "sha256": "c46788081a849eaeebaa63f3c4424a003cb55da90c0bb7e0da7b7eaae66f233f",
+  "bytes": 15307
+ },
+ "assets/titles/prisma.png": {
+  "sha256": "c2b7faad5002d92a8f74468084b35017f3ef71adf45fb498fc94abe9d030d7d2",
+  "bytes": 6416
+ },
+ "assets/titles/rage.png": {
+  "sha256": "3adceb473aba371e5b402f624c6797353c79973336bb28ed46fc940729a563fb",
+  "bytes": 5974
+ },
+ "assets/titles/ravage.png": {
+  "sha256": "bb0c03c4ab52724157540dbb07de756637a84effcee6c225a520f92c7be67cbc",
+  "bytes": 18472
+ },
+ "assets/titles/reaper.png": {
+  "sha256": "2661496e0140fe1a9dc8c68fe0fc08a824de34cabbb206de712487c746f11ff6",
+  "bytes": 10445
+ },
+ "assets/titles/reboot.png": {
+  "sha256": "8e83b4eab3635f361cf94619a8333f87ec432d4756b3ef2ac1580257f3813e79",
+  "bytes": 12389
+ },
+ "assets/titles/relicta_templum.png": {
+  "sha256": "16f1258206e9839d3a766140af57c227d8afba1e48bfe14ed6f8db106b743fd4",
+  "bytes": 106890
+ },
+ "assets/titles/relief.png": {
+  "sha256": "a4084d7f0f2617c9b65f0fea794c2d52f13b1e950246fbba76c578142abe6881",
+  "bytes": 7608
+ },
+ "assets/titles/reminiscence.png": {
+  "sha256": "b6fc27ce98fd5790515ef962f11201d072c0ee2de85049f26dcdacd07f24e64d",
+  "bytes": 12575
+ },
+ "assets/titles/resonance.png": {
+  "sha256": "9e74973d780c7212c19b3be87d333e4af62828ce9ed36c740c395b969ba7b42e",
+  "bytes": 20705
+ },
+ "assets/titles/retribution.png": {
+  "sha256": "e302b8f129d0194d0a481b01c3f3a91773c5d5306d1e5a48831f91e5385370a1",
+  "bytes": 16442
+ },
+ "assets/titles/rhythm.png": {
+  "sha256": "c7f6cc3c02d32060837557a3ec1154b4b62e3d70ac651b9d052a7dc824956863",
+  "bytes": 10981
+ },
+ "assets/titles/rhythm_lastbeat.png": {
+  "sha256": "88f3e58755eebc515e158653e410e2e7a48193f41233e819d4e3ae2be91fc0e7",
+  "bytes": 9698
+ },
+ "assets/titles/rhythm_pixel.png": {
+  "sha256": "71cb3bda7da0ab7a30df836cd191df01908d00f7686c31f0eec899dc0c01e020",
+  "bytes": 33495
+ },
+ "assets/titles/rosemoon.png": {
+  "sha256": "eb2e930450b5d8761492fb1cfab5caa5e411510a277553130821e17eb054a0e8",
+  "bytes": 18508
+ },
+ "assets/titles/sakura.png": {
+  "sha256": "46d78015b5d83b79e4491bd6397be97d74edd1f05e3ee33b77153170f17c39c8",
+  "bytes": 7978
+ },
+ "assets/titles/sakura_samurai.png": {
+  "sha256": "90fd5b30001f277d7bce17a6f88743fe3e997f7e21cee8b96b06670499da9b39",
+  "bytes": 16184
+ },
+ "assets/titles/samurai.png": {
+  "sha256": "2e620b2938439530a208add67e5d15a08bbfd75c6f3372da355eb8d43ec63755",
+  "bytes": 7498
+ },
+ "assets/titles/samurai_avenir.png": {
+  "sha256": "cda0372943d829f72bdb61548c64c6e3174ff69fa59e352c91db8828bda0975d",
+  "bytes": 15445
+ },
+ "assets/titles/samurai_wisteria.png": {
+  "sha256": "cc664bafb979f59740eca8697382c15ac606ed3ad4e10f3312367dab2a6178bf",
+  "bytes": 22605
+ },
+ "assets/titles/sastrugi.png": {
+  "sha256": "809d0edbe382c5ea363e84bb7f22d89ab3be1fb03000543e7c590a6f9d823d6b",
+  "bytes": 14287
+ },
+ "assets/titles/saturn.png": {
+  "sha256": "199e3f6438b872859a3cd598ee8008bf4d9a87fe96945832b38794072f3450d6",
+  "bytes": 9420
+ },
+ "assets/titles/scarlet.png": {
+  "sha256": "89d119b5f8e7e5916319595f773f49ed91e48c55ff040a6c50c6b9e3e4efb449",
+  "bytes": 13774
+ },
+ "assets/titles/scarlet_emperor.png": {
+  "sha256": "5f71c3b874a81f4639453c20fa43bdd48181822ec5508c616cac75bd2e74fb27",
+  "bytes": 18174
+ },
+ "assets/titles/scopophobia.webp": {
+  "sha256": "50408e66ccc4966f6d36f5618ca914aa6817633a93ddd15256fb8085e7bd8e23",
+  "bytes": 18596
+ },
+ "assets/titles/scorch.png": {
+  "sha256": "5fa411236c4b865b37670773ee529972dc5d76ae55a6eda5b0481609e75a1564",
+  "bytes": 8426
+ },
+ "assets/titles/selenelion.png": {
+  "sha256": "0a80a5f26e02e3622cdf87ed78a1d86bf8b50f78208eaaa10518d050b19597e4",
+  "bytes": 4160
+ },
+ "assets/titles/separate.png": {
+  "sha256": "24da8bc40ab71fa4bb9bab2d323fad58e1d4234b72932c0eaf3977140a683cf0",
+  "bytes": 16218
+ },
+ "assets/titles/shadowflare.png": {
+  "sha256": "932dc93bafe2da4b1450dcdfe9f7e3ba2d7bf490328d64b7569b570fa7ae7340",
+  "bytes": 3668
+ },
+ "assets/titles/shooting_stars.png": {
+  "sha256": "ef393050eb9409c080ab2730b0793634d32db2cd09d9fb61efb84cdd6cbbeff2",
+  "bytes": 12954
+ },
+ "assets/titles/shucks.png": {
+  "sha256": "70ade3b0f95635ce36e4c7152876378a3d4e41f827b8539d789eaccca50ba421",
+  "bytes": 2862
+ },
+ "assets/titles/skeletal.png": {
+  "sha256": "94285fff4f57f00bf0e71325832a298a82fc64c600d32cf0c6e328b0dd82a07e",
+  "bytes": 10077
+ },
+ "assets/titles/skyline.png": {
+  "sha256": "e7b54f8eee82f86d6868089ef9655b7d041481f2604d9a00f973f00c7faa8a84",
+  "bytes": 8661
+ },
+ "assets/titles/sortilege.png": {
+  "sha256": "1eeeca087340a76a5a0e47e11061802b53cb430231a715ced914ee496036338c",
+  "bytes": 16188
+ },
+ "assets/titles/space.png": {
+  "sha256": "c90156ebf53e9ea705a5cb4e926253a33d07dd5b3034e2f948569dfc2b43a015",
+  "bytes": 9078
+ },
+ "assets/titles/spawn.png": {
+  "sha256": "0015e614c7ffbb560f89b70f224caf2204d2c6c3b67dcc35581d3f442177a88a",
+  "bytes": 8403
+ },
+ "assets/titles/spectrum.png": {
+  "sha256": "84197aee87ee2b662821490551746b9bda758475c45f19aa77b1cde0369239d5",
+  "bytes": 18051
+ },
+ "assets/titles/spectrum_particle.png": {
+  "sha256": "edbf527ce7f7f12c0bc9e895e54e4c8a1f77503917721dd54364cbab68f113ed",
+  "bytes": 74768
+ },
+ "assets/titles/spica.png": {
+  "sha256": "52ae4ee3f490257749e10fa646a3c88ea9ac32f1211e372e5348c572177719cc",
+  "bytes": 7078
+ },
+ "assets/titles/spica_final_brilliance.webp": {
+  "sha256": "44ac95473c68d6ef57988f7a4788bd284ddd6fc39fb593dca81fb2db9af80baa",
+  "bytes": 149786
+ },
+ "assets/titles/star_pressure.png": {
+  "sha256": "334dae231b40dffdc366b5ec9bedeee8c99f52c7ce857cee0d96660ae6ca20aa",
+  "bytes": 14115
+ },
+ "assets/titles/star_pressure_quantum.png": {
+  "sha256": "241162b44ea8ee0ea67ecb17700babd260923e0c9fa91041cc6dc8945ac8d4ca",
+  "bytes": 14215
+ },
+ "assets/titles/starburst.png": {
+  "sha256": "422573d1d5df4156d898e235b0cd6b7437191d31f2103ec6588a55249b9ac12c",
+  "bytes": 12756
+ },
+ "assets/titles/starkeeper.png": {
+  "sha256": "4457e881dec6b73f0aaa0915c1b84c176415c37bd28b31862cf699976911301d",
+  "bytes": 16815
+ },
+ "assets/titles/startorn.png": {
+  "sha256": "47f5660f2f46d304043705721dc94dfea7364762c4a491f700ffdcafd68b4ae1",
+  "bytes": 8025
+ },
+ "assets/titles/stellar.png": {
+  "sha256": "2ad690d41d7891e912ff259dea0447d90f04b8b36f2459c767754ff6aeff8de9",
+  "bytes": 6207
+ },
+ "assets/titles/stranglad.png": {
+  "sha256": "546868d777fd65dceb71b0be3916d5fad10e40618f7440915b031cfac52fe590",
+  "bytes": 9347
+ },
+ "assets/titles/subspace.png": {
+  "sha256": "e5f80be3021a8054d83b3d0c619ce199f5fb07ad10d77c26e5b4ffa36922a574",
+  "bytes": 16109
+ },
+ "assets/titles/subspace_enhanced.png": {
+  "sha256": "dcb824544bf7fbc2ad05e62281b2d6c6101fa3ac5146746c0c1a96eb7e0a170e",
+  "bytes": 9767
+ },
+ "assets/titles/suction.png": {
+  "sha256": "45ba290a8974d43917df64975b93de294bdf217759b02e680bb164a75de033ab",
+  "bytes": 7371
+ },
+ "assets/titles/summon.png": {
+  "sha256": "21a55c504df67dbcc08be653f5fe34b987f754c8cc5bf9e2539c6ec29eb0523f",
+  "bytes": 7146
+ },
+ "assets/titles/sunlight.png": {
+  "sha256": "d48946d948143f36ab93d00afb92f794995378fa632205b300a03d4698d3f300",
+  "bytes": 13708
+ },
+ "assets/titles/sunset.png": {
+  "sha256": "d069d0a01488dbf35326a6184719a897a802209c7400f093d9c5cb8c7935d62c",
+  "bytes": 4258
+ },
+ "assets/titles/surreal.png": {
+  "sha256": "64401bcfe5658352cb7b15da1449826993586ac48175d8a49b2f17d6526deaa4",
+  "bytes": 5545
+ },
+ "assets/titles/sylphora.png": {
+  "sha256": "6bc723519e3953bd1705cfd5125e99d419f3bcb204e02c3f70d383b9e4fd980b",
+  "bytes": 24959
+ },
+ "assets/titles/sylvaran.png": {
+  "sha256": "00ed573a9890e7bc6d5d3942b76411537b8bbe6496966f42fb90d49ef1113d25",
+  "bytes": 7665
+ },
+ "assets/titles/synth.png": {
+  "sha256": "bcd1ad48f7d17d445c888a5ecfc8a18e17714fcaac9158c68e18492a69678175",
+  "bytes": 8582
+ },
+ "assets/titles/technotune.png": {
+  "sha256": "ca8be4703fa4ffeb0bf7f464225ea22d3c6dac46f028dd312a1458ccf71f1cf0",
+  "bytes": 21808
+ },
+ "assets/titles/the_hot_s_eden.webp": {
+  "sha256": "ead8ea3814e4c8cd58a50c7b4383018ce6517a8c9fc04f635e01d61901f84f9a",
+  "bytes": 42574
+ },
+ "assets/titles/the_hot_s_eden_equilibrium.webp": {
+  "sha256": "9c52f131c6094233426515f40df3a9c460473808e287c4cd7bfea28573b228db",
+  "bytes": 32184
+ },
+ "assets/titles/the_last_dance.png": {
+  "sha256": "2efac9c221e31fbc5d4d0a372891840d3bdfa680a4f172300894f2fd4cc3dfc9",
+  "bytes": 19031
+ },
+ "assets/titles/the_promised_skies.png": {
+  "sha256": "fe2011e15793b3a98f3fefd96db766ff22136f80ce55bd663cb38953f302b7da",
+  "bytes": 59172
+ },
+ "assets/titles/the_promised_skies_v2.png": {
+  "sha256": "902927a5ee8e60e2e67df436888727c7c846e6dafdcfd678935ccb991db764be",
+  "bytes": 304603
+ },
+ "assets/titles/the_vast_universe.png": {
+  "sha256": "598b19ff0ee3d89385c5c24d247c55f4fc5f851185a113321c4fdf968cd6e4ca",
+  "bytes": 332067
+ },
+ "assets/titles/thegrandfinale.png": {
+  "sha256": "2fce355254b83899dfd2865e2162fffc184df3190d88ecf0d182efb6a967c41e",
+  "bytes": 46618
+ },
+ "assets/titles/through_patches_of_violet.png": {
+  "sha256": "d40aece40d8c374b11f71d75e4485f12b8c3c256a2a6e42294627a26678ee7a6",
+  "bytes": 15022
+ },
+ "assets/titles/triple_star.webp": {
+  "sha256": "cfb22c15f690413d9658aa638a1dfa2f6ec4b972698ff2ab252680e87ec00873",
+  "bytes": 7674
+ },
+ "assets/titles/twilight.png": {
+  "sha256": "322c55baf30a56e2f51ecff870e26bc5304a3e55b39592d5f9384f622460d302",
+  "bytes": 9811
+ },
+ "assets/titles/ufo.png": {
+  "sha256": "402dd6160d667a1f0ebfbdf8437e3ee98bd005fd75802aa247301f780ecf9470",
+  "bytes": 36741
+ },
+ "assets/titles/umbrazre.png": {
+  "sha256": "964a983b22de04f61496161ac451db283e45cdb43c52f001677a51edbf413439",
+  "bytes": 16181
+ },
+ "assets/titles/unhappy.png": {
+  "sha256": "ef314787080cf55d8a6ca51a816dde82f49478741a0a603e97fd197aefbc8435",
+  "bytes": 4665
+ },
+ "assets/titles/unknown.png": {
+  "sha256": "64be18bdfdb8ee736f985c6d31aa03667f51ad514d674c4e64aecb963ca21e12",
+  "bytes": 7971
+ },
+ "assets/titles/unknown_nullified.webp": {
+  "sha256": "e1edb0a8e99b61d6360397f36a34a560cf09aa955272e35f653a84c33c63551f",
+  "bytes": 26474
+ },
+ "assets/titles/vanish.webp": {
+  "sha256": "e9dbe9afbe3ccd0074a83c3ff6ce3d173bfbef7fdbbd36031692d10c9efe7b8a",
+  "bytes": 35460
+ },
+ "assets/titles/vanquished.png": {
+  "sha256": "1df828514f582bc798e1189af5bd0be99648889ab9eba5fdbfae350c7a5ef694",
+  "bytes": 64503
+ },
+ "assets/titles/vanquished_singularity.png": {
+  "sha256": "c6b6875543492bebeb3dc0f06e38d39a03c26bc4d47afd2ed269b11266dd1bae",
+  "bytes": 55987
+ },
+ "assets/titles/vatcinium.png": {
+  "sha256": "af9782808e9b19fcf4c606b83aa3ee6cd6fff63fef17f9eacd1c2519cb6d7081",
+  "bytes": 23060
+ },
+ "assets/titles/vaticinium.png": {
+  "sha256": "af9782808e9b19fcf4c606b83aa3ee6cd6fff63fef17f9eacd1c2519cb6d7081",
+  "bytes": 23060
+ },
+ "assets/titles/velvetbloom.png": {
+  "sha256": "4eaf1560e2c739e18891e6e69ac868b02b2740c9107681ef8eec9781e1fd7afb",
+  "bytes": 9056
+ },
+ "assets/titles/victim.png": {
+  "sha256": "4f35b0e0359a1237a6c7bf52f1b5d4faaf86c688be3179ad7293d07593362496",
+  "bytes": 3275
+ },
+ "assets/titles/vincion.png": {
+  "sha256": "ffac2b83ffb30017f00df5d612c443b3ddd825f6c2d21bb7543f5a0d9b7f9d14",
+  "bytes": 33510
+ },
+ "assets/titles/violaceus.png": {
+  "sha256": "6a63134e95f1b01af9b311288bfcf90f29271efecac365572a3e29a0a5d76246",
+  "bytes": 9675
+ },
+ "assets/titles/violet.png": {
+  "sha256": "b1a18d2a9743c39c6f87b70624d114f9d215af15272a8b2ad5d1b0f04f4f0379",
+  "bytes": 9237
+ },
+ "assets/titles/vitality.png": {
+  "sha256": "574d4abd9864852b637420de7fd2bc68b41123fed62179680c6d7c5e641e19e3",
+  "bytes": 11611
+ },
+ "assets/titles/void.png": {
+  "sha256": "ecfd43d0b20319f911ee47a74439b695ae647828d9e84e44174040527f29ce1f",
+  "bytes": 1204
+ },
+ "assets/titles/void_darkness.png": {
+  "sha256": "06053cb46b8e75aa4931805915730371c50a2c6e962e619275dab6d9b485d234",
+  "bytes": 23816
+ },
+ "assets/titles/voidheart.png": {
+  "sha256": "e43657b6b48fa4d5860f5635a82a76f830b2c9c5899565037e626007c4f3dc14",
+  "bytes": 9535
+ },
+ "assets/titles/voidspace.webp": {
+  "sha256": "5dc34bedbaa29724dcd8767cf4459de88b8466985e4a54b91cd8d5ae44402809",
+  "bytes": 53374
+ },
+ "assets/titles/voidwalker.png": {
+  "sha256": "5a4cd14f36c4c8979052c03656a6971f80f1af0b793cd97fedf422694bbe03db",
+  "bytes": 14254
+ },
+ "assets/titles/voyager.png": {
+  "sha256": "53b87b6f7b23d0ad0535ff1aff9dd73ee1b71f5be9bfb6295776e666d5adb97e",
+  "bytes": 10712
+ },
+ "assets/titles/werifesteria.png": {
+  "sha256": "3c425f93eead5e15d3818a395d58399ebacf842f07247fccf77808e8b3158aa2",
+  "bytes": 59339
+ },
+ "assets/titles/wither.png": {
+  "sha256": "9ac19e491e99a6d4c506e2e24b6fb6d53048c789c583dfd0977ad3b24b04521e",
+  "bytes": 8461
+ },
+ "assets/titles/wretched.webp": {
+  "sha256": "589e32f0ff373b4b599f8d234628d04df4e4bf2aebd9e371f5bea28e8df6cac9",
+  "bytes": 144030
+ },
+ "assets/titles/zenith.png": {
+  "sha256": "4045f83b91118a1dd1654b1ee803d5b765be3f5c6d65cb09e72b430f73467d7a",
+  "bytes": 15552
+ },
+ "assets/titles/zenithal.png": {
+  "sha256": "fea1e345e502815f18bf15ba2ba57a770ec710d77d115591ef2874d3e57c4ed7",
+  "bytes": 7620
+ },
+ "assets/titles/zero.png": {
+  "sha256": "9c56c54ee0ab329025d6389cf2de7607ecbb64cfcc8801797a0e6ac595a6e086",
+  "bytes": 5503
+ },
+ "assets/titles/zero_cybercity.png": {
+  "sha256": "71054b8ba6b0aea0bfc61a1fd409c4d96dd4ff1b7c18fef54967d014395aa1c4",
+  "bytes": 17499
+ },
+ "assets/titles/zeropoint.png": {
+  "sha256": "c971369443a80c92221d212f558897f9d8902b371c00aaebeade76280b63df18",
+  "bytes": 8359
+ },
+ "assets/titles/zhao.png": {
+  "sha256": "3ded6a657f20ec22bf97592bb861a424c35424c8fc1d342dd7d84d3b18aaffed",
+  "bytes": 2189
+ },
+ "assets/v26/cyber_common.webp": {
+  "sha256": "5c9606ef0757af747d9a158bfef5879c1f137269309f50628aea9c348722f2f0",
+  "bytes": 13186
+ },
+ "assets/v26/end_existence.png": {
+  "sha256": "1fc2a23fbc642ae4d76b401e93ca98ad6e96ce0bce8f80c28b9ec373946d0a27",
+  "bytes": 377911
+ },
+ "assets/v26/end_high.png": {
+  "sha256": "9d437521fc23a12bfc174c4d59434a7e01c3ece3369c524e6607ae37013e88c3",
+  "bytes": 193627
+ },
+ "assets/v26/end_low.png": {
+  "sha256": "c2ff79864bcac125d6b9d8fefbb4674a6d26555a9418944c1c64f58d8b842c4b",
+  "bytes": 9268
+ },
+ "assets/v26/frame_abandoned.png": {
+  "sha256": "d12546245764e585060dfe13dd9e9665f95014c6efeb2daaa883f5860500932a",
+  "bytes": 88697
+ },
+ "assets/v26/frame_ephemeral.png": {
+  "sha256": "cad5408af8bc63eff2379ecc2cd59109d01900d4cd89f202c16b40a6691dc72a",
+  "bytes": 478381
+ },
+ "assets/v26/frame_negative_100m.webp": {
+  "sha256": "c63b5b90ac2d58aaa4584b735284efb3b3cfdb982da4b4f8f999e2e7b49e0c0c",
+  "bytes": 10176
+ },
+ "assets/v26/frame_negative_1b.webp": {
+  "sha256": "1320a8ab57996338e68fbc8c7abda25958541ac4dec16602f1439d957f7428a7",
+  "bytes": 10674
+ },
+ "assets/v26/frame_negative_1m.webp": {
+  "sha256": "3910cf05607114309470860dcee37ca9cc4a8eefb8e15f7b57348797cabdc2ff",
+  "bytes": 10792
+ },
+ "assets/v26/frame_suspended.webp": {
+  "sha256": "03e047f9f13df1824274ed20fcbbab6c89000908bed6b47d1f798af7a9580cf2",
+  "bytes": 293658
+ },
+ "assets/v26/frame_amethyst.webp": {
+  "sha256": "5ec8899043123b22b50c126b2f143b83e45810d236c872db4c8b241b4645c8f5",
+  "bytes": 28098
+ },
+ "assets/v26/frame_paradox_collapse.webp": {
+  "sha256": "d6c37c7cb0664059c58fd44c8077d62776011c46e2ff7bf1164c3f5e61e97815",
+  "bytes": 29020
+ },
+ "assets/v26/titles/paradox_collapse.webp": {
+  "sha256": "0e45844a3a15a4694d87d8c4c8eb9313db579e1de48ce89d9193626d3cb317e2",
+  "bytes": 22338
+ }
+}

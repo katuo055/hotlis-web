@@ -394,3 +394,13 @@ body{background:radial-gradient(ellipse at 90% 8%,#212121 0%,#111111 45%,#090909
 .responsive-board .rail-metrics>div,.responsive-board .rail-metrics dd,.original-toolbar,.original-toolbar .controls,.roll-console-controls{min-width:0}
 .responsive-board .rail-metrics dd{overflow-wrap:anywhere}
 @media(max-width:600px){.responsive-board .rail-selected strong,.responsive-board .rail-selected small{min-width:0;overflow-wrap:anywhere}.original-toolbar .tabline{max-width:100%;flex-wrap:wrap}.original-toolbar .controls{flex-wrap:wrap}}
+
+/* Native, untouched new Paradox:Collapse title. Fit its 512×101 visible
+   alpha bounds, not the large transparent square around the supplied logo. */
+.paradox-native-title{position:relative;display:inline-block;vertical-align:middle;line-height:0;overflow:hidden;width:100%;max-width:100%;aspect-ratio:512/101;flex:none}
+.paradox-native-title>img{position:absolute!important;display:block!important;left:0;top:-208.910891%;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:initial!important}
+.mini-card>.paradox-native-title{max-width:90%}
+.card-art>.paradox-native-title,.original-title>.paradox-native-title,.board-logo>.paradox-native-title{max-width:100%}
+.result-title>.paradox-native-title{width:min(90vw,460px);max-width:100%}
+.roll-result-small .result-title>.paradox-native-title{width:min(100%,268px)}
+.detail-title>.paradox-native-title{max-width:365px}
