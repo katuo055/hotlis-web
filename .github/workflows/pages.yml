@@ -24,6 +24,7 @@ jobs:
           mkdir -p public
           cp index.html style.css app.js game.js data.js extensions.js codes.js public/
           for archive in assets-*.zip; do unzip -q "$archive" -d public; done
+          python3 scripts/prepare_aura_text_masks.py --root public
           touch public/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

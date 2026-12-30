@@ -1,0 +1,20 @@
+name: Verify V2.6 without publishing
+on:
+  push:
+    branches: [review-v26-deploy-20261230]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify game and UI tests
+        run: node --test tests/*.test.*
+      - name: Assemble and validate exact production assets
+        run: |
+          mkdir -p public
+          cp index.html style.css app.js game.js data.js extensions.js codes.js public/
+          for archive in assets-*.zip; do unzip -q "$archive" -d public; done
+          python3 scripts/prepare_aura_text_masks.py --root public
+          test "$(find public/assets/aura_text_masks -name '*.png' | wc -l)" -eq 59
