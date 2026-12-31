@@ -40,3 +40,13 @@ test('new Amethyst and Paradox:Collapse assets exact paths, no changed rules',()
  const app=read('app.js');assert.ok(app.includes('"frame_amethyst":"assets/v26/frame_amethyst.webp"'));assert.ok(app.includes('"frame_paradox_collapse":"assets/v26/frame_paradox_collapse.webp"'));
  assert.ok(read('style.css').includes('.paradox-native-title>img'));
 });
+
+test('Misconception display zoom only; all three card render paths',()=>{
+ const app=read('app.js');
+ const helper=app.match(/^const frameZoom=.*;$/m)[0];
+ const zoom=vm.runInNewContext(helper+'\nframeZoom');
+ assert.equal(H.A.misconception.frame,'misconception');
+ assert.equal(zoom(H.A.misconception),'background-size:109.93228% 109.93228%;background-position:center;');
+ for(const a of Object.values(H.A))if(a.frame!=='misconception')assert.equal(zoom(a),'');
+ assert.equal((app.match(/frameZoom\(a\)/g)||[]).length,3);
+});

@@ -3,7 +3,7 @@
 'use strict';
 const D=globalThis.HOTLIS_DATA,A=Object.fromEntries(D.auras.map(a=>[a.id,a])),G=Object.fromEntries(D.gears.map(g=>[g.id,g]));
 const own=(o,k)=>Object.hasOwn(o||{},k),int=(n,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=0?Math.min(n,max):0,clean=(s,n)=>String(s??'').trim().slice(0,n),clone=x=>JSON.parse(JSON.stringify(x));
-const presets=['Luck Potion','Magic Potion','Unlucky Potion','Lucky Drink','Eternal Potion I','Eternal Potion II','Eternal Potion III','Eternal Potion IV','Eternal Potion V','Ephemeral Potion I','Ephemeral Potion II','Shard of Destruction','Eclipse Potion','Eternal Drink',"Soul's Fate",'Single Multi Potion','Multi Potion','Mini Multi Potion','Mini Multi Potion II'];
+const presets=['Luck Potion','Magic Potion','Unlucky Potion','Lucky Drink','Eternal Potion I','Eternal Potion II','Eternal Potion III','Eternal Potion IV','Eternal Potion V','Ephemeral Potion I','Ephemeral Potion II','Shard of Destruction','Eclipse Potion','Eternal Drink','Frozen Potion',"Soul's Fate",'Single Multi Potion','Multi Potion','Mini Multi Potion','Mini Multi Potion II'];
 const colors=['Default','Sky','Rose','Emerald','Gold','Crimson','Midnight'];
 const biomes=['Normal',...Object.keys(D.settings.biomes),'Cyberpunk'];
 const shape=()=>({profile:{name:'',title:'',bio:'',color:'Default',showcase:[],collection:''},presets:{},loadouts:{},serials:{},serialCounter:{},potionStats:{},alerts:[],tracker:{on:false,min:100000000,biomes:[],doctor:false},codes:{},redeemed:{},event:null,eventItems:[],eventBought:{},claims:{},claimed:{},biomeQueue:[],latest:[],notes:[]});

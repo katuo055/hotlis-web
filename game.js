@@ -5,11 +5,14 @@ const X=globalThis.HotlisExtra,D=globalThis.HOTLIS_DATA,A=Object.fromEntries(D.a
 const CYBER=new Set(['cyber_power','cyber_power_v2','cyber_power_v3']),ETERNAL=new Set(['Eternal Potion I','Eternal Potion II','Eternal Potion III','Eternal Potion IV','Eternal Potion V']);
 const SPEED_POTIONS={'Multi Potion':43200,'Mini Multi Potion':1800,'Mini Multi Potion II':7200};
 const TIMED={'Luck Potion':[1,60],'Magic Potion':[3,120],'Unlucky Potion':[-1,600],'Lucky Drink':[1,60]};
-const CHARGED={'Eternal Potion I':[100000,'normal'],'Eternal Potion II':[1250000,'normal'],'Eternal Potion III':[12500000,'normal'],'Eternal Potion IV':[150000000,'normal'],'Eternal Potion V':[750000000,'normal'],'Shard of Destruction':[3000000,'shard_of_destruction'],'Ephemeral Potion I':[-300000,'negative'],'Ephemeral Potion II':[-5000000,'negative'],'Eclipse Potion':[240000,'eclipse_potion'],'Eternal Drink':[1000000,'cyber_drink'],'Single Multi Potion':[0,'single_multi']};
+const CHARGED={'Eternal Potion I':[100000,'normal'],'Eternal Potion II':[1250000,'normal'],'Eternal Potion III':[12500000,'normal'],'Eternal Potion IV':[150000000,'normal'],'Eternal Potion V':[750000000,'normal'],'Shard of Destruction':[3000000,'shard_of_destruction'],'Ephemeral Potion I':[-300000,'negative'],'Ephemeral Potion II':[-5000000,'negative'],'Eclipse Potion':[240000,'eclipse_potion'],'Eternal Drink':[1000000,'cyber_drink'],'Single Multi Potion':[0,'single_multi'],'Frozen Potion':[250000,'frozen_potion']};
 const MIN_ROLLS={'Eternal Drink':500000,'Eternal Potion V':15000000,'Eternal Potion IV':10000000,'Shard of Destruction':3500000};
-const ITEM_NAMES=new Set([...Object.keys(TIMED),...Object.keys(CHARGED),'Power','Multi Potion','Mini Multi Potion','Mini Multi Potion II','Biome Selector',"Soul's Fate",...Object.keys(D.recipes).filter(k=>!k.startsWith('gear:')),...Object.values(D.recipes).flatMap(r=>Object.keys(r).filter(k=>k.startsWith('item:')).map(k=>k.slice(5)))]);
+const ITEM_NAMES=new Set([...Object.keys(TIMED),...Object.keys(CHARGED),'Small Present','Power','Multi Potion','Mini Multi Potion','Mini Multi Potion II','Biome Selector',"Soul's Fate",...Object.keys(D.recipes).filter(k=>!k.startsWith('gear:')),...Object.values(D.recipes).flatMap(r=>Object.keys(r).filter(k=>k.startsWith('item:')).map(k=>k.slice(5)))]);
 const SOULS={'Lucky Soul':[439,{final:1.07}],'Eternal Soul':[250,{ep:1.25}],'Negative Soul':[150,{negative:1.2}],'Cyber Soul':[100,{cyber:1.75,drink:2}],'Truly Soul':[50,{trng:3}],'Decaying Soul':[10,{sod_luck:1.5,sod_chance:1.5}],'Brilliance Soul':[1,{final:1.2,trng:1.75,ep:1.5}]};
 const CHRISTMAS_START=Date.parse('2026-12-25T00:00:00+09:00')/1000,CHRISTMAS_END=Date.parse('2027-01-04T00:00:00+09:00')/1000;
+const WINTER_START=Date.parse('2026-12-31T22:43:00+09:00')/1000,WINTER_END=CHRISTMAS_END,WINTER_ENDLESS=150000;
+const WINTER_BOXES={10000:['winter_santa_hat',1,5,0],100000:['winter_festival_periastron',3,10,0],500000:['winter_merriment',5,25,10],1000000:['winter_glacialfisher',10,50,25],3000000:['winter_winterfall',20,75,50],7500000:null,20000000:null};
+const winterActive=t=>t>=WINTER_START&&t<WINTER_END;
 const CHRISTMAS_SALE={'Eternal Potion I':35000,'Eternal Potion II':60000,'Eternal Potion III':425000,'Shard of Destruction':100000};
 const CHRISTMAS_QUESTS={rolls:[1000000,'Base rolls (all worlds)',{'Eternal Potion II':25,'Eternal Potion III':1}],craft_potions:[50,'Potions crafted',{'Eternal Potion II':15,'Eclipse Potion':5}],rare_aura:[5,'Roll 5 Auras of 100M+ positive rarity',{'Eternal Potion II':30,'Eternal Potion III':2,'Ephemeral Potion II':1}],billion_aura:[1,'Roll an Aura of 1B+ positive rarity',{'Eternal Potion II':50,'Eternal Potion IV':1}]};
 const POTIONS=new Set(['Luck Potion','Magic Potion','Unlucky Potion','Mini Multi Potion','Mini Multi Potion II','Multi Potion','Single Multi Potion','Eternal Potion I','Eternal Potion II','Eternal Potion III','Eternal Potion IV','Eternal Potion V','Ephemeral Potion I','Ephemeral Potion II','Eclipse Potion']);
@@ -20,7 +23,7 @@ const levelLuckEarned=x=>(Math.floor(Math.min(90,level(x))/10)+Math.floor(Math.m
 const clampInt=(val,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(val)&&val>=0?Math.min(max,val):0;
 const add=(obj,k,n)=>{obj[k]=Math.max(0,(obj[k]||0)+n);if(!obj[k])delete obj[k];};
 const clone=x=>JSON.parse(JSON.stringify(x));
-const fresh=()=>({version:1,rolls:0,clusters:0,fragments:0,auras:{},items:{},gears:{},equipped:null,normalPower:null,cyberPower:null,world:'normal',biome:'Normal',biomeUntil:0,biomeSince:0,biomeForced:false,biomeChecked:0,buffs:{},playUntil:0,playReady:0,playLuck:0,discovered:{},favorites:[],locks:[],wishlist:[],history:[],levelRewarded:1,quests:{},shops:{},autobuy:false,doctorCycle:-1,music:true,cutscenes:true,cutsceneMinRarity:0,cutsceneOnce:false,cutsceneSeen:{},levelLuck:true,seconds:0,last:null,best:null,soul:null,soulDay:-1,soulDaily:2,soulExtra:0,inversion:true,autocraft:[],autoPotions:[],pausedBuffs:{},giftClaims:[],holiday:{},prayClaims:{rareStreak:0,rareEarned:0,rareClaimed:0,marvelousEarned:0,marvelousClaimed:0},achClaimed:[],obtained:{},savedAt:Date.now(),clockAt:Date.now(),clockCarry:0,clockAutoAt:0,clockBiome:"",biomeRareAt:0,sessionRolls:0,sessionFinds:{},extra:X.shape()});
+const fresh=()=>({version:1,rolls:0,clusters:0,fragments:0,auras:{},items:{},gears:{},equipped:null,normalPower:null,cyberPower:null,world:'normal',biome:'Normal',biomeUntil:0,biomeSince:0,biomeForced:false,biomeChecked:0,buffs:{},playUntil:0,playReady:0,playLuck:0,discovered:{},favorites:[],locks:[],wishlist:[],history:[],levelRewarded:1,quests:{},shops:{},autobuy:false,doctorCycle:-1,music:true,cutscenes:true,cutsceneMinRarity:0,cutsceneOnce:false,cutsceneSeen:{},levelLuck:true,seconds:0,last:null,best:null,soul:null,soulDay:-1,soulDaily:2,soulExtra:0,inversion:true,autocraft:[],autoPotions:[],pausedBuffs:{},giftClaims:[],holiday:{},winter:{rolls:0,claimed:[],endless:0},prayClaims:{rareStreak:0,rareEarned:0,rareClaimed:0,marvelousEarned:0,marvelousClaimed:0},achClaimed:[],obtained:{},savedAt:Date.now(),clockAt:Date.now(),clockCarry:0,clockAutoAt:0,clockBiome:"",biomeRareAt:0,sessionRolls:0,sessionFinds:{},extra:X.shape()});
 function mapCounts(raw,valid){const out={};if(raw&&typeof raw==='object'&&!Array.isArray(raw))for(const [k,v] of Object.entries(raw))if(valid(k)&&clampInt(v)>0)out[k]=clampInt(v);return out;}
 function cycle(kind,t){const day=Math.floor((t+32400)/86400);return kind==='weekly'?day-((day+3)%7):day;}
 function validate(raw,migrateLevels=true){
@@ -41,6 +44,7 @@ function validate(raw,migrateLevels=true){
  p.giftClaims=Array.isArray(raw.giftClaims)?[...new Set(raw.giftClaims.filter(day=>D.gifts?.days.some(r=>r.date===day)))]:[];
  p.achClaimed=Array.isArray(raw.achClaimed)?[...new Set(raw.achClaimed.filter(k=>Object.hasOwn(ACHIEVEMENTS,k)||k==='sod_collection'))]:[];
  p.obtained=mapCounts(raw.obtained,k=>Object.hasOwn(A,k));for(const [k,n]of Object.entries(p.auras))p.obtained[k]=Math.max(n,p.obtained[k]||0);
+ p.winter=winterStatus(raw);p.winter.rolls=Math.min(p.rolls,p.winter.rolls);p.winter.endless=Math.min(p.winter.endless,Math.floor(p.winter.rolls/WINTER_ENDLESS));
  for(const [k,[goal]]of Object.entries(CHRISTMAS_QUESTS))p.holiday[k]={progress:clampInt(raw.holiday?.[k]?.progress,goal),claimed:raw.holiday?.[k]?.claimed===true};
  for(const k of Object.keys(p.prayClaims))p.prayClaims[k]=clampInt(raw.prayClaims?.[k],k==='rareStreak'?1:Number.MAX_SAFE_INTEGER);
  if(raw.pausedBuffs&&typeof raw.pausedBuffs==='object')for(const [k,v]of Object.entries(raw.pausedBuffs)){if(!v||!Object.hasOwn(TIMED,k)&&!Object.hasOwn(CHARGED,k)&&k!=='Multi Potion')continue;if(clampInt(v.seconds)>0)p.pausedBuffs[k]={seconds:clampInt(v.seconds,31536000),luck:TIMED[k]?.[0]||0,speed:k==='Multi Potion'?2:undefined};else if(Object.hasOwn(CHARGED,k)&&clampInt(v.remaining)>0)p.pausedBuffs[k]={remaining:clampInt(v.remaining),luck:CHARGED[k][0],type:CHARGED[k][1],eternal:ETERNAL.has(k)};}
@@ -242,8 +246,11 @@ function unluckyActive(p,t){return active(p,'Unlucky Potion',t)&&!(p.pausedBuffs
 function negativeLuckSources(p,t=now(),special=null){if(p.world==='cyberpunk')return [];const out=[];if((gear(p).luck_percent||0)<0)out.push('Negative Power');if(biome(p,t)==='Inverted'&&p.inversion)out.push('Inverted');if(unluckyActive(p,t))out.push('Unlucky Potion');if(special?.type==='negative'&&special.luck<0)out.push('Ephemeral Potion');return out}
 
 function christmas(t){return t>=CHRISTMAS_START&&t<CHRISTMAS_END}
-function holidayRecord(p,k,n,t){if(!christmas(t)||n<=0)return;const r=p.holiday[k]||{progress:0,claimed:false};r.progress=Math.min(CHRISTMAS_QUESTS[k][0],r.progress+n);p.holiday[k]=r}
+function holidayRecord(p,k,n,t){if(k==='rolls'&&winterActive(t)&&n>0){p.winter=winterStatus(p);p.winter.rolls+=n;}if(!christmas(t)||n<=0)return;const r=p.holiday[k]||{progress:0,claimed:false};r.progress=Math.min(CHRISTMAS_QUESTS[k][0],r.progress+n);p.holiday[k]=r}
 function rewards(p,bundle){for(const [k,n]of Object.entries(bundle))if(k==='clusters'||k==='fragments')p[k]+=n;else add(p.items,k,n);}
+function winterStatus(p){const r=p.winter||{},rolls=clampInt(r.rolls);return {rolls,claimed:Array.isArray(r.claimed)?[...new Set(r.claimed.filter(n=>typeof n==='number'&&Object.hasOwn(WINTER_BOXES,n)))]:[],endless:Math.min(clampInt(r.endless),Math.floor(rolls/WINTER_ENDLESS))}}
+function winterClaim(p,t=now()){const s=winterStatus(p),items={},auras=[],give=(k,n)=>{if(n)items[k]=(items[k]||0)+n;};for(const [goal,box] of Object.entries(WINTER_BOXES)){if(!box||s.rolls<Number(goal)||s.claimed.includes(Number(goal)))continue;const [id,frozen,small,ep]=box;add(p.auras,id,1);add(p.obtained,id,1);p.discovered[id]||=t;X.serialAdd(p,id,1);auras.push(id);give('Frozen Potion',frozen);give('Small Present',small);give('Eternal Potion II',ep);s.claimed.push(Number(goal));}
+ const cycles=Math.floor(s.rolls/WINTER_ENDLESS)-s.endless;if(cycles){give('Frozen Potion',cycles);give('Small Present',cycles*3);s.endless+=cycles;}rewards(p,items);p.winter=s;return {items,auras,endless:cycles};}
 function holidayClaim(p,k){const q=CHRISTMAS_QUESTS[k],r=p.holiday[k];if(!q||!r||r.claimed||r.progress<q[0])throw Error('まだ受け取れません。');r.claimed=true;rewards(p,q[2]);}
 function giftStatus(p,r,t=now()){if(p.giftClaims.includes(r.date))return 'OPENED';const day=new Date((t+32400)*1000).toISOString().slice(0,10);return day>D.gifts.end?'EXPIRED':day<r.date?'LOCKED':day>r.date?'MISSED':'READY'}
 function giftClaim(p,date,t=now()){const r=D.gifts.days.find(x=>x.date===date);if(!r||giftStatus(p,r,t)!=='READY')throw Error('このギフトは受け取れません。');p.giftClaims.push(date);rewards(p,r.rewards);}
@@ -284,19 +291,20 @@ function awardLevels(p){
 }
 function weighted(options,rng=Math.random){let total=options.reduce((s,x)=>s+x[1],0),r=rng()*total;for(const [k,w] of options){if((r-=w)<0)return k}return options.at(-1)?.[0]}
 const common=S.continuous_common_biomes||[],seasons=S.seasonal_biomes||[];
-let survival=1;const commonWeights={},rareWeights=[];for(const [k,[o,d]] of Object.entries(S.biomes)){if(seasons.includes(k))continue;const mass=survival/o;survival-=mass;if(common.includes(k))commonWeights[k]=mass;else rareWeights.push([k,mass]);}
-const hazard=rareWeights.reduce((x,y)=>x+y[1],0)/(1+common.reduce((sum,k)=>sum+(commonWeights[k]||0)*S.biomes[k][1],0));
+let survival=1;const commonWeights={},rareWeights=[];for(const [k,[o,d]] of Object.entries(S.biomes)){if(seasons.includes(k)||k==='Snowflake')continue;const mass=survival/o;survival-=mass;if(common.includes(k))commonWeights[k]=mass;else rareWeights.push([k,mass]);}
+const rareFactor=1/(1+common.reduce((sum,k)=>sum+(commonWeights[k]||0)*S.biomes[k][1],0)),snowMass=survival/2500;
+const hazard=rareWeights.reduce((x,y)=>x+y[1],0)*rareFactor;const rareHazard=t=>hazard+(winterActive(t)?snowMass*rareFactor:0),rareAt=t=>winterActive(t)?[...rareWeights,['Snowflake',snowMass]]:rareWeights;
 function setBiome(p,b,t,forced=false){p.biome=b;p.biomeSince=t;p.biomeUntil=t+(S.biomes[b]?.[1]||0);p.biomeForced=forced;p.biomeRareAt=0;}
 function rotateBiome(p,t,rng){const w=seasons.map(k=>[k,1/S.biomes[k][0]]);w.push([null,Math.max(0,1-w.reduce((s,x)=>s+x[1],0))]);let b=weighted(w,rng);if(!b){let pool=common.filter(k=>k!==p.biome);if(!pool.length)pool=common;b=weighted(pool.map(k=>[k,commonWeights[k]||1]),rng)||'Normal'}setBiome(p,b,t);}
-function tickBiome(p,t,rng=Math.random){if(p.world==='cyberpunk')return false;if(t<=p.biomeChecked)return false;const old=p.biome;p.biomeChecked=t;if(p.biome==='Normal'||p.biomeUntil<=t){const next=p.extra.biomeQueue.shift();if(next){setBiome(p,next.biome,t,true);p.biomeUntil=t+next.seconds}else rotateBiome(p,t,rng);}else if(!p.biomeForced&&[...common,...seasons].includes(p.biome)&&rng()<hazard)setBiome(p,weighted(rareWeights,rng),t);return old!==p.biome;}
+function tickBiome(p,t,rng=Math.random){if(p.world==='cyberpunk')return false;if(t<=p.biomeChecked)return false;const old=p.biome;p.biomeChecked=t;if(p.biome==='Normal'||p.biomeUntil<=t){const next=p.extra.biomeQueue.shift();if(next){setBiome(p,next.biome,t,true);p.biomeUntil=t+next.seconds}else rotateBiome(p,t,rng);}else if(!p.biomeForced&&[...common,...seasons].includes(p.biome)&&rng()<rareHazard(t))setBiome(p,weighted(rareAt(t),rng),t);return old!==p.biome;}
 const poolCache=new Map();
 function pool(p,t,special,boost=1){
- const {luck}=effects(p,t,special),b=biome(p,t),g=gear(p),sf=soulEffects(p),requires=Object.entries(p.buffs).filter(([k,v])=>v.until>t&&!paused(p,k)).map(([k])=>k).sort().join('|'),cacheKey=[p.world,b,p.equipped,p.soul,luck,special?.type,boost,requires].join('~');
+ const {luck}=effects(p,t,special),b=biome(p,t),g=gear(p),sf=soulEffects(p),requires=Object.entries(p.buffs).filter(([k,v])=>v.until>t&&!paused(p,k)).map(([k])=>k).sort().join('|'),cacheKey=[p.world,b,p.equipped,p.soul,luck,special?.type,boost,requires,winterActive(t)].join('~');
  if(poolCache.has(cacheKey))return poolCache.get(cacheKey);
  const activeBiomes=b==='Solubility'?['Normal',...Object.keys(S.biomes).filter(k=>S.biomes[k][0]<=30000&&!seasons.includes(k))]:[b];
  const rows=[];
  for(const a of D.auras){
-  const n=rarity(a.id);if(!n||a.retired||a.enabled===false||a.world!==p.world||a.event&&!S.enabled_events.includes(a.event))continue;
+  const n=rarity(a.id);if(!n||a.retired||a.enabled===false||a.world!==p.world||a.event&&!S.enabled_events.includes(a.event)||a.winter_event&&!winterActive(t))continue;
   if(a.required_equipped_gear&&(a.required_equipped_gear!==p.equipped||p.world==='cyberpunk'&&!CYBER.has(p.equipped)))continue;
   if(a.biome&&!activeBiomes.some(x=>x.toLowerCase()===a.biome.toLowerCase())&&!(b==='Cyberpunk'&&['cyberspace','cyberpunk'].includes(a.biome.toLowerCase())))continue;
   if(a.requires_item&&!active(p,a.requires_item,t))continue;
@@ -306,7 +314,7 @@ function pool(p,t,special,boost=1){
    case 'negative':if(luck>=0&&!(b==='Solubility'&&activeBiomes.includes('Inverted')))continue;q=(luck<0?Math.abs(luck):1.5)/n;break;
    case 'trng':q=boost*(sf.trng||1)/n;priority=1;break;
    case 'shard_of_destruction':if(special?.type!==a.roll_type)continue;q=(g.sod_chance_multiplier||1)*(sf.sod_chance||1)/n;priority=2;break;
-   case 'eclipse_potion':if(special?.type!==a.roll_type)continue;q=1/n;priority=2;break;
+   case 'eclipse_potion':case 'frozen_potion':if(special?.type!==a.roll_type)continue;q=1/n;priority=2;break;
    default:continue;
   }rows.push([priority,n,a.id,Math.min(1,q)]);
  }
@@ -362,9 +370,9 @@ function bulkRoll(p,count,t=now(),rng=Math.random){count=Math.floor(count);if(!N
  const notable=rows.filter(r=>rarity(r.id)>=1000000||X.serialEligible(A[r.id])||p.wishlist.includes(r.id)||r.fresh);if(notable.length)p.history=[...notable,...p.history].slice(0,100);
  X.tracker(p,found,t,b);return {found,newIds,best:p.last,rows,levelUp:level(p.rolls)>oldLv}
 }
-function nextRare(p,at,rng){p.biomeRareAt=0;if(p.biomeForced||p.extra.biomeQueue.length||![...common,...seasons].includes(p.biome)||hazard<=0)return;const u=Math.min(1-Number.EPSILON,Math.max(0,rng()));p.biomeRareAt=at+1+Math.floor(Math.log1p(-u)/Math.log1p(-hazard))}
+function nextRare(p,at,rng){const hazard=rareHazard(at);p.biomeRareAt=0;if(p.biomeForced||p.extra.biomeQueue.length||![...common,...seasons].includes(p.biome)||hazard<=0)return;const u=Math.min(1-Number.EPSILON,Math.max(0,rng()));p.biomeRareAt=at+1+Math.floor(Math.log1p(-u)/Math.log1p(-hazard))}
 function chooseBiome(p,at,rng){const old=p.biome,queued=p.extra.biomeQueue.shift();if(queued){setBiome(p,queued.biome,at,true);p.biomeUntil=at+queued.seconds}else rotateBiome(p,at,rng);nextRare(p,at,rng);p.biomeChecked=at;return old!==p.biome}
-function clockBiome(p,at,rng){if(p.world==='cyberpunk')return false;let changed=false;if(p.biome==='Normal'){if(!p.biomeSince||p.biomeSince>at)p.biomeSince=at;if(p.extra.biomeQueue.length||at>=p.biomeSince+1)changed=chooseBiome(p,at,rng)}else if(p.biomeUntil<=at)changed=chooseBiome(p,at,rng);else if(!p.biomeForced&&!p.extra.biomeQueue.length&&[...common,...seasons].includes(p.biome)){if(!p.biomeRareAt)nextRare(p,at,rng);if(p.biomeRareAt&&p.biomeRareAt<=at){let old=p.biome;setBiome(p,weighted(rareWeights,rng),at);nextRare(p,at,rng);changed=old!==p.biome}}
+function clockBiome(p,at,rng){if(p.world==='cyberpunk')return false;if(winterActive(p.biomeChecked)!==winterActive(at))p.biomeRareAt=0;let changed=false;if(p.biome==='Normal'){if(!p.biomeSince||p.biomeSince>at)p.biomeSince=at;if(p.extra.biomeQueue.length||at>=p.biomeSince+1)changed=chooseBiome(p,at,rng)}else if(p.biomeUntil<=at)changed=chooseBiome(p,at,rng);else if(!p.biomeForced&&!p.extra.biomeQueue.length&&[...common,...seasons].includes(p.biome)){if(!p.biomeRareAt)nextRare(p,at,rng);if(p.biomeRareAt&&p.biomeRareAt<=at){let old=p.biome;setBiome(p,weighted(rareAt(at),rng),at);nextRare(p,at,rng);changed=old!==p.biome}}
  p.biomeChecked=at;return changed}
 function advanceClock(p,endMs=Date.now(),maxSegments=600,rng=Math.random){endMs=Math.floor(endMs);if(!p.clockAt||p.clockAt<1)p.clockAt=endMs;if(endMs<=p.clockAt)return {done:true,rolls:0,found:{},newIds:new Set(),best:null};const base=p.rolls,found={},newIds=new Set();let best=null,levelUp=false,count=0;
  while(p.clockAt<endMs&&count++<maxSegments){const start=p.clockAt,t=Math.floor(start/1000),before=p.clockBiome||biome(p,t);clockBiome(p,t,rng);const bm=biome(p,t);
@@ -372,7 +380,7 @@ function advanceClock(p,endMs=Date.now(),maxSegments=600,rng=Math.random){endMs=
   // Time-dependent automation runs once per real second, at the correct historical time.
   if(p.clockAutoAt!==t){p.clockAutoAt=t;runAuto(p,t);const warning=autoDoctor(p,t);if(warning)X.alert(p,'Magical Doctor',warning,t);if(p.extra.tracker.doctor&&doctorPresent(t)&&!doctorPresent(t-1))X.alert(p,'Magical Doctor','Magical Doctor has appeared!',t)}
   const stop=[endMs,start+60000,(Math.floor((t+32400)/86400)+1)*86400000-32400000];
-  const boundaries=[CHRISTMAS_START,CHRISTMAS_END,p.playUntil,...Object.values(p.buffs).map(x=>x.until),p.extra.event?.start,p.extra.event?.end];
+  const boundaries=[CHRISTMAS_START,CHRISTMAS_END,WINTER_START,WINTER_END,p.playUntil,...Object.values(p.buffs).map(x=>x.until),p.extra.event?.start,p.extra.event?.end];
   if(p.world!=='cyberpunk'){if(p.biome==='Normal')boundaries.push(p.biomeSince+1);else boundaries.push(p.biomeUntil,p.biomeRareAt)}
   if(p.autobuy||p.extra.tracker.doctor)boundaries.push((Math.floor(t/S.doctor_interval)+1)*S.doctor_interval);
   for(const b of boundaries)if(Number.isFinite(b)&&b*1000>start)stop.push(b*1000);
@@ -406,6 +414,7 @@ function roll(p,count=1,t=now(),rng=Math.random){
 }
 function pray(p,t=now(),rng=Math.random){if(p.playReady>t)throw Error('Prayのクールダウン中です。');const draw=rng();p.playLuck=draw<S.play_marvelous_chance?S.play_marvelous_luck_percent:draw<S.play_marvelous_chance+S.play_rare_chance?S.play_rare_luck_percent:S.play_luck_percent;p.playUntil=t+S.play_seconds;p.playReady=t+S.play_cooldown;const c=p.prayClaims;if(p.playLuck===S.play_rare_luck_percent){c.rareStreak++;if(c.rareStreak===2){c.rareStreak=0;c.rareEarned++}}else{c.rareStreak=0;if(p.playLuck===S.play_marvelous_luck_percent)c.marvelousEarned++}return p.playLuck;}
 function use(p,item,n=1,t=now(),selectedBiome=null){
+ if(item==='Small Present')throw Error('Small Present rewards are not released yet. No item consumed.');
  n=clampInt(n);if(n<1||n>(p.items[item]||0))throw Error('アイテムが不足しています。');if(paused(p,item))throw Error('このWorldでは使用できません。');if(p.rolls<(MIN_ROLLS[item]||0))throw Error((MIN_ROLLS[item]||0).toLocaleString()+' Rollsが必要です。');
  if(p.pausedBuffs[Object.hasOwn(SPEED_POTIONS,item)?'Multi Potion':item])throw Error('停止中の効果を再開してください。');if(item==="Soul's Fate"){p.soulExtra+=n;}else if(item==='Biome Selector'){if(!selectedBiome||!selectorBiomes().includes(selectedBiome)||p.world==='cyberpunk')throw Error('バイオームを選択してください。');if(n!==1)throw Error('1個ずつ使用してください。');if(X.activeEvent(p,t)?.biome||p.biome===selectedBiome&&p.biomeUntil>t)throw Error('そのBiomeは選択できません。');setBiome(p,selectedBiome,t,true);}
  else if(Object.hasOwn(SPEED_POTIONS,item)){const dur=SPEED_POTIONS[item];const b=p.buffs['Multi Potion'];p.buffs['Multi Potion']={until:Math.max(t,b?.until||0)+dur*n,speed:2};}
@@ -436,5 +445,5 @@ function stock(p,kind,t=now()){
 }
 function buy(p,kind,item,n=1,t=now()){const r=stock(p,kind,t).find(x=>x.item===item);n=clampInt(n);if(!r||!n||n>r.stock)throw Error('在庫が不足しています。');if(p[r.currency]<r.price*n)throw Error('資金が不足しています。');p[r.currency]-=r.price*n;r.stock-=n;add(p.items,item,n*(r.quantity_per_purchase||1))}
 function autoDoctor(p,t=now()){if(!p.autobuy||!doctorPresent(t))return null;const c=shopCycle('magical_doctor',t);if(p.doctorCycle===c)return null;p.doctorCycle=c;const rows=stock(p,'magical_doctor',t),costs={clusters:0,fragments:0};for(const r of rows)costs[r.currency]+=r.price*r.stock;if(p.clusters<costs.clusters||p.fragments<costs.fragments){p.autobuy=false;return '資金不足 — AutoBuyを停止しました。';}let n=0;for(const r of rows){if(r.stock){n+=r.stock;buy(p,'magical_doctor',r.item,r.stock,t)}}return n?'Magical Doctor AutoBuy: '+n+'個購入':null}
-globalThis.HotlisGame={D,A,G,S,X,adminAvailable,adminAdjust,SPEED_POTIONS,switchProfile,advanceClock,bulkRoll,binomial,distributionCounts,fresh,saved,save,recovery,validate,now,rarity,MAX_LEVEL,level,levelXP,levelLuckEarned,cyberLevelLuckEarned,effects,negativeLuckSources,biome,tickBiome,roll,pray,use,material,maxCraft,craft,equip,switchWorld,stock,buy,autoDoctor,quests,claim,rerollQuest,qProgress,ITEM_NAMES,TIMED,CHARGED,MIN_ROLLS,paused,key,loadTest,pool,SOULS,soulRemaining,rollSoul,soulEffects,christmas,CHRISTMAS_QUESTS,holidayClaim,giftStatus,giftClaim,claimPray,selectorBiomes,effectAction,achievements,claimAchievement,runAuto,doctorPresent};
+globalThis.HotlisGame={D,A,G,S,X,adminAvailable,adminAdjust,SPEED_POTIONS,switchProfile,advanceClock,bulkRoll,binomial,distributionCounts,fresh,saved,save,recovery,validate,now,rarity,MAX_LEVEL,level,levelXP,levelLuckEarned,cyberLevelLuckEarned,effects,negativeLuckSources,biome,tickBiome,roll,pray,use,material,maxCraft,craft,equip,switchWorld,stock,buy,autoDoctor,quests,claim,rerollQuest,qProgress,ITEM_NAMES,TIMED,CHARGED,MIN_ROLLS,paused,key,loadTest,pool,SOULS,soulRemaining,rollSoul,soulEffects,christmas,CHRISTMAS_QUESTS,holidayClaim,winterActive,winterStatus,winterClaim,WINTER_BOXES,WINTER_ENDLESS,giftStatus,giftClaim,claimPray,selectorBiomes,effectAction,achievements,claimAchievement,runAuto,doctorPresent};
 })();
