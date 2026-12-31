@@ -92,7 +92,7 @@ function decode(text,debug){
   if(k in raw&&(!record(raw[k])||Object.entries(raw[k]).some(([id,n])=>player[k][id]!==n)))invalid();
  }
  for(const k of ['equipped','normalPower','cyberPower'])if(k in raw&&raw[k]!==player[k])invalid();
- for(const k of ['serialCounter','serials']){
+ for(const k of ['serialCounter','serials','craftedSerials','serialLocks']){
   const map=raw.extra?.[k];
   if(map===undefined)continue;
   if(!record(map))invalid();
@@ -102,7 +102,7 @@ function decode(text,debug){
  }
  if(player.levelRewarded>=100)awardLevels(player);
  player._debug=debug;
- if(debug){player.extra.serials={};player.extra.serialCounter={};player.extra.alerts=[]}
+ if(debug){player.extra.serials={};player.extra.serialCounter={};player.extra.craftedSerials={};player.extra.serialLocks={};player.extra.alerts=[]}
  return player;
 }
 function backupKey(id){return session.key+'.'+id}
@@ -423,9 +423,9 @@ function use(p,item,n=1,t=now(),selectedBiome=null){
  else throw Error('このアイテムは素材、またはWeb未実装の効果です。');
  add(p.items,item,-n);X.potionUse(p,item,n);return true;
 }
-function material(p,k){if(k.startsWith('item:'))return p.items[k.slice(5)]||0;if(k.startsWith('gear:'))return p.gears[k.slice(5)]||0;return p.locks.includes(k)?0:p.auras[k]||0}
+function material(p,k){if(k.startsWith('item:'))return p.items[k.slice(5)]||0;if(k.startsWith('gear:'))return p.gears[k.slice(5)]||0;return p.locks.includes(k)?0:Math.max(0,(p.auras[k]||0)-X.lockedSerialCount(p,k))}
 function maxCraft(p,k){if(k==='Lucky Drink'&&p.world!=='cyberpunk')return 0;const r=D.recipes[k];return r?Math.min(...Object.entries(r).map(([m,v])=>Math.floor(material(p,m)/v))):0}
-function craft(p,k,n=1,t=now()){if(k==='Lucky Drink'&&p.world!=='cyberpunk')throw Error('Lucky DrinkはCyberpunkでのみ作成できます。');n=clampInt(n);if(!n||n>maxCraft(p,k))throw Error('素材が不足しています。');for(const [m,v] of Object.entries(D.recipes[k])){if(m.startsWith('gear:'))add(p.gears,m.slice(5),-v*n);else if(m.startsWith('item:'))add(p.items,m.slice(5),-v*n);else{X.serialRemove(p,m,v*n);add(p.auras,m,-v*n);}}
+function craft(p,k,n=1,t=now()){if(k==='Lucky Drink'&&p.world!=='cyberpunk')throw Error('Lucky DrinkはCyberpunkでのみ作成できます。');n=clampInt(n);if(!n||n>maxCraft(p,k))throw Error('素材が不足しています。');for(const [m,v] of Object.entries(D.recipes[k])){if(m.startsWith('gear:'))add(p.gears,m.slice(5),-v*n);else if(m.startsWith('item:'))add(p.items,m.slice(5),-v*n);else{X.consumeCraftSerials(p,m,v*n);add(p.auras,m,-v*n);}}
  if(k.startsWith('gear:'))add(p.gears,k.slice(5),n);else{add(p.items,k,n);if(k!=='Power')qProgress(p,'craft_any',null,n,t);if(POTIONS.has(k))holidayRecord(p,'craft_potions',n,t);}qProgress(p,'craft',k,n,t);for(const a of ['equipped','normalPower','cyberPower'])if(!p.gears[p[a]])p[a]=null;if(p.best&&!p.auras[p.best])p.best=bestOwned(p);
 }
 function equip(p,k){if(k&&!p.gears[k])throw Error('Powerを所持していません。');if(p.world==='cyberpunk'&&k&&!CYBER.has(k))throw Error('Cyber Powerのみ装備可能です。');p.equipped=k||null;}
