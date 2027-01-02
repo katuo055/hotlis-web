@@ -580,3 +580,6 @@ dialog:not(.cutscene-mode){max-height:calc(100dvh - 24px);overflow-y:auto;overfl
 @media(max-width:760px){
  .sidebar #nav{overscroll-behavior-y:auto}
 }
+
+/* Pin indicator stays inside the existing recipe tile. */
+.craft-pin-mark{position:absolute;top:7%;left:8%;font-size:clamp(9px,1.05cqw,13px);color:#f1d58c;pointer-events:none;z-index:2}
